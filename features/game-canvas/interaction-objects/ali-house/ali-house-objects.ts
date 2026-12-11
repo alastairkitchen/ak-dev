@@ -219,6 +219,21 @@ const writingDeskPen: CollisionObject = {
   },
 };
 
+const writingDeskPenBottom: CollisionObject = {
+  x: 500,
+  y: 480,
+  width: 35,
+  height: 27,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "up",
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent: "A writing desk with a quill, old timey!",
+    modalType: null,
+  },
+};
+
 export const aliHouseInteractionObjects = [
   tableBook,
   tableBookTop,
@@ -234,4 +249,5 @@ export const aliHouseInteractionObjects = [
   cabinetLeftTop,
   cabinetLeftBottom,
   writingDeskPen,
+  writingDeskPenBottom,
 ];

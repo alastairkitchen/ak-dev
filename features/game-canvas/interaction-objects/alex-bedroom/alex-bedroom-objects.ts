@@ -110,6 +110,55 @@ const tallServer: CollisionObject = {
   },
 };
 
+// Back of tall server: player stands above, faces down
+const tallServerBack: CollisionObject = {
+  x: 450,
+  y: 253,
+  width: 27,
+  height: 20,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent:
+      "The back of the server is full of cables. One is labelled 'DO NOT UNPLUG'. Another says 'probably fine'.",
+  },
+};
+
+const cabinetServer: CollisionObject = {
+  x: 490,
+  y: 300,
+  width: 46,
+  height: 25,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "up",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent:
+      "A server cabinet. The fans sound like a jet getting ready for take off.",
+  },
+};
+
+// Back of cabinet server: player stands above, faces down
+const cabinetServerBack: CollisionObject = {
+  x: 490,
+  y: 278,
+  width: 46,
+  height: 20,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent: "A spaghetti nest of cables.",
+  },
+};
+
 const bedRight: CollisionObject = {
   x: 193,
   y: 348,
@@ -147,6 +196,9 @@ export const alexBedroomInteractionObjects = [
   coffee,
   coffeeTop,
   tallServer,
+  tallServerBack,
+  cabinetServer,
+  cabinetServerBack,
   bedRight,
   bedLeft,
   pizza,

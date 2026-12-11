@@ -155,6 +155,54 @@ const serverThree: CollisionObject = {
   },
 };
 
+// Back of servers: player stands above, faces down
+const serverOneBack: CollisionObject = {
+  x: 160,
+  y: 256,
+  width: 27,
+  height: 20,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent:
+      "A wild knot of cables. Ali swears he'll tidy it next weekend",
+    modalType: null,
+  },
+};
+
+const serverTwoBack: CollisionObject = {
+  x: 193,
+  y: 256,
+  width: 27,
+  height: 20,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent: "Cables everywhere. You pull one gently... Best leave it.",
+    modalType: null,
+  },
+};
+
+const serverThreeBack: CollisionObject = {
+  x: 230,
+  y: 256,
+  width: 27,
+  height: 20,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent:
+      "A cable spaghetti monster lives here. A sticky note reads: 'It works, don't touch it.'",
+    modalType: null,
+  },
+};
+
 const bedLeft: CollisionObject = {
   x: 516,
   y: 392,
@@ -181,5 +229,8 @@ export const aliBedroomInteractionObjects = [
   serverOne,
   serverTwo,
   serverThree,
+  serverOneBack,
+  serverTwoBack,
+  serverThreeBack,
   bedLeft,
 ];
