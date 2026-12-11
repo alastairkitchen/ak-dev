@@ -78,9 +78,14 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
   };
 
   return (
-    <Flex justifyContent="space-between" alignItems="center" p="0 15px">
+    <Flex
+      display={{ base: "flex", md: "none" }}
+      justifyContent="space-between"
+      alignItems="center"
+      p="0 15px"
+    >
       <Box
-        display={{ base: "grid", md: "none" }}
+        display="grid"
         zIndex={10}
         gridTemplateColumns="repeat(3, 48px)"
         gridTemplateRows="repeat(3, 48px)"
