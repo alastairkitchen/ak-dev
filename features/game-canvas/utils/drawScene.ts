@@ -1,6 +1,7 @@
 import { CollisionObject } from "../collision-objects";
+import { SceneObject } from "../scene-objects";
 import { CurrentScene } from "../state/types";
-import { SceneImages } from "./useImagePreloader";
+import { ObjectImages, SceneImages } from "./useImagePreloader";
 
 export function drawBackground(
   ctx: CanvasRenderingContext2D,
@@ -9,6 +10,18 @@ export function drawBackground(
   currentScene: CurrentScene,
 ) {
   ctx.drawImage(images[currentScene.scene], 0, 0, canvas.width, canvas.height);
+}
+
+export function drawObjects(
+  ctx: CanvasRenderingContext2D,
+  images: ObjectImages,
+  sceneObjects: SceneObject[],
+) {
+  sceneObjects.forEach((item) => {
+    const image = images[item.sprite];
+    if (!image.complete || image.naturalWidth === 0) return;
+    ctx.drawImage(image, item.x, item.y, item.width, item.height);
+  });
 }
 
 export function drawCollisionObjects(

@@ -65,6 +65,10 @@ features/
       <scene>/<scene>-objects.ts   # walls, furniture, doors (doors call changeScene)
     interaction-objects/
       <scene>/<scene>-objects.ts   # things the player can press Enter/Space on
+    scene-objects/
+      index.ts                     # SceneObject type + OBJECT_IMAGE_SRC (public/objects/)
+      scene-objects.ts             # SCENE_OBJECTS: Scene -> SceneObject[]
+      <scene>/<scene>-objects.ts   # sprites drawn over the background (drawObjects)
     utils/
       useUpdatePlayer.tsx      # movement + collision each frame
       useHandleInteraction.tsx # Enter/Space -> openTextBox + setCvProgress
@@ -100,7 +104,7 @@ public/                        # scene backgrounds, character sprites, item gifs
 
 ### Game loop (`useSetupCanvas`)
 
-Each frame: clear → draw scene background → `updatePlayer` (only when
+Each frame: clear → draw scene background → `drawObjects` (scene sprites) → `updatePlayer` (only when
 `gameMode === "game"`) → `handleInteraction` → draw player → draw
 collision/interaction objects (transparent unless debugging) → debug overlay.
 

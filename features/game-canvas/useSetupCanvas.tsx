@@ -12,11 +12,13 @@ import { useKeyboardInput } from "./utils/useKeyboardInput";
 import { useImagePreloader } from "./utils/useImagePreloader";
 import {
   drawBackground,
+  drawObjects,
   drawCollisionObjects,
   drawInteractionObjects,
 } from "./utils/drawScene";
 import { useCollisionDebug } from "./debug/useCollisionDebug";
 import { COLLISION_DEBUG } from "./const";
+import { SCENE_OBJECTS } from "./scene-objects/scene-objects";
 import { malletTownCollisionObjects } from "./collision-objects/mallet-town/mallet-town-objects";
 import { malletTownInteractionObjects } from "./interaction-objects/mallet-town/mallet-town-objects";
 import {
@@ -88,7 +90,8 @@ export const useSetupCanvas = () => {
     function gameLoop() {
       if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawBackground(ctx, canvas, images, currentScene);
+      drawBackground(ctx, canvas, images.scenes, currentScene);
+      drawObjects(ctx, images.objects, SCENE_OBJECTS[currentScene.scene]);
       updatePlayer(canvas, keysRef.current, player, collisionObjects);
       handleInteraction(keysRef.current, player, interactionObjects);
       drawPlayer(ctx, keysRef.current, player);

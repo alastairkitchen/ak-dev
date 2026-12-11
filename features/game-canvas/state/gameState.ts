@@ -6,8 +6,6 @@ import {
   Player,
 } from "./types";
 
-// Module-level mutable state read/written every frame by the game loop —
-// see game-canvas.instructions.md for why this isn't React state/Redux.
 export let player: Player = {
   x: 200,
   y: 300,
