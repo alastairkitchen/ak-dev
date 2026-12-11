@@ -4,12 +4,25 @@ import appReducer, {
   openTextBox,
   setInteractionCooldown,
   clearInteractionCooldown,
+  setCongratsMessageShown,
+  setCvProgress,
 } from "./appSlice";
 
 const getInitialState = (): AppState =>
   appReducer(undefined, { type: "@@INIT" });
 
 describe("appSlice", () => {
+  it("re-arms the progress message only for a new CV section", () => {
+    let state = appReducer(getInitialState(), setCvProgress("skills"));
+    state = appReducer(state, setCongratsMessageShown());
+
+    state = appReducer(state, setCvProgress("skills"));
+    expect(state.congratsMessageShown).toBe(true);
+
+    state = appReducer(state, setCvProgress("summary"));
+    expect(state.congratsMessageShown).toBe(false);
+  });
+
   it("opens the text box with the given content", () => {
     const state = appReducer(
       getInitialState(),

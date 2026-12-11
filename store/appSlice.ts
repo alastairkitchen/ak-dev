@@ -103,6 +103,8 @@ export const appSlice = createSlice({
     setCvProgress: (state, action: PayloadAction<CvSection>) => {
       if (state.cvProgress.includes(action.payload)) return;
       state.cvProgress = [...state.cvProgress, action.payload];
+      // New section found: show its progress message once.
+      state.congratsMessageShown = false;
       applyTextBoxStep(state);
     },
     setGameMode: (state, action: PayloadAction<GameMode>) => {
