@@ -1,4 +1,4 @@
-import { chunkText, getCvProgressMessage } from "./chunkText";
+import { chunkText, chunkWords, getCvProgressMessage } from "./chunkText";
 import { CvSection } from "@/store/appSlice";
 
 describe("getCvProgressMessage", () => {
@@ -29,5 +29,30 @@ describe("chunkText progress message", () => {
   it("skips the message once shown", () => {
     const chunks = chunkText("Header", "Body", found, true, "skills");
     expect(chunks).toEqual(["Header", "Body"]);
+  });
+});
+
+describe("chunkWords", () => {
+  const intro =
+    "Hi my name is Ali, welcome to my interactive CV game! Use the keyboard to control the player and interact with the world to find all of the CV sections. Go explore my house or check out my friend Alex's house. Once you have found all 5 collect a special prize on my pc.";
+
+  it("returns short text as one chunk", () => {
+    expect(chunkWords("Body", 250)).toEqual(["Body"]);
+  });
+
+  it("never cuts a word or drops characters", () => {
+    const chunks = chunkWords(intro, 250);
+    expect(chunks.length).toBeGreaterThan(1);
+    expect(chunks.join(" ")).toBe(intro);
+    chunks.forEach((c) => expect(c.length).toBeLessThanOrEqual(250));
+    expect(chunks[1].startsWith("special")).toBe(true);
+  });
+
+  it("moves a word that does not fit to the next chunk", () => {
+    expect(chunkWords("aaa bbb ccc", 7)).toEqual(["aaa bbb", "ccc"]);
+  });
+
+  it("hard-splits a word longer than the limit", () => {
+    expect(chunkWords("abcdefghij xy", 4)).toEqual(["abcd", "efgh", "ij", "xy"]);
   });
 });

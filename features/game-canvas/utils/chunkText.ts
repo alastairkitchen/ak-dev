@@ -25,10 +25,7 @@ export const chunkText = (
   congratsMessageShown: boolean,
   textBoxModal: ModalType | null,
 ) => {
-  const chunks = [];
-  let nextCharacter = text[0];
-  let startIndex = 0;
-  let endIndex = CHARACTER_LIMIT;
+  const chunks: string[] = [];
 
   if (textBoxModal !== null) {
     if (cvProgress.length > 0 && !congratsMessageShown) {
@@ -38,17 +35,41 @@ export const chunkText = (
     chunks.push(header);
   }
 
-  if (text.length <= CHARACTER_LIMIT) {
-    chunks.push(text);
-    return chunks;
+  chunks.push(...chunkWords(text, CHARACTER_LIMIT));
+
+  return chunks;
+};
+
+export const chunkWords = (text: string, limit: number): string[] => {
+  if (text.length <= limit) {
+    return [text];
   }
 
-  while (nextCharacter) {
-    const newChunk = text.slice(startIndex, endIndex);
-    chunks.push(newChunk);
-    startIndex = endIndex + 1;
-    endIndex = startIndex + CHARACTER_LIMIT;
-    nextCharacter = text[startIndex];
+  const chunks: string[] = [];
+  let current = "";
+
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const candidate = current ? `${current} ${word}` : word;
+
+    if (candidate.length <= limit) {
+      current = candidate;
+      continue;
+    }
+
+    if (current) {
+      chunks.push(current);
+    }
+
+    let rest = word;
+    while (rest.length > limit) {
+      chunks.push(rest.slice(0, limit));
+      rest = rest.slice(limit);
+    }
+    current = rest;
+  }
+
+  if (current) {
+    chunks.push(current);
   }
 
   return chunks;
