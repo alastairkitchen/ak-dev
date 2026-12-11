@@ -3,6 +3,7 @@ import {
   CurrentCooldownUntil,
   CurrentGameMode,
   CurrentScene,
+  MovementInputLock,
   Player,
 } from "./types";
 
@@ -25,6 +26,11 @@ export let currentInteractionCooldownUntil: CurrentCooldownUntil = {
   value: null,
 };
 
+export const movementInputLock: MovementInputLock = {
+  pending: false,
+  blockedKeys: new Set<string>(),
+};
+
 export const changeScene = (
   intendedScene: CurrentScene["scene"],
   playerX: number,
@@ -38,6 +44,7 @@ export const changeScene = (
   player.y = playerY;
   player.dx = 0;
   player.dy = 0;
+  movementInputLock.pending = true;
   collisionObjects = intendedCollisionObjects;
   interactionObjects = intendedInteractionObjects;
 };

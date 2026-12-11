@@ -23,3 +23,7 @@ export type Scene =
 export type CurrentScene = { scene: Scene };
 export type CurrentGameMode = { mode: GameMode };
 export type CurrentCooldownUntil = { value: number | null };
+export type MovementInputLock = {
+  pending: boolean;
+  blockedKeys: Set<string>;
+};

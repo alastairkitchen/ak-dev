@@ -1,7 +1,38 @@
 import { CollisionObject } from "../collision-objects";
-import { currentGameMode } from "../state/gameState";
+import { currentGameMode, movementInputLock } from "../state/gameState";
 import { Player } from "../state/types";
 import { wouldCollide } from "./would-collide";
+
+const MOVEMENT_KEYS = [
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "w",
+  "a",
+  "s",
+  "d",
+];
+
+// Returns a check for keys that count as held this frame. Keys held
+// during a scene change stay blocked until the player lets go.
+export const getHeldKeyCheck = (keys: Record<string, boolean>) => {
+  const { blockedKeys } = movementInputLock;
+
+  if (movementInputLock.pending) {
+    movementInputLock.pending = false;
+    blockedKeys.clear();
+    MOVEMENT_KEYS.forEach((key) => {
+      if (keys[key]) blockedKeys.add(key);
+    });
+  }
+
+  blockedKeys.forEach((key) => {
+    if (!keys[key]) blockedKeys.delete(key);
+  });
+
+  return (key: string) => !!keys[key] && !blockedKeys.has(key);
+};
 
 export const useUpdatePlayer = () => {
   const updatePlayer = (
@@ -15,19 +46,21 @@ export const useUpdatePlayer = () => {
     player.dx = 0;
     player.dy = 0;
 
-    if (keys["ArrowUp"] || keys["w"]) {
+    const isHeld = getHeldKeyCheck(keys);
+
+    if (isHeld("ArrowUp") || isHeld("w")) {
       player.dy = -player.speed;
       player.direction = "up";
     }
-    if (keys["ArrowDown"] || keys["s"]) {
+    if (isHeld("ArrowDown") || isHeld("s")) {
       player.dy = player.speed;
       player.direction = "down";
     }
-    if (keys["ArrowLeft"] || keys["a"]) {
+    if (isHeld("ArrowLeft") || isHeld("a")) {
       player.dx = -player.speed;
       player.direction = "left";
     }
-    if (keys["ArrowRight"] || keys["d"]) {
+    if (isHeld("ArrowRight") || isHeld("d")) {
       player.dx = player.speed;
       player.direction = "right";
     }

@@ -37,6 +37,7 @@ export const useSetupCanvas = () => {
   const { handleInteraction } = useHandleInteraction();
   const keysRef = useKeyboardInput();
   const images = useImagePreloader();
+
   const {
     rect,
     debugInteraction,
