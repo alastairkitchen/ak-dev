@@ -18,6 +18,23 @@ const tableBook: CollisionObject = {
       "A web developer with 9 years of experience in frontend development, specializing in React, Next.js, and modern JavaScript frameworks. ",
   },
 };
+
+const tableBookTop: CollisionObject = {
+  x: 128,
+  y: 185,
+  width: 35,
+  height: 21,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    modalType: "cvSummary",
+    cvSection: "summary",
+    textBoxHeader: "Professional Summary",
+    textBoxContent:
+      "A web developer with 9 years of experience in frontend development, specializing in React, Next.js, and modern JavaScript frameworks. ",
+  },
+};
+
 const bookcaseOne: CollisionObject = {
   x: 43,
   y: 104,
@@ -204,6 +221,7 @@ const writingDeskPen: CollisionObject = {
 
 export const aliHouseInteractionObjects = [
   tableBook,
+  tableBookTop,
   bookcaseOne,
   bookcaseTwo,
   kitchenCupboard,

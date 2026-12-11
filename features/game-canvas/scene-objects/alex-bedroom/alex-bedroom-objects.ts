@@ -1,7 +1,5 @@
 import { SceneObject } from "..";
 
-// Desk -------------------------------------------------
-
 const deskComputer: SceneObject = {
   sprite: "computer-orange",
   x: 445,

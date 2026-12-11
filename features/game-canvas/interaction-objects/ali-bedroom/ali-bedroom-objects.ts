@@ -19,6 +19,36 @@ const computer: CollisionObject = {
   },
 };
 
+const mug: CollisionObject = {
+  x: 158,
+  y: 350,
+  width: 25,
+  height: 15,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent: "A cold cup of tea yuck.",
+  },
+};
+
+const mugLeft: CollisionObject = {
+  x: 150,
+  y: 360,
+  width: 15,
+  height: 25,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "right",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent: "A cold cup of tea yuck.",
+  },
+};
+
 const pizza: CollisionObject = {
   x: 515,
   y: 226,
@@ -142,9 +172,10 @@ const bedLeft: CollisionObject = {
 
 export const aliBedroomInteractionObjects = [
   computer,
+  mug,
+  mugLeft,
   pizza,
   bookShelf,
-
   cactus,
   housePlant,
   serverOne,

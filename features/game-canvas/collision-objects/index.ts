@@ -3,7 +3,7 @@ import { PlayerDirection } from "../state/types";
 
 export const COLLISION_ACTION_COLOUR = "transparent";
 export const COLLISION_COLOUR = "transparent";
-export const COLLISION_INTERACTION_COLOUR = "transparent";
+export const COLLISION_INTERACTION_COLOUR = "red";
 
 type Interaction = {
   playerDirectionToActivate: PlayerDirection;

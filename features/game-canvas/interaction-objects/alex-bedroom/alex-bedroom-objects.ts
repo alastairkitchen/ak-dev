@@ -19,6 +19,21 @@ const computer: CollisionObject = {
   },
 };
 
+const pizza: CollisionObject = {
+  x: 510,
+  y: 335,
+  width: 30,
+  height: 30,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent: "Some leftover pizza sitting on the side.",
+  },
+};
+
 const bookshelf: CollisionObject = {
   x: 235,
   y: 122,
@@ -58,6 +73,21 @@ const coffee: CollisionObject = {
   colour: COLLISION_INTERACTION_COLOUR,
   interaction: {
     playerDirectionToActivate: "left",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent: "A cup of coffee.",
+  },
+};
+
+const coffeeTop: CollisionObject = {
+  x: 180,
+  y: 229,
+  width: 15,
+  height: 10,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "down",
     modalType: null,
     cvSection: null,
     textBoxHeader: null,
@@ -115,7 +145,9 @@ export const alexBedroomInteractionObjects = [
   bookshelf,
   plant,
   coffee,
+  coffeeTop,
   tallServer,
   bedRight,
   bedLeft,
+  pizza,
 ];

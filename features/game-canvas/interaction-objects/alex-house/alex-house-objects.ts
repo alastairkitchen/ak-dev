@@ -3,7 +3,7 @@ import {
   CollisionObject,
 } from "../../collision-objects";
 
-const bookOneTop: CollisionObject = {
+const redBookTop: CollisionObject = {
   x: 166,
   y: 380,
   width: 22,
@@ -11,6 +11,22 @@ const bookOneTop: CollisionObject = {
   colour: COLLISION_INTERACTION_COLOUR,
   interaction: {
     playerDirectionToActivate: "down",
+    modalType: "projects",
+    cvSection: "projects",
+    textBoxHeader: "Personal projects",
+    textBoxContent:
+      "Rick and Morty Character Finder: A web app that displays information about characters from the American cartoon Rick and Morty. Catherine Robertson Counselling: A website for Catherine Robertson's counselling service.",
+  },
+};
+
+const redBookBottom: CollisionObject = {
+  x: 166,
+  y: 430,
+  width: 22,
+  height: 20,
+  colour: COLLISION_INTERACTION_COLOUR,
+  interaction: {
+    playerDirectionToActivate: "up",
     modalType: "projects",
     cvSection: "projects",
     textBoxHeader: "Personal projects",
@@ -175,7 +191,7 @@ const cabinetLeftBottom: CollisionObject = {
 };
 
 export const alexHouseInteractionObjects = [
-  bookOneTop,
+  redBookTop,
   bookShelfLeft,
   bookShelfRight,
   fireplace,
@@ -186,4 +202,5 @@ export const alexHouseInteractionObjects = [
   cabinetRightBottom,
   cabinetLeftTop,
   cabinetLeftBottom,
+  redBookBottom,
 ];
