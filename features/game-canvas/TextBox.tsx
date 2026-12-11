@@ -9,6 +9,7 @@ import {
   textBoxConfirmSelectionSelector,
   textBoxContentSelector,
   textBoxCurrentChunkIndexSelector,
+  textBoxHeaderSelector,
   textBoxIsOpenSelector,
   textBoxStepSelector,
 } from "../../store/appSlice";
@@ -17,12 +18,14 @@ import { IoCaretDownSharp, IoCaretUpSharp } from "react-icons/io5";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef } from "react";
 import { AppDispatch } from "../../store";
+import { HEADER_SEPARATOR } from "./utils/chunkText";
 
 export const TextBox = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   const textBoxIsOpen = useSelector(textBoxIsOpenSelector);
   const textBoxContent = useSelector(textBoxContentSelector);
+  const textBoxHeader = useSelector(textBoxHeaderSelector);
   const currentChunkIndex = useSelector(textBoxCurrentChunkIndexSelector);
   const textChunks = useSelector(textBoxChunksSelector);
   const step = useSelector(textBoxStepSelector);
@@ -95,7 +98,7 @@ export const TextBox = () => {
       bottom="60px"
       background="#f1f3ec"
       width="calc(100% - 40px)"
-      height="120px"
+      minHeight="140px"
       left="50%"
       transform="translateX(-50%)"
       borderRadius="6px"
@@ -157,11 +160,25 @@ export const TextBox = () => {
         </Icon>
       </Button>
 
-      {textChunks.length === 1 ? (
-        <Text>{textChunks[0]}</Text>
-      ) : (
-        <Text>{textChunks[currentChunkIndex]}</Text>
-      )}
+      {(() => {
+        const chunk = textChunks[currentChunkIndex] ?? textChunks[0] ?? "";
+        const headerPrefix = textBoxHeader
+          ? `${textBoxHeader}${HEADER_SEPARATOR}`
+          : null;
+
+        if (headerPrefix && chunk.startsWith(headerPrefix)) {
+          return (
+            <>
+              <Text fontWeight="bold" mb={1}>
+                {textBoxHeader}
+              </Text>
+              <Text>{chunk.slice(headerPrefix.length)}</Text>
+            </>
+          );
+        }
+
+        return <Text>{chunk}</Text>;
+      })()}
 
       {step === "close" && (
         <Button
