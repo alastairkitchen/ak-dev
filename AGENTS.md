@@ -1,0 +1,185 @@
+# AGENTS.md
+
+Guide for AI agents working in this repo. Read this first.
+
+## Project goal
+
+An interactive CV for a software engineer, built as a small top-down game in the
+style of the classic Game Boy monster-catching RPGs (Red / Blue / Silver era):
+tile-like maps, a walking sprite, and a text box at the bottom of the screen.
+
+- The player controls **Ali**, who lives in **Mallet Town**.
+- Ali's best friend **Alex** lives next door.
+- Both houses (and their bedrooms) contain items the player can interact with.
+  Some items are flavour text. Others reveal a **CV section** of Ali's software
+  engineering career.
+- **Progression:** the player must find all 5 CV sections (`summary`, `skills`,
+  `experience`, `projects`, `education`). Progress shows in the banner under the
+  canvas (`ProgressBanner`), and found sections can be reopened from there.
+- **Planned easter egg:** once all CV pieces are found, Ali's PC unlocks the
+  original **Doom**, playable in the browser. It must stay locked until then.
+- **No game engine.** Everything is plain TypeScript + React drawing to a
+  `<canvas>` with a hand-written `requestAnimationFrame` loop. Do not add a game
+  engine or canvas library (Phaser, Pixi, Kaboom, etc.).
+
+Write original content and art direction. Do not copy names, characters, sprites,
+maps or music from any existing game.
+
+## Stack
+
+- Next.js 16 (App Router) — see `package.json` for exact versions
+- React 19, TypeScript (strict)
+- Redux Toolkit + react-redux (UI / progression state)
+- Chakra UI v3 (text box, modals, banner, mobile controls), Tailwind via PostCSS
+- Jest + React Testing Library, ESLint
+
+## Commands
+
+```bash
+npm run dev      # local dev server
+npm run build    # production build
+npm run lint
+npm run test     # jest (npm run test:watch while iterating)
+```
+
+## Architecture
+
+```
+app/
+  layout.tsx, page.tsx         # page shell; renders <GameCanvas/> + <ReduxModalsContainer/>
+store/
+  index.ts                     # configureStore, RootState, AppDispatch
+  appSlice.ts                  # the one slice: text box, modals, cvProgress, game mode
+  appSlice.test.ts
+features/
+  game-canvas/
+    GameCanvas.tsx             # canvas element, TextBox, ProgressBanner, MobileControls
+    useSetupCanvas.tsx         # wires hooks together and runs the game loop
+    const.ts                   # CANVAS_WIDTH/HEIGHT, COLLISION_DEBUG flag
+    state/
+      gameState.ts             # module-level mutable game state + changeScene()
+      types.ts                 # Player, Scene, PlayerDirection, ...
+    scenes/scene-images.ts     # Scene -> background image path (public/)
+    collision-objects/
+      index.ts                 # CollisionObject + Interaction types
+      <scene>/<scene>-objects.ts   # walls, furniture, doors (doors call changeScene)
+    interaction-objects/
+      <scene>/<scene>-objects.ts   # things the player can press Enter/Space on
+    utils/
+      useUpdatePlayer.tsx      # movement + collision each frame
+      useHandleInteraction.tsx # Enter/Space -> openTextBox + setCvProgress
+      useDrawerPlayer.tsx      # sprite animation (public/character-sprites/)
+      useKeyboardInput.ts      # keysRef: Record<key, boolean>
+      useImagePreloader.tsx, drawScene.ts, would-collide.ts, chunkText.ts
+    debug/useCollisionDebug.ts # drag rectangles on canvas to measure new objects
+    TextBox.tsx                # dialogue box (advance / back / yes-no confirm)
+    ProgressBanner.tsx         # CV x/5 + icons that reopen found sections
+    MobileControls.tsx         # on-screen D-pad + A/B, writes into keysRef
+  redux-modals/
+    ReduxModalsContainer.tsx   # renders the modal matching currentOpenModal
+    modals/*Modal.tsx          # one full CV section per modal
+    useOpenModal.tsx
+  shared/                      # SharedDialog etc., barrel index.ts
+  chakra/                      # Chakra provider / color mode / toaster
+public/                        # scene backgrounds, character sprites, item gifs
+```
+
+### Two kinds of state (important)
+
+1. **Game loop state — module-level mutable objects** in
+   `features/game-canvas/state/gameState.ts`: `player`, `collisionObjects`,
+   `interactionObjects`, `currentScene`, `currentGameMode`,
+   `currentInteractionCooldownUntil`. The rAF loop reads and writes these every
+   frame. This is **intentional** — do not move them into `useState` or Redux,
+   it would cause re-render churn in the loop.
+2. **UI / progression state — Redux** (`store/appSlice.ts`): `cvProgress`,
+   text box contents and step, `currentOpenModal`, `gameMode`,
+   `introIsOpen`, `congratsMessageShown`, `interactionCooldownUntil`.
+   `useSetupCanvas` mirrors `gameMode` and the cooldown from Redux into the
+   module-level objects with `useEffect`, so the loop can read them cheaply.
+
+### Game loop (`useSetupCanvas`)
+
+Each frame: clear → draw scene background → `updatePlayer` (only when
+`gameMode === "game"`) → `handleInteraction` → draw player → draw
+collision/interaction objects (transparent unless debugging) → debug overlay.
+
+### Scenes
+
+`Scene` = `mallet-town | ali-house | alex-house | ali-bedroom | alex-bedroom`.
+Doors are `CollisionObject`s with an `action` that calls
+`changeScene(scene, x, y, currentScene, collisionObjs, interactionObjs)`.
+`wouldCollide` runs the `action` when the player touches the object.
+
+To add a scene:
+1. Add it to `Scene` in `state/types.ts`.
+2. Add the background to `public/` and `scenes/scene-images.ts`.
+3. Create `collision-objects/<scene>/` and `interaction-objects/<scene>/` files.
+4. Add door objects in both directions that call `changeScene`.
+
+Use `COLLISION_DEBUG = true` in `const.ts` to draw boxes and measure new
+objects with the mouse. Set it back to `false` before committing.
+
+### Interactions and CV progression
+
+An interaction object is a `CollisionObject` with an `interaction`:
+
+```ts
+interaction: {
+  playerDirectionToActivate: "up",   // player must face the object
+  modalType: "experience" | null,    // modal offered after the text (yes/no)
+  cvSection: "experience" | null,    // marks this CV piece as found
+  textBoxHeader: string | null,
+  textBoxContent: string | null,
+}
+```
+
+Flow: Enter/Space while touching and facing the object →
+`openTextBox(...)` (+ `setCvProgress(cvSection)` if set) → `TextBox` pages
+through `chunkText` output → on a CV item the last step is a yes/no
+**confirm** that opens the matching modal → `dismissTextBox` closes and sets a
+short interaction cooldown. Text box flow lives in Redux thunks
+(`advanceTextBox`, `retreatTextBoxChunk`, `activateTextBoxConfirmSelection`),
+shared by keyboard and `MobileControls`.
+
+Current CV items (check the files, they may change): Ali's bedroom has the
+computer (`experience`) and bookshelf (`skills`); other sections live in the
+other scenes' `interaction-objects`.
+
+### Doom easter egg (planned, not built)
+
+- Unlock rule: `cvProgress.length === 5` (all `CvSection` values found).
+  Add a selector for this rather than repeating the check.
+- Entry point: Ali's computer in
+  `interaction-objects/ali-bedroom/ali-bedroom-objects.ts`.
+- Keep the unlock generic: extend `Interaction` with something like an
+  optional locked/unlocked content variant, instead of hard-coding Doom on that
+  one object. Before unlock the PC should still show the experience section.
+- Doom should run in its own modal/overlay (e.g. a WASM / js-dos style embed)
+  and must pause the game loop (`gameMode` not `"game"`) and stop game key
+  handling while open. Only use the shareware/freely distributable Doom data.
+
+## Conventions
+
+- Feature-folder layout under `features/`; keep related code in its feature.
+- Redux: one slice per domain; reducers, thunks and selectors live in the slice
+  file. Type payloads with `PayloadAction<T>`. Selectors get an explicit
+  return type: `export const fooSelector: (state: RootState) => Foo = ...`.
+  Register new slices in `store/index.ts`.
+- Prefer native browser / React / Next APIs over new dependencies.
+- Client components need `"use client"`.
+- Movement keys: arrows or WASD. Interact: Enter or Space. Mobile controls write
+  into the same `keysRef`, so new input should go through it too.
+
+## Testing
+
+- Colocate `*.test.ts(x)` next to the file under test.
+- Test reducers, selectors, thunks and pure utils (`chunkText`, `wouldCollide`).
+  jsdom can't meaningfully assert on canvas drawing, so don't try.
+- Use RTL queries (`getByRole`, `getByText`) over snapshots.
+
+## More guidance
+
+`.github/copilot-instructions.md` and `.github/instructions/*.instructions.md`
+hold the same rules split by area (game-canvas, redux, testing). Keep them in
+sync with this file when the architecture changes.
