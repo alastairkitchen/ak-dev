@@ -27,11 +27,11 @@ const bookshelf: CollisionObject = {
   colour: COLLISION_INTERACTION_COLOUR,
   interaction: {
     playerDirectionToActivate: "up",
-    modalType: "skills",
-    cvSection: "skills",
-    textBoxHeader: "Technical Skills",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
     textBoxContent:
-      "Frontend: HTML, CSS, Sass, JavaScript (ES6+), TypeScript, React, Redux, Next.js, React Query, React Hook Form",
+      "A bookshelf brimming with comics and figurines, check it out it's a life size doom helmet!",
   },
 };
 

@@ -13,89 +13,9 @@ const bookOneTop: CollisionObject = {
     playerDirectionToActivate: "down",
     modalType: "projects",
     cvSection: "projects",
-    textBoxHeader: "Suzanne Wright Photographer",
+    textBoxHeader: "Personal projects",
     textBoxContent:
-      "A photography portfolio website showcasing the work of Suzanne Wright. Designed to present her photos in a visually appealing and interactive format. Technologies Used: Gatsby, Netlify CMS, GraphQL, React, Sass, Sketch design. Website is currently live with placeholder content.",
-  },
-};
-
-const bookTwoTop: CollisionObject = {
-  x: 199,
-  y: 380,
-  width: 22,
-  height: 20,
-  colour: COLLISION_INTERACTION_COLOUR,
-  interaction: {
-    playerDirectionToActivate: "down",
-    modalType: "projects",
-    cvSection: "projects",
-    textBoxHeader: "Catherine Robertson Counselling",
-    textBoxContent:
-      "A website for Catherine Robertson's counselling service, providing potential clients with detailed information and service offerings. Technologies Used: Next.js, Sass, Javascript, React.",
-  },
-};
-
-const bookTwoSide: CollisionObject = {
-  x: 214,
-  y: 388,
-  width: 22,
-  height: 20,
-  colour: COLLISION_INTERACTION_COLOUR,
-  interaction: {
-    playerDirectionToActivate: "left",
-    modalType: "projects",
-    cvSection: "projects",
-    textBoxHeader: "Catherine Robertson Counselling",
-    textBoxContent:
-      "A website for Catherine Robertson's counselling service, providing potential clients with detailed information and service offerings. Technologies Used: Next.js, Sass, Javascript, React.",
-  },
-};
-
-const bookThreeTop: CollisionObject = {
-  x: 485,
-  y: 379,
-  width: 22,
-  height: 20,
-  colour: COLLISION_INTERACTION_COLOUR,
-  interaction: {
-    playerDirectionToActivate: "down",
-    modalType: "projects",
-    cvSection: "projects",
-    textBoxHeader: "Rick and Morty App",
-    textBoxContent:
-      "A web app created to display information about characters and episodes of an American cartoon called Rick and Morty. Technologies used: React, React Router, Typescript, Sass, Rick and morty app.",
-  },
-};
-
-const bookThreeSide: CollisionObject = {
-  x: 470,
-  y: 391,
-  width: 21,
-  height: 26,
-  colour: COLLISION_INTERACTION_COLOUR,
-  interaction: {
-    playerDirectionToActivate: "right",
-    modalType: "projects",
-    cvSection: "projects",
-    textBoxHeader: "Rick and Morty App",
-    textBoxContent:
-      "A web app created to display information about characters and episodes of an American cartoon called Rick and Morty. Technologies used: React, React Router, Typescript, Sass, Rick and morty app.",
-  },
-};
-
-const bookFourTop: CollisionObject = {
-  x: 516,
-  y: 379,
-  width: 22,
-  height: 20,
-  colour: COLLISION_INTERACTION_COLOUR,
-  interaction: {
-    playerDirectionToActivate: "down",
-    modalType: "projects",
-    cvSection: "projects",
-    textBoxHeader: "AK Digital Game",
-    textBoxContent:
-      "A game built from scratch to demonstrate front-end development skills. Developed entirely without game libraries, using React, TypeScript, and HTML5 Canvas to handle rendering, game logic, and state management.",
+      "Rick and Morty Character Finder: A web app that displays information about characters from the American cartoon Rick and Morty. Catherine Robertson Counselling: A website for Catherine Robertson's counselling service.",
   },
 };
 
@@ -122,11 +42,11 @@ const bookShelfRight: CollisionObject = {
   colour: COLLISION_INTERACTION_COLOUR,
   interaction: {
     playerDirectionToActivate: "up",
-    modalType: "skills",
-    cvSection: "skills",
-    textBoxHeader: "Technical Skills",
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
     textBoxContent:
-      "Frontend: HTML, CSS, Sass, JavaScript (ES6+), TypeScript, React, Redux, Next.js, React Query, React Hook Form",
+      "A bookshelf that is packed full of books and comics. I can see the hobbit, game of thrones and a bunch of spawn comics.",
   },
 };
 
@@ -255,12 +175,7 @@ const cabinetLeftBottom: CollisionObject = {
 };
 
 export const alexHouseInteractionObjects = [
-  bookThreeTop,
-  bookThreeSide,
   bookOneTop,
-  bookTwoTop,
-  bookTwoSide,
-  bookFourTop,
   bookShelfLeft,
   bookShelfRight,
   fireplace,
