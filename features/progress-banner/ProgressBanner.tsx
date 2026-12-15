@@ -61,6 +61,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
 
       {/* summary */}
       <ProgressItem
+        title="Professional summary"
         active={cvProgress.includes("summary")}
         onClick={() => openModal("cvSummary")}
       >
@@ -69,6 +70,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
 
       {/* skills */}
       <ProgressItem
+        title="Technical skills"
         active={cvProgress.includes("skills")}
         onClick={() => openModal("skills")}
       >
@@ -77,6 +79,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
 
       {/* experience */}
       <ProgressItem
+        title="Professional experience"
         active={cvProgress.includes("experience")}
         onClick={() => openModal("experience")}
       >
@@ -85,6 +88,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
 
       {/* projects */}
       <ProgressItem
+        title="Personal projects"
         active={cvProgress.includes("projects")}
         onClick={() => openModal("projects")}
       >
@@ -93,6 +97,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
 
       {/* education */}
       <ProgressItem
+        title="Education"
         active={cvProgress.includes("education")}
         onClick={() => openModal("education")}
       >
