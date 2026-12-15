@@ -1,6 +1,6 @@
 "use client";
 import { RefObject } from "react";
-import { Box, Button, Flex } from "@chakra-ui/react";
+import { Button } from "@/components/ui/button";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch } from "@/store";
 import {
@@ -54,10 +54,8 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
       onPointerLeave={release(key)}
       onPointerCancel={release(key)}
       style={{ touchAction: "none", gridColumn, gridRow }}
-      size="lg"
-      variant="surface"
-      bg="white"
-      color="black"
+      variant="outline"
+      className="size-12 bg-white text-black text-lg hover:bg-white/90 dark:bg-white dark:text-black"
     >
       {label}
     </Button>
@@ -78,19 +76,8 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
   };
 
   return (
-    <Flex
-      display={{ base: "flex", md: "none" }}
-      justifyContent="space-between"
-      alignItems="center"
-      p="0 15px"
-    >
-      <Box
-        display="grid"
-        zIndex={10}
-        gridTemplateColumns="repeat(3, 48px)"
-        gridTemplateRows="repeat(3, 48px)"
-        gap={1}
-      >
+    <div className="flex items-center justify-between px-[15px] md:hidden">
+      <div className="z-10 grid grid-cols-[repeat(3,48px)] grid-rows-[repeat(3,48px)] gap-1">
         {directionButton(DIRECTION_KEYS.up, "↑", 2, 1, () =>
           textBoxStep === "confirm"
             ? dispatch(setTextBoxConfirmSelection("yes"))
@@ -103,7 +90,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
             ? dispatch(setTextBoxConfirmSelection("no"))
             : dispatch(advanceTextBox()),
         )}
-      </Box>
+      </div>
 
       <Button
         onPointerDown={pressInteraction()}
@@ -113,6 +100,6 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
       >
         A
       </Button>
-    </Flex>
+    </div>
   );
 };

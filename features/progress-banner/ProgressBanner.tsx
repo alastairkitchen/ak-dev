@@ -1,5 +1,5 @@
 import { cvProgressSelector } from "@/store/appSlice";
-import { Flex, Box, Icon, Text, FlexProps } from "@chakra-ui/react";
+import { cn } from "@/lib/utils";
 import { FaCode } from "react-icons/fa6";
 import { HiOutlineDocumentText } from "react-icons/hi";
 import { HiMiniComputerDesktop } from "react-icons/hi2";
@@ -7,53 +7,44 @@ import { LuGraduationCap } from "react-icons/lu";
 import { TbTie } from "react-icons/tb";
 import { useSelector } from "react-redux";
 import Image from "next/image";
-import { useOpenDirectModal } from "@/features/redux-modals/useOpenModal";
+import { useOpenDirectModal } from "@/features/modals/useOpenModal";
 
-const ProgressItem: React.FC<FlexProps & { active?: boolean }> = ({
-  active = false,
-  onClick,
-  children,
-  ...rest
-}) => {
+const ProgressItem: React.FC<
+  React.ComponentProps<"div"> & { active?: boolean }
+> = ({ active = false, onClick, className, children, ...rest }) => {
   return (
-    <Flex
+    <div
       onClick={active ? onClick : undefined}
-      w="30px"
-      h="30px"
-      alignItems="center"
-      justifyContent="center"
-      background={active ? "yellow.500" : "transparent"}
-      color="#000000"
-      boxShadow={active ? "0px 4px 2px black" : "none"}
-      outline="2px solid"
-      outlineColor="blackAlpha.800"
-      borderRadius="sm"
-      mb={active ? "4px" : "0px"}
-      opacity={active ? 1 : 0.5}
-      cursor={active ? "pointer" : "default"}
-      _hover={{ background: active ? "yellow.400" : "transparent" }}
+      className={cn(
+        "flex size-[30px] items-center justify-center rounded-sm text-black outline-2 outline-black/80",
+        active
+          ? "mb-1 cursor-pointer bg-yellow-500 opacity-100 shadow-[0px_4px_2px_black] hover:bg-yellow-400"
+          : "mb-0 cursor-default bg-transparent opacity-50",
+        className,
+      )}
       {...rest}
     >
       {children}
-    </Flex>
+    </div>
   );
 };
 
-export const ProgressBanner: React.FC<FlexProps> = (props) => {
+export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
+  className,
+  ...props
+}) => {
   const cvProgress = useSelector(cvProgressSelector);
 
   const { openModal } = useOpenDirectModal();
   return (
-    <Flex
-      alignItems="center"
-      height="50px"
-      bg="#bacbc5"
-      gap={2}
-      px={4}
-      color="black"
+    <div
+      className={cn(
+        "flex h-[50px] items-center gap-2 bg-game-banner px-4 text-black",
+        className,
+      )}
       {...props}
     >
-      <Box>
+      <div>
         <Image
           src="/character-sprites/down-1.png"
           alt="avatar"
@@ -61,23 +52,19 @@ export const ProgressBanner: React.FC<FlexProps> = (props) => {
           height={32}
           style={{ width: 32, height: 32 }}
         />
-      </Box>
+      </div>
 
-      <Text fontSize="sm" fontWeight="bold">
+      <p className="text-sm font-bold">
         CV:{" "}
-        <Box asChild letterSpacing="-2px" fontSize="lg">
-          <span>{cvProgress.length} / 5</span>
-        </Box>
-      </Text>
+        <span className="text-lg tracking-[-2px]">{cvProgress.length} / 5</span>
+      </p>
 
       {/* summary */}
       <ProgressItem
         active={cvProgress.includes("summary")}
         onClick={() => openModal("cvSummary")}
       >
-        <Icon>
-          <HiOutlineDocumentText size={18} />
-        </Icon>
+        <HiOutlineDocumentText size={18} />
       </ProgressItem>
 
       {/* skills */}
@@ -85,9 +72,7 @@ export const ProgressBanner: React.FC<FlexProps> = (props) => {
         active={cvProgress.includes("skills")}
         onClick={() => openModal("skills")}
       >
-        <Icon>
-          <HiMiniComputerDesktop size={19} />
-        </Icon>
+        <HiMiniComputerDesktop size={19} />
       </ProgressItem>
 
       {/* experience */}
@@ -95,9 +80,7 @@ export const ProgressBanner: React.FC<FlexProps> = (props) => {
         active={cvProgress.includes("experience")}
         onClick={() => openModal("experience")}
       >
-        <Icon>
-          <TbTie size={18} />
-        </Icon>
+        <TbTie size={18} />
       </ProgressItem>
 
       {/* projects */}
@@ -105,9 +88,7 @@ export const ProgressBanner: React.FC<FlexProps> = (props) => {
         active={cvProgress.includes("projects")}
         onClick={() => openModal("projects")}
       >
-        <Icon>
-          <FaCode size={19} />
-        </Icon>
+        <FaCode size={19} />
       </ProgressItem>
 
       {/* education */}
@@ -115,10 +96,8 @@ export const ProgressBanner: React.FC<FlexProps> = (props) => {
         active={cvProgress.includes("education")}
         onClick={() => openModal("education")}
       >
-        <Icon>
-          <LuGraduationCap size={19} />
-        </Icon>
+        <LuGraduationCap size={19} />
       </ProgressItem>
-    </Flex>
+    </div>
   );
 };

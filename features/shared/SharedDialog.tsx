@@ -1,13 +1,17 @@
-import {
-  Button,
-  CloseButton,
-  Dialog,
-  DialogRootProps,
-  Portal,
-} from "@chakra-ui/react";
+"use client";
 import { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
-interface SharedDialogProps extends Omit<DialogRootProps, "children"> {
+interface SharedDialogProps {
+  open: boolean;
   title?: string;
   children?: ReactNode;
   onClose: () => void;
@@ -18,34 +22,28 @@ export const SharedDialog: React.FC<SharedDialogProps> = ({
   onClose,
   title,
   children,
-  ...rest
 }) => {
   return (
-    <Dialog.Root
-      open={open}
-      onOpenChange={(details) => !details.open && onClose()}
-      restoreFocus={false} // xAK avoid conflicts with game focus management
-      {...rest}
-    >
-      <Portal>
-        <Dialog.Backdrop bg="black" />
-        <Dialog.Positioner>
-          <Dialog.Content>
-            <Dialog.Header>
-              {title && <Dialog.Title>{title}</Dialog.Title>}
-            </Dialog.Header>
-            <Dialog.Body>{children}</Dialog.Body>
-            <Dialog.Footer>
-              <Dialog.ActionTrigger asChild>
-                <Button variant="outline">close</Button>
-              </Dialog.ActionTrigger>
-            </Dialog.Footer>
-            <Dialog.CloseTrigger asChild>
-              <CloseButton size="sm" onClick={onClose} />
-            </Dialog.CloseTrigger>
-          </Dialog.Content>
-        </Dialog.Positioner>
-      </Portal>
-    </Dialog.Root>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+      <DialogContent
+        overlayClassName="bg-black"
+        aria-describedby={undefined}
+        // xAK don't restore focus: avoids conflicts with game focus management
+        onCloseAutoFocus={(e) => e.preventDefault()}
+        className="max-h-[90vh] overflow-y-auto"
+      >
+        <DialogHeader>
+          <DialogTitle className={title ? undefined : "sr-only"}>
+            {title ?? "Dialog"}
+          </DialogTitle>
+        </DialogHeader>
+        <div>{children}</div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">close</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

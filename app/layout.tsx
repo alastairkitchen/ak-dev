@@ -1,5 +1,6 @@
 "use client";
-import { Provider } from "../features/chakra/provider";
+import "./globals.css";
+import { ThemeProvider } from "../features/theme/ThemeProvider";
 import { store } from "../store";
 import { Provider as ReduxProvider } from "react-redux";
 
@@ -12,7 +13,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body>
         <ReduxProvider store={store}>
-          <Provider>{children}</Provider>
+          <ThemeProvider>{children}</ThemeProvider>
         </ReduxProvider>
       </body>
     </html>

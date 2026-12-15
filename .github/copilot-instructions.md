@@ -19,8 +19,8 @@ later — avoid hardcoding a single modal/content type there.
 
 ## Stack
 
-Next.js 15 (App Router), React 19, TypeScript (strict), Chakra UI v3,
-Redux Toolkit + react-redux, Tailwind via PostCSS, ESLint
+Next.js 16 (App Router), React 19, TypeScript (strict), shadcn/ui (Radix) +
+Tailwind CSS v4 via PostCSS, Redux Toolkit + react-redux, ESLint
 (`next/core-web-vitals`, `next/typescript`), Jest + React Testing Library.
 
 ## Architecture
@@ -32,7 +32,8 @@ Redux Toolkit + react-redux, Tailwind via PostCSS, ESLint
   slice file (see [store/appSlice.ts](../store/appSlice.ts)), registered in the
   single root reducer in [store/index.ts](../store/index.ts).
 - See [game-canvas instructions](instructions/game-canvas.instructions.md) for
-  canvas/game-loop specific rules.
+  canvas/game-loop specific rules, and [ui instructions](instructions/ui.instructions.md)
+  for shadcn/Tailwind component rules.
 
 ## Build and Test
 
@@ -45,3 +46,5 @@ Redux Toolkit + react-redux, Tailwind via PostCSS, ESLint
   scatter related logic outside its feature folder.
 - Don't introduce a new state-management pattern where Redux or local
   component state already fits.
+- UI is shadcn/ui + Tailwind only. Don't add Chakra, MUI, Emotion or other
+  component / CSS-in-JS libraries.

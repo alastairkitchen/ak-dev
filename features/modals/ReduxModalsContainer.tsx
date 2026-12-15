@@ -1,12 +1,12 @@
 "use client";
 import { useSelector } from "react-redux";
-import { CvSummaryModal } from "./modals/CvSummaryModal";
+import { CvSummaryModal } from "./CvSummaryModal";
 import { currentOpenModalSelector } from "../../store/appSlice";
 import { useOpenModal } from "./useOpenModal";
-import { TechnicalSkillsModal } from "./modals/TechnicalSkillsModal";
-import { ProfessionalExperienceModal } from "./modals/ProfessionalExperienceModal";
-import { PersonalProjectsModal } from "./modals/PersonalProjectsModal";
-import { EducationModal } from "./modals/EducationModal";
+import { TechnicalSkillsModal } from "./TechnicalSkillsModal";
+import { ProfessionalExperienceModal } from "./ProfessionalExperienceModal";
+import { PersonalProjectsModal } from "./PersonalProjectsModal";
+import { EducationModal } from "./EducationModal";
 
 export const ReduxModalsContainer: React.FC = () => {
   const currentOpenModal = useSelector(currentOpenModalSelector);

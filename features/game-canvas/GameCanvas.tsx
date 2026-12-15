@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useSetupCanvas } from "./useSetupCanvas";
 import { player } from "./state/gameState";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./const";
-import { Box } from "@chakra-ui/react";
 import { TextBox } from "@/features/text-box/TextBox";
 import { ProgressBanner } from "@/features/progress-banner/ProgressBanner";
 import { MobileControls } from "@/features/mobile-controls/MobileControls";
@@ -39,7 +38,7 @@ export const GameCanvas: React.FC = () => {
 
   return (
     <>
-      <Box inert={true}>
+      <div inert>
         <div>{player.x}</div>
         <div>{player.y}</div>
 
@@ -49,20 +48,14 @@ export const GameCanvas: React.FC = () => {
           {Math.round(rect.height)}
         </p>
         <button onClick={() => setUpdate(!update)}>update</button>
-      </Box>
+      </div>
 
-      <Box
+      <div
         tabIndex={0}
-        width="100%"
-        maxWidth={CANVAS_WIDTH}
-        position="relative"
-        border="1px solid"
-        borderColor="whiteAlpha.500"
-        overflow="hidden"
-        borderRadius="md"
-        mb={10}
+        className="relative mb-10 w-full overflow-hidden rounded-md border border-white/40"
+        style={{ maxWidth: CANVAS_WIDTH }}
       >
-        <Box position="relative">
+        <div className="relative">
           <canvas
             ref={canvasRef}
             height={CANVAS_HEIGHT}
@@ -76,12 +69,14 @@ export const GameCanvas: React.FC = () => {
           <TextBox />
           <ProgressBanner
             inert={gameMode === "text-box"}
-            filter={introIsOpen ? "blur(3px)" : "none"}
-            transition="filter 0.3s ease"
+            style={{
+              filter: introIsOpen ? "blur(3px)" : "none",
+              transition: "filter 0.3s ease",
+            }}
           />
-        </Box>
+        </div>
         <MobileControls keysRef={keysRef} />
-      </Box>
+      </div>
     </>
   );
 };

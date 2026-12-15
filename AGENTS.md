@@ -30,7 +30,9 @@ maps or music from any existing game.
 - Next.js 16 (App Router) — see `package.json` for exact versions
 - React 19, TypeScript (strict)
 - Redux Toolkit + react-redux (UI / progression state)
-- Chakra UI v3 (text box, modals, banner, mobile controls), Tailwind via PostCSS
+- shadcn/ui (Radix primitives via `radix-ui`) + Tailwind CSS v4 (PostCSS) for
+  the text box, modals, banner and mobile controls. `next-themes` for dark mode.
+  Icons: `react-icons` in features, `lucide-react` inside shadcn components.
 - Jest + React Testing Library, ESLint
 
 ## Commands
@@ -47,6 +49,10 @@ npm run test     # jest (npm run test:watch while iterating)
 ```
 app/
   layout.tsx, page.tsx         # page shell; renders <GameCanvas/> + <ReduxModalsContainer/>
+  globals.css                  # Tailwind import, shadcn theme tokens, game colours
+components/ui/                 # shadcn components (button, dialog), added via shadcn CLI
+lib/utils.ts                   # cn() = clsx + tailwind-merge
+components.json                # shadcn CLI config
 store/
   index.ts                     # configureStore, RootState, AppDispatch
   appSlice.ts                  # the one slice: text box, modals, cvProgress, game mode
@@ -80,12 +86,12 @@ features/
   text-box/TextBox.tsx         # dialogue box (advance / back / yes-no confirm)
   progress-banner/ProgressBanner.tsx  # CV x/5 + icons that reopen found sections
   mobile-controls/MobileControls.tsx  # on-screen D-pad + A/B, writes into keysRef
-  redux-modals/
+  modals/
     ReduxModalsContainer.tsx   # renders the modal matching currentOpenModal
-    modals/*Modal.tsx          # one full CV section per modal
+    *Modal.tsx          # one full CV section per modal
     useOpenModal.tsx
-  shared/                      # SharedDialog etc., barrel index.ts
-  chakra/                      # Chakra provider / color mode / toaster
+  shared/                      # SharedDialog (shadcn Dialog wrapper), barrel index.ts
+  theme/ThemeProvider.tsx      # next-themes provider (class="dark" on <html>)
 public/                        # scene backgrounds, character sprites, item gifs
 ```
 
@@ -117,6 +123,7 @@ Doors are `CollisionObject`s with an `action` that calls
 `wouldCollide` runs the `action` when the player touches the object.
 
 To add a scene:
+
 1. Add it to `Scene` in `state/types.ts`.
 2. Add the background to `public/` and `scenes/scene-images.ts`.
 3. Create `features/game-objects/collision-objects/<scene>/` and
@@ -174,6 +181,19 @@ other scenes' `interaction-objects`.
   Register new slices in `store/index.ts`.
 - Prefer native browser / React / Next APIs over new dependencies.
 - Client components need `"use client"`.
+- UI: use shadcn/ui + Tailwind. Do not add Chakra, MUI, Emotion or other
+  component / CSS-in-JS libraries.
+  - Add components with `npx shadcn@latest add <name>`; they land in
+    `components/ui/`. Customise with `className`, not by forking the file,
+    unless the change should apply everywhere.
+  - Merge classes with `cn()` from `@/lib/utils`.
+  - Theme tokens (`bg-background`, `text-primary`, ...) and game colours
+    (`bg-game-gold`, `bg-game-paper`, `bg-game-banner`) live in
+    `app/globals.css` under `@theme`. Add new colours there, not as one-off hex.
+  - The text box and banner sit on fixed light art, so they use fixed colours
+    (black / gold), not theme tokens that flip in dark mode.
+  - Modals go through `SharedDialog`. It stops Radix restoring focus on close
+    (`onCloseAutoFocus` preventDefault) so it does not fight game focus.
 - Movement keys: arrows or WASD. Interact: Enter or Space. Mobile controls write
   into the same `keysRef`, so new input should go through it too.
 
@@ -187,5 +207,5 @@ other scenes' `interaction-objects`.
 ## More guidance
 
 `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md`
-hold the same rules split by area (game-canvas, redux, testing). Keep them in
+hold the same rules split by area (game-canvas, redux, testing, ui). Keep them in
 sync with this file when the architecture changes.

@@ -1,11 +1,10 @@
 "use client";
-import { Box, Heading, Text } from "@chakra-ui/react";
 import { GameCanvas } from "../features/game-canvas/GameCanvas";
-import { ReduxModalsContainer } from "../features/redux-modals/ReduxModalsContainer";
+import { ReduxModalsContainer } from "../features/modals/ReduxModalsContainer";
 import {
   useOpenDirectModal,
   useOpenModal,
-} from "../features/redux-modals/useOpenModal";
+} from "../features/modals/useOpenModal";
 import { gameModeSelector } from "@/store/appSlice";
 import { useSelector } from "react-redux";
 
@@ -18,29 +17,31 @@ export default function Home() {
   return (
     <>
       <main>
-        <Box maxW="900px" margin="0 auto">
-          <Heading as="h1">Hi my name is Alastair Kitchen</Heading>
+        <div className="mx-auto max-w-[900px]">
+          <h1 className="text-xl font-semibold">
+            Hi my name is Alastair Kitchen
+          </h1>
 
-          <Text>
-            I'm a frontend developer that specialises in solving problems using
-            React, Typescript, Html and css
-          </Text>
+          <p>
+            I&apos;m a frontend developer that specialises in solving problems
+            using React, Typescript, Html and css
+          </p>
 
-          <Text>Explore my Cv</Text>
+          <p>Explore my Cv</p>
 
           <GameCanvas />
 
-          {/* <Box inert={gameMode === "text-box"}>
+          {/* <div inert={gameMode === "text-box"}>
             <Button onClick={() => openCVSummaryModal()}>Summary</Button>
             <Button onClick={() => openSkillsModal()}>Technical Skills</Button>
             <Button onClick={() => openModal("experience")}>Experience</Button>
             <Button onClick={() => openModal("projects")}>projects</Button>
             <Button onClick={() => openModal("education")}>education</Button>
-            <Text>
-              Alternaitavely <Link>Download cv as PDF</Link>
-            </Text>
-          </Box> */}
-        </Box>
+            <p>
+              Alternaitavely <a href="#">Download cv as PDF</a>
+            </p>
+          </div> */}
+        </div>
       </main>
       <ReduxModalsContainer />
       <footer>Add something here</footer>

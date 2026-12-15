@@ -13,12 +13,23 @@ import {
   textBoxIsOpenSelector,
   textBoxStepSelector,
 } from "@/store/appSlice";
-import { Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { IoCaretDownSharp, IoCaretUpSharp } from "react-icons/io5";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef } from "react";
 import { AppDispatch } from "@/store";
 import { HEADER_SEPARATOR } from "@/features/game-canvas/utils/chunkText";
+
+// Text box sits on light paper in every theme, so colours are fixed.
+const POPUP_BUTTON = "absolute right-0 top-[-10px] -translate-y-full";
+const DARK_BUTTON =
+  "bg-black text-white hover:bg-black/80 focus:bg-game-gold focus:text-black";
+const GOLD_BUTTON = "bg-game-gold text-black hover:bg-game-gold/90";
+const ARROW_BUTTON = cn(
+  "absolute right-[5px] size-[30px] min-w-0 p-0 [&_svg:not([class*='size-'])]:size-5",
+  GOLD_BUTTON,
+);
 
 export const TextBox = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -97,30 +108,11 @@ export const TextBox = () => {
   }
 
   return (
-    <Box
-      position="absolute"
-      bottom="60px"
-      background="#f1f3ec"
-      width="calc(100% - 40px)"
-      minHeight="140px"
-      left="50%"
-      transform="translateX(-50%)"
-      borderRadius="6px"
-      border="3px solid black"
-      color="black"
-      padding="10px"
-      paddingRight="45px"
-    >
+    <div className="absolute bottom-[60px] left-1/2 min-h-[140px] w-[calc(100%-40px)] -translate-x-1/2 rounded-[6px] border-[3px] border-black bg-game-paper p-[10px] pr-[45px] text-black">
       {step === "start" && (
         <Button
           ref={startGameButtonRef}
-          position="absolute"
-          top="-10px"
-          right="0"
-          height="30px"
-          transform="translateY(-100%)"
-          px={3}
-          _focus={{ bg: "#d0a207" }}
+          className={cn(POPUP_BUTTON, DARK_BUTTON, "h-[30px] px-3")}
           onClick={() => dispatch(startGame())}
         >
           Start Game
@@ -129,39 +121,22 @@ export const TextBox = () => {
 
       <Button
         ref={continueButtonRef}
-        position="absolute"
-        bottom="5px"
-        right="5px"
-        width="30px"
-        height="30px"
-        minW="0"
-        p={0}
-        bg="#d0a207"
+        aria-label="Next message"
+        className={cn(ARROW_BUTTON, "bottom-[5px]")}
+        style={{ opacity: isLastChunk ? 0.3 : 1 }}
         onClick={() => dispatch(advanceTextBox())}
-        opacity={isLastChunk ? 0.3 : 1}
       >
-        <Icon>
-          <IoCaretDownSharp size="20px" />
-        </Icon>
+        <IoCaretDownSharp />
       </Button>
 
       <Button
         ref={previousButtonRef}
         aria-label="Previous message"
-        position="absolute"
-        bottom="40px"
-        right="5px"
-        width="30px"
-        height="30px"
-        minW="0"
-        p={0}
-        bg="#d0a207"
+        className={cn(ARROW_BUTTON, "bottom-[40px]")}
+        style={{ opacity: currentChunkIndex > 0 ? 1 : 0.3 }}
         onClick={() => dispatch(retreatTextBoxChunk())}
-        opacity={currentChunkIndex > 0 ? 1 : 0.3}
       >
-        <Icon>
-          <IoCaretUpSharp size="20px" />
-        </Icon>
+        <IoCaretUpSharp />
       </Button>
 
       {(() => {
@@ -173,56 +148,40 @@ export const TextBox = () => {
         if (headerPrefix && chunk.startsWith(headerPrefix)) {
           return (
             <>
-              <Text fontWeight="bold" mb={1}>
-                {textBoxHeader}
-              </Text>
-              <Text>{chunk.slice(headerPrefix.length)}</Text>
+              <p className="mb-1 font-bold">{textBoxHeader}</p>
+              <p>{chunk.slice(headerPrefix.length)}</p>
             </>
           );
         }
 
-        return <Text>{chunk}</Text>;
+        return <p>{chunk}</p>;
       })()}
 
       {step === "close" && (
         <Button
+          className={cn(POPUP_BUTTON, GOLD_BUTTON, "w-[60px] min-w-0 p-0")}
           onClick={() => dispatch(dismissTextBox())}
-          top="-10px"
-          position="absolute"
-          transform="translateY(-100%)"
-          right="0"
-          minW="0"
-          p={0}
-          width="60px"
-          bg="#d0a207"
         >
           Close
         </Button>
       )}
 
-      {step === "confirm" && <Text mt={2}>Read more?</Text>}
+      {step === "confirm" && <p className="mt-2">Read more?</p>}
 
       {step === "confirm" && (
-        <Flex
-          position="absolute"
-          top="-10px"
-          transform="translateY(-100%)"
-          right="0"
-          background="inherit"
-          border="inherit"
-          borderRadius="inherit"
-          width="60px"
-          flexDirection="column"
-          gap="5px"
+        <div
+          className={cn(POPUP_BUTTON, "flex w-[60px] flex-col gap-[5px]")}
+          style={{
+            background: "inherit",
+            border: "inherit",
+            borderRadius: "inherit",
+          }}
         >
           <Button
             ref={yesButtonRef}
             data-focus-element-id="yes-button"
+            className={cn(DARK_BUTTON, "w-full min-w-0 p-0")}
             onClick={() => dispatch(advanceTextBox())}
-            minW="0"
-            p={0}
-            width="100%"
-            _focus={{ bg: "#d0a207" }}
           >
             Yes
           </Button>
@@ -230,16 +189,13 @@ export const TextBox = () => {
           <Button
             ref={noButtonRef}
             data-focus-element-id="no-button"
+            className={cn(DARK_BUTTON, "w-full min-w-0 p-0")}
             onClick={() => dispatch(dismissTextBox())}
-            minW="0"
-            p={0}
-            width="100%"
-            _focus={{ bg: "#d0a207" }}
           >
             No
           </Button>
-        </Flex>
+        </div>
       )}
-    </Box>
+    </div>
   );
 };
