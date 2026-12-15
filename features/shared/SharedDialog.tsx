@@ -34,7 +34,7 @@ export const SharedDialog: React.FC<SharedDialogProps> = ({
         className="top-[10vh] max-h-[80vh] translate-y-0 overflow-y-auto sm:max-w-[800px]"
       >
         <DialogHeader>
-          <DialogTitle className={title ? undefined : "sr-only"}>
+          <DialogTitle className={title ? "text-yellow-500" : "sr-only"}>
             {title ?? "Dialog"}
           </DialogTitle>
         </DialogHeader>
@@ -43,7 +43,9 @@ export const SharedDialog: React.FC<SharedDialogProps> = ({
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">close</Button>
+            <Button className="bg-game-gold text-black hover:bg-game-gold/90">
+              close
+            </Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

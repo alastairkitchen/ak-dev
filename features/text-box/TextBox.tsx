@@ -32,13 +32,11 @@ import {
   ContentLoadError,
 } from "@/features/content/ContentErrorBoundary";
 
-// Throws when the doc failed, so the ContentErrorBoundary shows its fallback.
 const TextBoxBody = ({ text, failed }: { text: string; failed: boolean }) => {
   if (failed) throw new ContentLoadError();
   return <p>{text}</p>;
 };
 
-// Text box sits on light paper in every theme, so colours are fixed.
 const POPUP_BUTTON = "absolute right-0 top-[-10px] -translate-y-full";
 const DARK_BUTTON =
   "bg-black text-white hover:bg-black/80 focus:bg-game-gold focus:text-black";
@@ -173,7 +171,6 @@ export const TextBox = () => {
           : null;
         const hasHeader = !!headerPrefix && chunk.startsWith(headerPrefix);
         const body = hasHeader ? chunk.slice(headerPrefix.length) : chunk;
-        // The progress message is ours, not doc copy, so it never fails.
         const isDocChunk = !(isProgressChunkFirst && currentChunkIndex === 0);
 
         return (

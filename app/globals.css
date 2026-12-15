@@ -26,6 +26,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --blur-sm: 3px;
 
   /* Game palette */
   --color-game-gold: #d0a207;
@@ -83,8 +84,4 @@
   body {
     @apply bg-background text-foreground;
   }
-}
-
-@theme inline {
-  --blur-sm: 3px;
 }
