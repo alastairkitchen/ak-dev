@@ -1,8 +1,8 @@
 import { COLLISION_ACTION_COLOUR, COLLISION_COLOUR, CollisionObject } from "..";
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../../const";
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@/features/game-canvas/const";
 import { aliBedroomInteractionObjects } from "../../interaction-objects/ali-bedroom/ali-bedroom-objects";
 import { malletTownInteractionObjects } from "../../interaction-objects/mallet-town/mallet-town-objects";
-import { changeScene, currentScene } from "../../state/gameState";
+import { changeScene, currentScene } from "@/features/game-canvas/state/gameState";
 import { aliBedroomCollisionObjects } from "../ali-bedroom/ali-bedroom-objects";
 import { malletTownCollisionObjects } from "../mallet-town/mallet-town-objects";
 

@@ -1,5 +1,5 @@
-import { CvSection, ModalType } from "../../../store/appSlice";
-import { PlayerDirection } from "../state/types";
+import { CvSection, ModalType } from "@/store/appSlice";
+import { PlayerDirection } from "@/features/game-canvas/state/types";
 
 export const COLLISION_ACTION_COLOUR = "transparent";
 export const COLLISION_COLOUR = "transparent";

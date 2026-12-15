@@ -1,4 +1,4 @@
-import { CollisionObject } from "../collision-objects";
+import { CollisionObject } from "@/features/game-objects/collision-objects";
 import {
   CurrentCooldownUntil,
   CurrentGameMode,

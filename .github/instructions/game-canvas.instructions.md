@@ -1,6 +1,6 @@
 ---
 description: "Use when working in features/game-canvas — the canvas game loop, scenes, player movement, and collision/interaction objects."
-applyTo: "features/game-canvas/**"
+applyTo: "features/{game-canvas,game-objects}/**"
 ---
 
 # Game Canvas Guidelines
@@ -12,9 +12,9 @@ applyTo: "features/game-canvas/**"
   outside React state so the `requestAnimationFrame` loop can read/write them
   every frame without re-render overhead. Do not refactor these into
   `useState`/Redux; that would reintroduce render churn into the game loop.
-- Each scene has a matching `collision-objects/<scene>/` and
+- Each scene has a matching `features/game-objects/collision-objects/<scene>/` and
   `interaction-objects/<scene>/` file exporting an array of `CollisionObject`
-  (see [ali-bedroom-objects.ts](../../features/game-canvas/interaction-objects/ali-bedroom/ali-bedroom-objects.ts)).
+  (see [ali-bedroom-objects.ts](../../features/game-objects/interaction-objects/ali-bedroom/ali-bedroom-objects.ts)).
   Interaction objects additionally set `interaction`: `playerDirectionToActivate`,
   `modalType`, `cvSection`, `textBoxHeader`, `textBoxContent`.
 - Adding a new scene means: add both a `collision-objects/<scene>/` and

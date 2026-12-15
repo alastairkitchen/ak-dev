@@ -4,9 +4,9 @@ import { useSetupCanvas } from "./useSetupCanvas";
 import { player } from "./state/gameState";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./const";
 import { Box } from "@chakra-ui/react";
-import { TextBox } from "./TextBox";
-import { ProgressBanner } from "./ProgressBanner";
-import { MobileControls } from "./MobileControls";
+import { TextBox } from "@/features/text-box/TextBox";
+import { ProgressBanner } from "@/features/progress-banner/ProgressBanner";
+import { MobileControls } from "@/features/mobile-controls/MobileControls";
 import { useDispatch, useSelector } from "react-redux";
 import {
   gameModeSelector,

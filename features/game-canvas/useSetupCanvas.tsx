@@ -18,9 +18,9 @@ import {
 } from "./utils/drawScene";
 import { useCollisionDebug } from "./debug/useCollisionDebug";
 import { COLLISION_DEBUG } from "./const";
-import { SCENE_OBJECTS } from "./scene-objects/scene-objects";
-import { malletTownCollisionObjects } from "./collision-objects/mallet-town/mallet-town-objects";
-import { malletTownInteractionObjects } from "./interaction-objects/mallet-town/mallet-town-objects";
+import { SCENE_OBJECTS } from "@/features/game-objects/scene-objects/scene-objects";
+import { malletTownCollisionObjects } from "@/features/game-objects/collision-objects/mallet-town/mallet-town-objects";
+import { malletTownInteractionObjects } from "@/features/game-objects/interaction-objects/mallet-town/mallet-town-objects";
 import {
   player,
   collisionObjects,

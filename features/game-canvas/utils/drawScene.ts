@@ -1,5 +1,5 @@
-import { CollisionObject } from "../collision-objects";
-import { SceneObject } from "../scene-objects";
+import { CollisionObject } from "@/features/game-objects/collision-objects";
+import { SceneObject } from "@/features/game-objects/scene-objects";
 import { CurrentScene } from "../state/types";
 import { ObjectImages, SceneImages } from "./useImagePreloader";
 

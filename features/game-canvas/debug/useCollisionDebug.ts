@@ -17,8 +17,6 @@ type DebugInteractionState = {
 
 const HANDLE_SIZE = 8;
 
-// Draggable/resizable rectangle overlay used to measure collision boxes on the
-// background image. Only wired up when COLLISION_DEBUG is enabled.
 export const useCollisionDebug = (
   canvasRef: RefObject<HTMLCanvasElement | null>,
 ) => {

@@ -7,7 +7,7 @@ import { LuGraduationCap } from "react-icons/lu";
 import { TbTie } from "react-icons/tb";
 import { useSelector } from "react-redux";
 import Image from "next/image";
-import { useOpenDirectModal } from "../redux-modals/useOpenModal";
+import { useOpenDirectModal } from "@/features/redux-modals/useOpenModal";
 
 const ProgressItem: React.FC<FlexProps & { active?: boolean }> = ({
   active = false,

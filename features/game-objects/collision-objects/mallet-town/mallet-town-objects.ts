@@ -1,4 +1,4 @@
-import { changeScene, currentScene } from "../../state/gameState";
+import { changeScene, currentScene } from "@/features/game-canvas/state/gameState";
 import { alexHouseCollisionObjects } from "../alex-house/alex-house-objects";
 import { COLLISION_ACTION_COLOUR, COLLISION_COLOUR, CollisionObject } from "..";
 import { aliHouseCollisionObjects } from "../ali-house/ali-house-objects";

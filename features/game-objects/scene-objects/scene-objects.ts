@@ -1,5 +1,5 @@
 import { SceneObject } from ".";
-import { Scene } from "../state/types";
+import { Scene } from "@/features/game-canvas/state/types";
 import { aliHouseSceneObjects } from "./ali-house/ali-house-objects";
 import { aliBedroomSceneObjects } from "./ali-bedroom/ali-bedroom-objects";
 import { alexHouseSceneObjects } from "./alex-house/alex-house-objects";

@@ -1,4 +1,4 @@
-import { CollisionObject } from "../collision-objects";
+import { CollisionObject } from "@/features/game-objects/collision-objects";
 import { currentGameMode, movementInputLock } from "../state/gameState";
 import { Player } from "../state/types";
 import { wouldCollide } from "./would-collide";

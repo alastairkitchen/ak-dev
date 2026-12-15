@@ -60,6 +60,14 @@ features/
       gameState.ts             # module-level mutable game state + changeScene()
       types.ts                 # Player, Scene, PlayerDirection, ...
     scenes/scene-images.ts     # Scene -> background image path (public/)
+    utils/
+      useUpdatePlayer.tsx      # movement + collision each frame
+      useHandleInteraction.tsx # Enter/Space -> openTextBox + setCvProgress
+      useDrawerPlayer.tsx      # sprite animation (public/character-sprites/)
+      useKeyboardInput.ts      # keysRef: Record<key, boolean>
+      useImagePreloader.tsx, drawScene.ts, would-collide.ts, chunkText.ts
+    debug/useCollisionDebug.ts # drag rectangles on canvas to measure new objects
+  game-objects/
     collision-objects/
       index.ts                 # CollisionObject + Interaction types
       <scene>/<scene>-objects.ts   # walls, furniture, doors (doors call changeScene)
@@ -69,16 +77,9 @@ features/
       index.ts                     # SceneObject type + OBJECT_IMAGE_SRC (public/objects/)
       scene-objects.ts             # SCENE_OBJECTS: Scene -> SceneObject[]
       <scene>/<scene>-objects.ts   # sprites drawn over the background (drawObjects)
-    utils/
-      useUpdatePlayer.tsx      # movement + collision each frame
-      useHandleInteraction.tsx # Enter/Space -> openTextBox + setCvProgress
-      useDrawerPlayer.tsx      # sprite animation (public/character-sprites/)
-      useKeyboardInput.ts      # keysRef: Record<key, boolean>
-      useImagePreloader.tsx, drawScene.ts, would-collide.ts, chunkText.ts
-    debug/useCollisionDebug.ts # drag rectangles on canvas to measure new objects
-    TextBox.tsx                # dialogue box (advance / back / yes-no confirm)
-    ProgressBanner.tsx         # CV x/5 + icons that reopen found sections
-    MobileControls.tsx         # on-screen D-pad + A/B, writes into keysRef
+  text-box/TextBox.tsx         # dialogue box (advance / back / yes-no confirm)
+  progress-banner/ProgressBanner.tsx  # CV x/5 + icons that reopen found sections
+  mobile-controls/MobileControls.tsx  # on-screen D-pad + A/B, writes into keysRef
   redux-modals/
     ReduxModalsContainer.tsx   # renders the modal matching currentOpenModal
     modals/*Modal.tsx          # one full CV section per modal
@@ -118,7 +119,8 @@ Doors are `CollisionObject`s with an `action` that calls
 To add a scene:
 1. Add it to `Scene` in `state/types.ts`.
 2. Add the background to `public/` and `scenes/scene-images.ts`.
-3. Create `collision-objects/<scene>/` and `interaction-objects/<scene>/` files.
+3. Create `features/game-objects/collision-objects/<scene>/` and
+   `features/game-objects/interaction-objects/<scene>/` files.
 4. Add door objects in both directions that call `changeScene`.
 
 Use `COLLISION_DEBUG = true` in `const.ts` to draw boxes and measure new
@@ -155,7 +157,7 @@ other scenes' `interaction-objects`.
 - Unlock rule: `cvProgress.length === 5` (all `CvSection` values found).
   Add a selector for this rather than repeating the check.
 - Entry point: Ali's computer in
-  `interaction-objects/ali-bedroom/ali-bedroom-objects.ts`.
+  `features/game-objects/interaction-objects/ali-bedroom/ali-bedroom-objects.ts`.
 - Keep the unlock generic: extend `Interaction` with something like an
   optional locked/unlocked content variant, instead of hard-coding Doom on that
   one object. Before unlock the PC should still show the experience section.

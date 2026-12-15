@@ -2,7 +2,7 @@
 import { RefObject } from "react";
 import { Box, Button, Flex } from "@chakra-ui/react";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch } from "../../store";
+import { AppDispatch } from "@/store";
 import {
   activateTextBoxConfirmSelection,
   advanceTextBox,
@@ -10,7 +10,7 @@ import {
   setTextBoxConfirmSelection,
   textBoxIsOpenSelector,
   textBoxStepSelector,
-} from "../../store/appSlice";
+} from "@/store/appSlice";
 
 type MobileControlsProps = {
   keysRef: RefObject<Record<string, boolean>>;

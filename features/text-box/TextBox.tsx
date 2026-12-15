@@ -12,13 +12,13 @@ import {
   textBoxHeaderSelector,
   textBoxIsOpenSelector,
   textBoxStepSelector,
-} from "../../store/appSlice";
+} from "@/store/appSlice";
 import { Box, Button, Flex, Icon, Text } from "@chakra-ui/react";
 import { IoCaretDownSharp, IoCaretUpSharp } from "react-icons/io5";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef } from "react";
-import { AppDispatch } from "../../store";
-import { HEADER_SEPARATOR } from "./utils/chunkText";
+import { AppDispatch } from "@/store";
+import { HEADER_SEPARATOR } from "@/features/game-canvas/utils/chunkText";
 
 export const TextBox = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -51,7 +51,11 @@ export const TextBox = () => {
     if (step === "advance" || step === "close") {
       continueButtonRef.current?.focus();
     }
-  }, [textBoxIsOpen, step, confirmSelection]);
+
+    if (step === "start") {
+      startGameButtonRef.current?.focus();
+    }
+  }, [textBoxIsOpen, textBoxContent, step, confirmSelection]);
 
   useEffect(() => {
     stepRef.current = step;

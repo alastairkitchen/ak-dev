@@ -1,7 +1,7 @@
 import { COLLISION_ACTION_COLOUR, COLLISION_COLOUR, CollisionObject } from "..";
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../../const";
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@/features/game-canvas/const";
 import { aliHouseInteractionObjects } from "../../interaction-objects/ali-house/ali-house-objects";
-import { changeScene, currentScene } from "../../state/gameState";
+import { changeScene, currentScene } from "@/features/game-canvas/state/gameState";
 import { aliHouseCollisionObjects } from "../ali-house/ali-house-objects";
 
 // Bounds -----------------------------------------
