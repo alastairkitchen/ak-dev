@@ -230,9 +230,13 @@ code, so it can't go stale.
     (black / gold), not theme tokens that flip in dark mode.
   - Modals go through `SharedDialog`. It stops Radix restoring focus on close
     (`onCloseAutoFocus` preventDefault) so it does not fight game focus.
-    Pass `pages` (one node per page) for paged mode (`PagedDialogBody`):
-    close / prev / next / dots sit outside the card, the card slides off
-    screen and the next one fades in (Motion). Arrow Left/Right page too.
+    Layout (`PagedDialogBody`): with a `title`, a header panel (title + close)
+    sits above a content panel. Pass `pages` (one node per page) for paging:
+    prev / next sit inside the content panel at the bottom left (page
+    scrolls above them), yellow chevron icons next to close in the header
+    (disabled at ends), dots below the panel; the content
+    panel slides off screen and the next fades in (Motion), header stays.
+    Arrow Left/Right page too. `children` = one page, no paging controls.
 - Movement keys: arrows or WASD. Interact: Enter or Space. Mobile controls write
   into the same `keysRef`, so new input should go through it too.
 

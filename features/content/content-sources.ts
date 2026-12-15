@@ -35,16 +35,40 @@ export const CONTENT_SOURCES: Partial<Record<ContentId, ContentSource>> = {
     docId: "1HLK7ggQQgRdxVkLfD3Ur_ZYYjdn5IXRC-IeO_XdWXvU",
     format: "txt",
   },
-  "modal.experience": {
+  "modal.experience.1": {
     docId: "1OCGhD7x4w3xixxjgCDQyEuXVJGaDdkYEnTZmHDXGjjw",
+    format: "md",
+  },
+  "modal.experience.2": {
+    docId: "1PNbCmaYwHAziheJwqNei1_GB7YFPjxRM94hfxbOTtM4",
+    format: "md",
+  },
+  "modal.experience.3": {
+    docId: "1sSRFqAIrrzRD9X3cGfGtvi7phpoHBAJWhjcNp8afL9s",
+    format: "md",
+  },
+  "modal.experience.4": {
+    docId: "1p4gdjiRN_Z-FZ_cPb0zPkp9XkTR5BvCjfSDryPQiKlU",
+    format: "md",
+  },
+  "modal.experience.5": {
+    docId: "1q7wWlUH5onsb2JlHUAL4_E1sKjp8ci-F0tzNiRFtEdc",
     format: "md",
   },
   "textbox.projects": {
     docId: "1_QZig_9pmETqH26LxQnduyG38dmcQPIEtzCMrBWOPHw",
     format: "txt",
   },
-  "modal.projects": {
+  "modal.projects.1": {
     docId: "192JeMblHVI9VMJnUtbAjg3ExZriWDGZvHAQz-K1awBY",
+    format: "md",
+  },
+  "modal.projects.2": {
+    docId: "1fgIX92CC7Q6zO8L3MH3MamTCf_toqgmoyGP-52eRq4w",
+    format: "md",
+  },
+  "modal.projects.3": {
+    docId: "1TEWB7NWJ8rmvwqsn1m_fZW0ySvk3w1aBKGdnXNeJ554",
     format: "md",
   },
   "textbox.education": {
@@ -73,6 +97,20 @@ export const CONTENT_SOURCES: Partial<Record<ContentId, ContentSource>> = {
 export const SKILLS_MODAL_PAGES: ContentId[] = [
   "modal.skills.1",
   "modal.skills.2",
+];
+
+export const EXPERIENCE_MODAL_PAGES: ContentId[] = [
+  "modal.experience.1",
+  "modal.experience.2",
+  "modal.experience.3",
+  "modal.experience.4",
+  "modal.experience.5",
+];
+
+export const PROJECTS_MODAL_PAGES: ContentId[] = [
+  "modal.projects.1",
+  "modal.projects.2",
+  "modal.projects.3",
 ];
 
 export type ContentEntries = Partial<Record<ContentId, string>>;

@@ -197,16 +197,22 @@ export const TextBox = () => {
         </Button>
       )}
 
-      {step === "confirm" && <p className="mt-2">Read more?</p>}
+      {step === "confirm" && (
+        <a
+          href="#"
+          className="block mt-2"
+          onClick={() => dispatch(advanceTextBox())}
+        >
+          Read more?
+        </a>
+      )}
 
       {step === "confirm" && (
         <div
-          className={cn(POPUP_BUTTON, "flex w-[60px] flex-col gap-[5px]")}
-          style={{
-            background: "inherit",
-            border: "inherit",
-            borderRadius: "inherit",
-          }}
+          className={cn(
+            POPUP_BUTTON,
+            "flex w-[60px] flex-col gap-[5px] bg-transparent",
+          )}
         >
           <Button
             ref={yesButtonRef}

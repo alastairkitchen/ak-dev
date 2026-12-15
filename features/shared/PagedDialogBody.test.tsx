@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { SharedDialog } from "./SharedDialog";
 
 // Reduced motion: opacity-only, keeps jsdom assertions simple.
@@ -13,7 +13,11 @@ const renderPaged = (onClose = jest.fn()) => {
       open
       onClose={onClose}
       title="Technical Skills"
-      pages={[<p key="1">Page one</p>, <p key="2">Page two</p>, <p key="3">Page three</p>]}
+      pages={[
+        <p key="1">Page one</p>,
+        <p key="2">Page two</p>,
+        <p key="3">Page three</p>,
+      ]}
     />,
   );
   return { onClose };
@@ -25,7 +29,9 @@ describe("SharedDialog paged mode", () => {
 
     expect(screen.getByText("Page one")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Previous page" })).toBeNull();
-    expect(screen.getAllByRole("button", { name: /Go to page/ })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: /Go to page/ })).toHaveLength(
+      3,
+    );
     expect(
       screen.getByRole("button", { name: "Go to page 1" }),
     ).toHaveAttribute("aria-current", "page");
@@ -46,10 +52,24 @@ describe("SharedDialog paged mode", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Go to page 3" }));
     expect(await screen.findByText("Page three")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Next page" })).toBeNull();
+    // Buttons live in the panel, so wait for the old panel to exit.
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Next page" })).toBeNull(),
+    );
     expect(
       screen.getByRole("button", { name: "Go to page 3" }),
     ).toHaveAttribute("aria-current", "page");
+  });
+
+  it("header prev / next icons change page, disabled at ends", async () => {
+    renderPaged();
+
+    expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(await screen.findByText("Page two")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+    expect(await screen.findByText("Page one")).toBeInTheDocument();
   });
 
   it("ArrowRight advances a page", async () => {
@@ -64,6 +84,26 @@ describe("SharedDialog paged mode", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("title shows in header panel with close button", () => {
+    renderPaged();
+
+    const heading = screen.getByRole("heading", { name: "Technical Skills" });
+    expect(heading.parentElement).toContainElement(
+      screen.getByRole("button", { name: "Close" }),
+    );
+  });
+
+  it("children render as one page", () => {
+    render(
+      <SharedDialog open onClose={jest.fn()} title="Education">
+        <p>Single</p>
+      </SharedDialog>,
+    );
+
+    expect(screen.getByText("Single")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Next page" })).toBeNull();
   });
 
   it("single page shows no nav controls", () => {

@@ -3,6 +3,7 @@ import { SharedDialog } from "../shared";
 import { MarkdownContent } from "./MarkdownContent";
 import { useDispatch } from "react-redux";
 import { closeTextBox } from "@/store/appSlice";
+import { EXPERIENCE_MODAL_PAGES } from "@/features/content/content-sources";
 
 export const ProfessionalExperienceModal: React.FC<
   ComponentProps<typeof SharedDialog>
@@ -19,8 +20,9 @@ export const ProfessionalExperienceModal: React.FC<
       open={open}
       onClose={handleOnClose}
       title="Professional Experience"
-    >
-      <MarkdownContent contentId="modal.experience" />
-    </SharedDialog>
+      pages={EXPERIENCE_MODAL_PAGES.map((id) => (
+        <MarkdownContent key={id} contentId={id} />
+      ))}
+    />
   );
 };

@@ -1,6 +1,11 @@
 "use client";
 import { KeyboardEvent, ReactNode, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, Variants } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  Variants,
+} from "motion/react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { Button } from "@/components/ui/button";
@@ -10,7 +15,6 @@ import { cn } from "@/lib/utils";
 
 type Direction = 1 | -1;
 
-// Old card slides fully off screen, new card fades in once it has cleared.
 const slideVariants: Variants = {
   enter: { x: 0, opacity: 0, scale: 0.97 },
   center: {
@@ -32,8 +36,19 @@ const fadeVariants: Variants = {
   exit: { opacity: 0, transition: { duration: 0.15 } },
 };
 
+const panelClassName = "bg-background rounded-lg border shadow-lg";
+
 const controlClassName =
   "rounded-full bg-game-gold text-black shadow-lg hover:bg-game-gold/90";
+
+const headerIconClassName =
+  "text-yellow-500 transition-opacity hover:text-yellow-400 disabled:pointer-events-none disabled:opacity-30";
+
+const CloseButton: React.FC = () => (
+  <DialogClose aria-label="Close" className={headerIconClassName}>
+    <IoClose className="size-5 cursor-pointer" />
+  </DialogClose>
+);
 
 interface PagedDialogBodyProps {
   title?: string;
@@ -49,6 +64,9 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
   const total = pages.length;
   const hasPrev = index > 0;
   const hasNext = index < total - 1;
+  const isLastPage = index + 1 === total;
+
+  console.dir(isLastPage);
 
   const goTo = (next: number) => {
     if (next === index || next < 0 || next >= total) return;
@@ -61,94 +79,130 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
   };
 
   return (
-    <div className="relative" onKeyDown={handleKeyDown}>
-      {/* Title for screen readers; visible heading sits in the moving card */}
-      <DialogTitle className="sr-only">{title ?? "Dialog"}</DialogTitle>
-
-      <AnimatePresence
-        initial={false}
-        custom={direction}
-        mode="popLayout"
+    <div className="relative flex flex-col gap-2" onKeyDown={handleKeyDown}>
+      <div
+        className={cn(
+          panelClassName,
+          "flex items-center justify-between gap-4 px-6 py-4",
+        )}
       >
-        <motion.div
-          key={index}
-          custom={direction}
-          variants={reduceMotion ? fadeVariants : slideVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          aria-live="polite"
-          className="bg-background max-h-[75vh] w-full overflow-y-auto rounded-lg border p-6 shadow-lg"
-        >
-          {title && (
-            <p
-              aria-hidden
-              className="mb-4 text-lg leading-none font-semibold text-yellow-500"
-            >
-              {title}
-            </p>
+        <DialogTitle className="text-lg leading-none font-semibold text-yellow-500">
+          {title}
+        </DialogTitle>
+        <div className="flex items-center gap-3">
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous"
+                disabled={!hasPrev}
+                onClick={() => goTo(index - 1)}
+                className={headerIconClassName}
+              >
+                <FaChevronLeft className="size-3 cursor-pointer" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next"
+                disabled={!hasNext}
+                onClick={() => goTo(index + 1)}
+                className={headerIconClassName}
+              >
+                <FaChevronRight className="size-3 cursor-pointer" />
+              </button>
+            </>
           )}
-          <ContentErrorBoundary>{pages[index]}</ContentErrorBoundary>
-        </motion.div>
-      </AnimatePresence>
-
-      <DialogClose asChild>
-        <Button
-          size="icon"
-          aria-label="Close"
-          className={cn(controlClassName, "absolute -top-12 right-0")}
-        >
-          <IoClose className="size-5" />
-        </Button>
-      </DialogClose>
-
-      {hasPrev && (
-        <Button
-          size="icon-lg"
-          aria-label="Previous page"
-          onClick={() => goTo(index - 1)}
-          className={cn(
-            controlClassName,
-            "absolute top-1/2 left-2 -translate-y-1/2 sm:left-0 sm:-translate-x-[calc(100%+1rem)]",
-          )}
-        >
-          <FaChevronLeft />
-        </Button>
-      )}
-
-      {hasNext && (
-        <Button
-          size="icon-lg"
-          aria-label="Next page"
-          onClick={() => goTo(index + 1)}
-          className={cn(
-            controlClassName,
-            "absolute top-1/2 right-2 -translate-y-1/2 sm:right-0 sm:translate-x-[calc(100%+1rem)]",
-          )}
-        >
-          <FaChevronRight />
-        </Button>
-      )}
-
-      {total > 1 && (
-        <div className="absolute inset-x-0 -bottom-8 flex justify-center gap-2">
-          {pages.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Go to page ${i + 1}`}
-              aria-current={i === index ? "page" : undefined}
-              onClick={() => goTo(i)}
-              className={cn(
-                "h-2.5 rounded-full transition-all duration-300",
-                i === index
-                  ? "bg-game-gold w-6"
-                  : "w-2.5 bg-white/50 hover:bg-white/80",
-              )}
-            />
-          ))}
+          <CloseButton />
         </div>
-      )}
+      </div>
+
+      <div className="relative">
+        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+          <motion.div
+            key={index}
+            custom={direction}
+            variants={reduceMotion ? fadeVariants : slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            aria-live="polite"
+            className={cn(
+              panelClassName,
+              "flex w-full flex-col",
+              title ? "max-h-[65vh]" : "max-h-[75vh]",
+            )}
+          >
+            <div className="min-h-0 flex-1 overflow-y-auto p-6">
+              <ContentErrorBoundary>{pages[index]}</ContentErrorBoundary>
+
+              <div className="flex gap-2 pb-6 pt-6">
+                {hasPrev && (
+                  <Button
+                    aria-label="Previous page"
+                    onClick={() => goTo(index - 1)}
+                    className={cn(
+                      controlClassName,
+                      "rounded-sm cursor-pointer opacity-70",
+                    )}
+                  >
+                    <FaChevronLeft className="size-3" />
+                    Previous
+                  </Button>
+                )}
+                {hasNext && (
+                  <Button
+                    aria-label="Next page"
+                    onClick={() => goTo(index + 1)}
+                    className={cn(
+                      controlClassName,
+                      "rounded-sm cursor-pointer",
+                    )}
+                  >
+                    Next
+                    <FaChevronRight className="size-3" />
+                  </Button>
+                )}
+                {isLastPage && (
+                  <DialogClose
+                    aria-label="Close"
+                    className={headerIconClassName}
+                  >
+                    <Button
+                      aria-label="Next page"
+                      className={cn(
+                        controlClassName,
+                        "rounded-sm cursor-pointer",
+                      )}
+                    >
+                      Close
+                    </Button>
+                  </DialogClose>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {total > 1 && (
+          <div className="absolute inset-x-0 -bottom-8 flex justify-center gap-2">
+            {pages.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Go to page ${i + 1}`}
+                aria-current={i === index ? "page" : undefined}
+                onClick={() => goTo(i)}
+                className={cn(
+                  "h-2.5 rounded-full transition-all duration-300 cursor-pointer",
+                  i === index
+                    ? "bg-game-gold w-6"
+                    : "w-2.5 bg-white/50 hover:bg-white/80",
+                )}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

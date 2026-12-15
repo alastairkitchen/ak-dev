@@ -3,6 +3,7 @@ import { SharedDialog } from "../shared";
 import { MarkdownContent } from "./MarkdownContent";
 import { useDispatch } from "react-redux";
 import { closeTextBox } from "@/store/appSlice";
+import { PROJECTS_MODAL_PAGES } from "@/features/content/content-sources";
 
 export const PersonalProjectsModal: React.FC<
   ComponentProps<typeof SharedDialog>
@@ -15,8 +16,13 @@ export const PersonalProjectsModal: React.FC<
   };
 
   return (
-    <SharedDialog open={open} onClose={handleOnClose} title="Personal Projects">
-      <MarkdownContent contentId="modal.projects" />
-    </SharedDialog>
+    <SharedDialog
+      open={open}
+      onClose={handleOnClose}
+      title="Personal Projects"
+      pages={PROJECTS_MODAL_PAGES.map((id) => (
+        <MarkdownContent key={id} contentId={id} />
+      ))}
+    />
   );
 };
