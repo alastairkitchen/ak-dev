@@ -10,6 +10,7 @@ import type { ContentEntries } from "@/features/content/content-sources";
 import { gameModeSelector, openInteraction } from "@/store/appSlice";
 import { INTRO_INTERACTION } from "@/features/game-objects/interaction-objects/intro";
 import { setContent } from "@/store/contentSlice";
+import { RevalidateContentButton } from "@/features/debug/RevalidateContentButton";
 import type { AppDispatch } from "@/store";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -46,6 +47,8 @@ export function HomeClient({ content }: HomeClientProps) {
           <p>Explore my Cv</p>
 
           <GameCanvas />
+
+          <RevalidateContentButton />
 
           {/* <div inert={gameMode === "text-box"}>
             <Button onClick={() => openCVSummaryModal()}>Summary</Button>

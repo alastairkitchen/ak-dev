@@ -7,6 +7,7 @@ import {
 import { parseMarkdown, parsePlainText } from "./parse-content";
 
 export const CONTENT_REVALIDATE_SECONDS = 3600;
+export const CONTENT_CACHE_TAG = "content";
 
 const fetchDoc = async (
   docId: string,
@@ -16,7 +17,10 @@ const fetchDoc = async (
     const res = await fetch(
       `https://docs.google.com/document/d/${docId}/export?format=${format}`,
       {
-        next: { revalidate: CONTENT_REVALIDATE_SECONDS },
+        next: {
+          revalidate: CONTENT_REVALIDATE_SECONDS,
+          tags: [CONTENT_CACHE_TAG],
+        },
       },
     );
     if (!res.ok) {
