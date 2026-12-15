@@ -84,3 +84,7 @@
     @apply bg-background text-foreground;
   }
 }
+
+@theme inline {
+  --blur-sm: 3px;
+}

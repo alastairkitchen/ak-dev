@@ -26,11 +26,11 @@ export const SharedDialog: React.FC<SharedDialogProps> = ({
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent
-        overlayClassName="bg-black"
         aria-describedby={undefined}
-        // xAK don't restore focus: avoids conflicts with game focus management
+        // xAK do not restore focus: avoids conflicts with game focus management
         onCloseAutoFocus={(e) => e.preventDefault()}
-        className="max-h-[90vh] overflow-y-auto"
+        overlayClassName="bg-black/70 backdrop-blur-sm"
+        className="top-[10vh] max-h-[80vh] translate-y-0 overflow-y-auto sm:max-w-[800px]"
       >
         <DialogHeader>
           <DialogTitle className={title ? undefined : "sr-only"}>
