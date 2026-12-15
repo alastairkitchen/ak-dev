@@ -33,6 +33,7 @@ maps or music from any existing game.
 - shadcn/ui (Radix primitives via `radix-ui`) + Tailwind CSS v4 (PostCSS) for
   the text box, modals, banner and mobile controls. `next-themes` for dark mode.
   Icons: `react-icons` in features, `lucide-react` inside shadcn components.
+- Motion (`motion`, import from `motion/react`) for modal page transitions
 - Jest + React Testing Library, ESLint
 
 ## Commands
@@ -187,7 +188,9 @@ code, so it can't go stale.
   after `setContent` (`textbox.intro`). `isIntro` sets `introIsOpen`; no doc
   → the game just starts.
   Modals: `features/modals/MarkdownContent.tsx` (react-markdown + remark-gfm,
-  no raw HTML) renders `modal.<section>`.
+  no raw HTML) renders `modal.<section>`. Long sections are split into
+  pages: `modal.<section>.<n>` docs, ordered by a `<SECTION>_MODAL_PAGES`
+  list in `content-sources.ts` (e.g. `SKILLS_MODAL_PAGES`).
 - New doc: share as "Anyone with the link: Viewer", add its ID to
   `CONTENT_SOURCES`, set `contentId` on the interaction (or use
   `MarkdownContent` in the modal).
@@ -227,6 +230,9 @@ code, so it can't go stale.
     (black / gold), not theme tokens that flip in dark mode.
   - Modals go through `SharedDialog`. It stops Radix restoring focus on close
     (`onCloseAutoFocus` preventDefault) so it does not fight game focus.
+    Pass `pages` (one node per page) for paged mode (`PagedDialogBody`):
+    close / prev / next / dots sit outside the card, the card slides off
+    screen and the next one fades in (Motion). Arrow Left/Right page too.
 - Movement keys: arrows or WASD. Interact: Enter or Space. Mobile controls write
   into the same `keysRef`, so new input should go through it too.
 

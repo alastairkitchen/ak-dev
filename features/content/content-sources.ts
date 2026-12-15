@@ -6,7 +6,9 @@ export type ContentFormat = "txt" | "md";
 export type ContentId =
   | "textbox.intro"
   | `textbox.${CvSection}`
-  | `modal.${CvSection}`;
+  | `modal.${CvSection}`
+  // Paged modal: one doc per page, 1-based.
+  | `modal.${CvSection}.${number}`;
 
 export type ContentSource = {
   // Google Doc ID from .../document/d/<ID>/edit. null = not wired, no content.
@@ -15,7 +17,8 @@ export type ContentSource = {
 };
 
 // Docs must be shared as "Anyone with the link: Viewer".
-export const CONTENT_SOURCES: Record<ContentId, ContentSource> = {
+// Partial: a section uses either `modal.<section>` or paged `modal.<section>.<n>`.
+export const CONTENT_SOURCES: Partial<Record<ContentId, ContentSource>> = {
   "textbox.intro": {
     docId: "1GInY-2veyVS2hVscIcbB7UaSg8TJFJdVYV-is6xPmfw",
     format: "txt",
@@ -56,10 +59,20 @@ export const CONTENT_SOURCES: Record<ContentId, ContentSource> = {
     docId: "1uYIcitX93diZhNVdeVmOcN1O9FkQ4tqCNxsBtTGhehE",
     format: "txt",
   },
-  "modal.skills": {
+  "modal.skills.1": {
     docId: "1PMGl7Hcn-7NdTW4qxgRb2KyAMV07remKnzmMKCdXb8s",
     format: "md",
   },
+  "modal.skills.2": {
+    docId: "1smb4i2oxvIxA5kAbM3p5CNGlizO8TFxAYstOT251My8",
+    format: "md",
+  },
 };
+
+// Page order for paged modals.
+export const SKILLS_MODAL_PAGES: ContentId[] = [
+  "modal.skills.1",
+  "modal.skills.2",
+];
 
 export type ContentEntries = Partial<Record<ContentId, string>>;

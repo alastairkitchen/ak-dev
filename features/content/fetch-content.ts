@@ -39,8 +39,9 @@ const fetchDoc = async (
 export const fetchAllContent = async (): Promise<ContentEntries> => {
   const results = await Promise.all(
     (Object.keys(CONTENT_SOURCES) as ContentId[]).map(async (id) => {
-      const { docId, format } = CONTENT_SOURCES[id];
-      if (!docId) return null;
+      const source = CONTENT_SOURCES[id];
+      if (!source?.docId) return null;
+      const { docId, format } = source;
       const text = await fetchDoc(docId, format);
       return text ? ([id, text] as const) : null;
     }),

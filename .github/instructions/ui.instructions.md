@@ -22,6 +22,9 @@ applyTo: "{app,components,features}/**/*.tsx"
   that flip in dark mode.
 - CV modals go through [SharedDialog](../../features/shared/SharedDialog.tsx).
   It blocks Radix focus restore on close so it doesn't fight game focus.
+  Pass `pages` for a paged modal ([PagedDialogBody](../../features/shared/PagedDialogBody.tsx)):
+  controls outside the card, Motion slide-out / fade-in, page docs
+  `modal.<section>.<n>`.
 - Icons: `react-icons` in feature code; `lucide-react` inside shadcn components.
 - Game buttons are moved by focus (`ref.focus()`), so style the selected state
   with `focus:` classes, not only `focus-visible:`.

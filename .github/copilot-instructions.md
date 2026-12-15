@@ -20,7 +20,7 @@ later — avoid hardcoding a single modal/content type there.
 ## Stack
 
 Next.js 16 (App Router), React 19, TypeScript (strict), shadcn/ui (Radix) +
-Tailwind CSS v4 via PostCSS, Redux Toolkit + react-redux, ESLint
+Tailwind CSS v4 via PostCSS, Motion (`motion/react`), Redux Toolkit + react-redux, ESLint
 (`next/core-web-vitals`, `next/typescript`), Jest + React Testing Library.
 
 ## Architecture
