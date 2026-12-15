@@ -13,9 +13,9 @@ const tableBook: CollisionObject = {
     playerDirectionToActivate: "up",
     modalType: "cvSummary",
     cvSection: "summary",
+    contentId: "textbox.summary",
     textBoxHeader: "Professional Summary",
-    textBoxContent:
-      "A web developer with 9 years of experience in frontend development, specializing in React, Next.js, and modern JavaScript frameworks. ",
+    textBoxContent: null,
   },
 };
 
@@ -29,9 +29,9 @@ const tableBookTop: CollisionObject = {
     playerDirectionToActivate: "down",
     modalType: "cvSummary",
     cvSection: "summary",
+    contentId: "textbox.summary",
     textBoxHeader: "Professional Summary",
-    textBoxContent:
-      "A web developer with 9 years of experience in frontend development, specializing in React, Next.js, and modern JavaScript frameworks. ",
+    textBoxContent: null,
   },
 };
 
@@ -60,9 +60,9 @@ const bookcaseTwo: CollisionObject = {
     playerDirectionToActivate: "up",
     modalType: "skills",
     cvSection: "skills",
+    contentId: "textbox.skills",
     textBoxHeader: "Technical Skills",
-    textBoxContent:
-      "Frontend: HTML, CSS, Sass, JavaScript (ES6+), TypeScript, React, Redux, Next.js, React Query, React Hook Form",
+    textBoxContent: null,
   },
 };
 

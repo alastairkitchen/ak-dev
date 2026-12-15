@@ -13,9 +13,9 @@ const computer: CollisionObject = {
     playerDirectionToActivate: "up",
     modalType: "education",
     cvSection: "education",
+    contentId: "textbox.education",
     textBoxHeader: "Education",
-    textBoxContent:
-      "Leeds Beckett University, BSc Hons in Multimedia Technology (2:1)",
+    textBoxContent: null,
   },
 };
 

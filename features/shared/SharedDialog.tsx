@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ContentErrorBoundary } from "@/features/content/ContentErrorBoundary";
 
 interface SharedDialogProps {
   open: boolean;
@@ -37,7 +38,9 @@ export const SharedDialog: React.FC<SharedDialogProps> = ({
             {title ?? "Dialog"}
           </DialogTitle>
         </DialogHeader>
-        <div>{children}</div>
+        <div>
+          <ContentErrorBoundary>{children}</ContentErrorBoundary>
+        </div>
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">close</Button>

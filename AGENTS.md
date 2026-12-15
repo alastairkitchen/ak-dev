@@ -55,8 +55,9 @@ lib/utils.ts                   # cn() = clsx + tailwind-merge
 components.json                # shadcn CLI config
 store/
   index.ts                     # configureStore, RootState, AppDispatch
-  appSlice.ts                  # the one slice: text box, modals, cvProgress, game mode
+  appSlice.ts                  # text box, modals, cvProgress, game mode
   appSlice.test.ts
+  contentSlice.ts              # CV copy fetched from Google Docs
 features/
   game-canvas/
     GameCanvas.tsx             # canvas element, TextBox, ProgressBanner, MobileControls
@@ -103,7 +104,8 @@ public/                        # scene backgrounds, character sprites, item gifs
    `currentInteractionCooldownUntil`. The rAF loop reads and writes these every
    frame. This is **intentional** — do not move them into `useState` or Redux,
    it would cause re-render churn in the loop.
-2. **UI / progression state — Redux** (`store/appSlice.ts`): `cvProgress`,
+2. **UI / progression state — Redux** (`store/appSlice.ts`; fetched CV copy in
+   `store/contentSlice.ts`): `cvProgress`,
    text box contents and step, `currentOpenModal`, `gameMode`,
    `introIsOpen`, `congratsMessageShown`, `interactionCooldownUntil`.
    `useSetupCanvas` mirrors `gameMode` and the cooldown from Redux into the
@@ -143,12 +145,13 @@ interaction: {
   modalType: "experience" | null,    // modal offered after the text (yes/no)
   cvSection: "experience" | null,    // marks this CV piece as found
   textBoxHeader: string | null,
-  textBoxContent: string | null,
+  textBoxContent: string | null,     // flavour text; null when contentId set
+  contentId?: "textbox.experience", // Google Doc copy, only source
 }
 ```
 
 Flow: Enter/Space while touching and facing the object →
-`openTextBox(...)` (+ `setCvProgress(cvSection)` if set) → `TextBox` pages
+`openInteraction(interaction)` thunk → `openTextBox(...)` (+ `setCvProgress(cvSection)` if set) → `TextBox` pages
 through `chunkText` output → on a CV item the last step is a yes/no
 **confirm** that opens the matching modal → `dismissTextBox` closes and sets a
 short interaction cooldown. Text box flow lives in Redux thunks
@@ -158,6 +161,36 @@ shared by keyboard and `MobileControls`.
 Current CV items (check the files, they may change): Ali's bedroom has the
 computer (`experience`) and bookshelf (`skills`); other sections live in the
 other scenes' `interaction-objects`.
+
+### CV content from Google Docs
+
+CV copy lives in Google Docs, not in code. Single source: no fallback copy in
+code, so it can't go stale.
+
+- `features/content/content-sources.ts`: `CONTENT_SOURCES` maps a `ContentId`
+  (`textbox.<section>` = plain text, `modal.<section>` = markdown) to a doc ID.
+- `features/content/fetch-content.ts` (server only): fetches
+  `https://docs.google.com/document/d/<ID>/export?format=txt|md`, cached 1h
+  (`revalidate`). Export URLs have no CORS, so never fetch from the browser.
+  Failed docs are dropped from `entries`. The text box and modal still
+  open (the CV item is still marked found), but the missing copy throws a
+  `ContentLoadError` that `ContentErrorBoundary`
+  (`features/content/ContentErrorBoundary.tsx`) catches and shows
+  "Failed to load content". Text box: `openInteraction` sets
+  `textBoxContentFailed`. Modals: `MarkdownContent` throws, the boundary
+  sits in `SharedDialog`.
+- `features/content/parse-content.ts`: pure parsers (BOM, newlines). Tested.
+- `app/page.tsx` (server) fetches → `features/home/HomeClient.tsx` dispatches
+  `setContent` into `store/contentSlice.ts`.
+- Text box: `openInteraction` reads `content.entries[contentId]`.
+- Intro: `HomeClient` runs `openInteraction(INTRO_INTERACTION, true)` right
+  after `setContent` (`textbox.intro`). `isIntro` sets `introIsOpen`; no doc
+  → the game just starts.
+  Modals: `features/modals/MarkdownContent.tsx` (react-markdown + remark-gfm,
+  no raw HTML) renders `modal.<section>`.
+- New doc: share as "Anyone with the link: Viewer", add its ID to
+  `CONTENT_SOURCES`, set `contentId` on the interaction (or use
+  `MarkdownContent` in the modal).
 
 ### Doom easter egg (planned, not built)
 

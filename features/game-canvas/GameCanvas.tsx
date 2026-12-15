@@ -6,31 +6,16 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./const";
 import { TextBox } from "@/features/text-box/TextBox";
 import { ProgressBanner } from "@/features/progress-banner/ProgressBanner";
 import { MobileControls } from "@/features/mobile-controls/MobileControls";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  gameModeSelector,
-  introIsOpenSelector,
-  openIntroTextBox,
-} from "@/store/appSlice";
+import { useSelector } from "react-redux";
+import { gameModeSelector, introIsOpenSelector } from "@/store/appSlice";
 
 export const GameCanvas: React.FC = () => {
-  const dispatch = useDispatch();
   const { canvasRef, rect, keysRef } = useSetupCanvas();
   const [update, setUpdate] = useState(true);
   const gameMode = useSelector(gameModeSelector);
   const introIsOpen = useSelector(introIsOpenSelector);
 
   useEffect(() => {
-    const INTRO_MESSAGE =
-      "Hi my name is Ali, welcome to my interactive CV game! Use the keyboard to control the player and interact with the world to find all of the CV sections. Go explore my house or check out my friend Alex's house. Once you have found all 5 collect a special prize on my pc.";
-
-    dispatch(
-      openIntroTextBox({
-        header: "Welcome!",
-        content: INTRO_MESSAGE,
-      }),
-    );
-
     if (canvasRef.current) {
       canvasRef.current.style.width = "100%";
     }

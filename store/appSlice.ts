@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AppDispatch, RootState } from ".";
 import { chunkText } from "@/features/game-canvas/utils/chunkText";
+import type { Interaction } from "@/features/game-objects/collision-objects";
 
 export type ModalType =
   | "cvSummary"
@@ -26,6 +27,8 @@ export interface AppState {
   textBoxIsOpen: boolean;
   textBoxHeader: string | null;
   textBoxContent: string | null;
+  // The text box doc failed to load: TextBox shows a fallback message.
+  textBoxContentFailed: boolean;
   textBoxModal: ModalType | null;
   textBoxCurrentChunkIndex: number;
   textBoxStep: TextBoxStep;
@@ -80,6 +83,7 @@ const initialState: AppState = {
   textBoxIsOpen: true,
   textBoxHeader: null,
   textBoxContent: "",
+  textBoxContentFailed: false,
   textBoxModal: null,
   gameMode: "text-box",
   congratsMessageShown: false,
@@ -116,33 +120,24 @@ export const appSlice = createSlice({
         header: string | null;
         content: string | null;
         modalType: ModalType | null;
+        isIntro?: boolean;
+        contentFailed?: boolean;
       }>,
     ) => {
+      state.introIsOpen = action.payload.isIntro ?? false;
       state.gameMode = "text-box";
       state.textBoxIsOpen = true;
       state.textBoxHeader = action.payload.header;
       state.textBoxContent = action.payload.content;
+      state.textBoxContentFailed = action.payload.contentFailed ?? false;
       state.textBoxModal = action.payload.modalType;
-      applyTextBoxStep(state);
-    },
-    openIntroTextBox: (
-      state,
-      action: PayloadAction<{
-        header: string | null;
-        content: string | null;
-      }>,
-    ) => {
-      state.introIsOpen = true;
-      state.gameMode = "text-box";
-      state.textBoxIsOpen = true;
-      state.textBoxHeader = action.payload.header;
-      state.textBoxContent = action.payload.content;
       applyTextBoxStep(state);
     },
     closeTextBox: (state) => {
       state.gameMode = "game";
       state.textBoxIsOpen = false;
       state.textBoxContent = "";
+      state.textBoxContentFailed = false;
       state.textBoxModal = null;
       state.textBoxCurrentChunkIndex = 0;
       state.interactionCooldownUntil = Date.now() + 500;
@@ -172,6 +167,7 @@ export const appSlice = createSlice({
       state.introIsOpen = false;
       state.textBoxIsOpen = false;
       state.textBoxContent = "";
+      state.textBoxContentFailed = false;
       state.textBoxCurrentChunkIndex = 0;
       state.gameMode = "game";
       applyTextBoxStep(state);
@@ -184,7 +180,6 @@ export const {
   closeAppModal,
   setCvProgress,
   openTextBox,
-  openIntroTextBox,
   closeTextBox,
   setGameMode,
   setCongratsMessageShown,
@@ -212,6 +207,10 @@ export const textBoxHeaderSelector: (state: RootState) => string | null = (
 export const textBoxContentSelector: (state: RootState) => string | null = (
   state,
 ) => state.app.textBoxContent;
+
+export const textBoxContentFailedSelector: (state: RootState) => boolean = (
+  state,
+) => state.app.textBoxContentFailed;
 
 export const textBoxModalSelector: (state: RootState) => ModalType | null = (
   state,
@@ -262,7 +261,36 @@ export const dismissTextBox =
     }
   };
 
-// Moves to the previous text box chunk, if one exists.
+export const openInteraction =
+  (interaction: Interaction, isIntro = false) =>
+  (dispatch: AppDispatch, getState: () => RootState) => {
+    const content = interaction.contentId
+      ? getState().content.entries[interaction.contentId]
+      : interaction.textBoxContent;
+
+    // Doc failed to load: still open, TextBox shows the fallback message.
+    const contentFailed = !content && interaction.contentId !== undefined;
+
+    if (!content && !contentFailed) {
+      if (isIntro) dispatch(startGame());
+      return;
+    }
+
+    dispatch(
+      openTextBox({
+        header: interaction.textBoxHeader,
+        content: content ?? "",
+        modalType: interaction.modalType,
+        isIntro,
+        contentFailed,
+      }),
+    );
+
+    if (interaction.cvSection !== null) {
+      dispatch(setCvProgress(interaction.cvSection));
+    }
+  };
+
 export const retreatTextBoxChunk =
   () => (dispatch: AppDispatch, getState: () => RootState) => {
     const { textBoxCurrentChunkIndex } = getState().app;
@@ -271,7 +299,6 @@ export const retreatTextBoxChunk =
     dispatch(setTextBoxCurrentChunkIndex(textBoxCurrentChunkIndex - 1));
   };
 
-// Performs whichever action the current text box step calls for (advance, close, confirm or start).
 export const advanceTextBox =
   () => (dispatch: AppDispatch, getState: () => RootState) => {
     const state = getState();

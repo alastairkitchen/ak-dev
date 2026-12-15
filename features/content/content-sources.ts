@@ -1,0 +1,65 @@
+import type { CvSection } from "@/store/appSlice";
+
+// Text box docs are plain text, modal docs are markdown.
+export type ContentFormat = "txt" | "md";
+
+export type ContentId =
+  | "textbox.intro"
+  | `textbox.${CvSection}`
+  | `modal.${CvSection}`;
+
+export type ContentSource = {
+  // Google Doc ID from .../document/d/<ID>/edit. null = not wired, no content.
+  docId: string | null;
+  format: ContentFormat;
+};
+
+// Docs must be shared as "Anyone with the link: Viewer".
+export const CONTENT_SOURCES: Record<ContentId, ContentSource> = {
+  "textbox.intro": {
+    docId: "1GInY-2veyVS2hVscIcbB7UaSg8TJFJdVYV-is6xPmfw",
+    format: "txt",
+  },
+  "textbox.summary": {
+    docId: "17n1L48wWHTKProYAnYkkuCK4SMOQkCV2guf9TT-lRts",
+    format: "txt",
+  },
+  "modal.summary": {
+    docId: "1kzFFgilWqpSQL0CD1UA3dlzZ4eaRCy8s7mtTmc_YlF0",
+    format: "md",
+  },
+  "textbox.experience": {
+    docId: "1HLK7ggQQgRdxVkLfD3Ur_ZYYjdn5IXRC-IeO_XdWXvU",
+    format: "txt",
+  },
+  "modal.experience": {
+    docId: "1OCGhD7x4w3xixxjgCDQyEuXVJGaDdkYEnTZmHDXGjjw",
+    format: "md",
+  },
+  "textbox.projects": {
+    docId: "1_QZig_9pmETqH26LxQnduyG38dmcQPIEtzCMrBWOPHw",
+    format: "txt",
+  },
+  "modal.projects": {
+    docId: "192JeMblHVI9VMJnUtbAjg3ExZriWDGZvHAQz-K1awBY",
+    format: "md",
+  },
+  "textbox.education": {
+    docId: "1na4FwYG7k_dokd8SVZA4vCTlr82c7eIFZL6Ry-GLnM4",
+    format: "txt",
+  },
+  "modal.education": {
+    docId: "16l7-8T_UqLJXlJ1D9CATX0wPq2ANex1UTqGzivScTKA",
+    format: "md",
+  },
+  "textbox.skills": {
+    docId: "1uYIcitX93diZhNVdeVmOcN1O9FkQ4tqCNxsBtTGhehE",
+    format: "txt",
+  },
+  "modal.skills": {
+    docId: "1PMGl7Hcn-7NdTW4qxgRb2KyAMV07remKnzmMKCdXb8s",
+    format: "md",
+  },
+};
+
+export type ContentEntries = Partial<Record<ContentId, string>>;

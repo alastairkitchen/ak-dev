@@ -13,9 +13,9 @@ const redBookTop: CollisionObject = {
     playerDirectionToActivate: "down",
     modalType: "projects",
     cvSection: "projects",
+    contentId: "textbox.projects",
     textBoxHeader: "Personal projects",
-    textBoxContent:
-      "Rick and Morty Character Finder: A web app that displays information about characters from the American cartoon Rick and Morty. Catherine Robertson Counselling: A website for Catherine Robertson's counselling service.",
+    textBoxContent: null,
   },
 };
 
@@ -29,9 +29,9 @@ const redBookBottom: CollisionObject = {
     playerDirectionToActivate: "up",
     modalType: "projects",
     cvSection: "projects",
+    contentId: "textbox.projects",
     textBoxHeader: "Personal projects",
-    textBoxContent:
-      "Rick and Morty Character Finder: A web app that displays information about characters from the American cartoon Rick and Morty. Catherine Robertson Counselling: A website for Catherine Robertson's counselling service.",
+    textBoxContent: null,
   },
 };
 

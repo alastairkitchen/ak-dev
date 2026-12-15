@@ -19,6 +19,14 @@ export const getCvProgressMessage = (foundCount: number): string => {
   return `You found another section! Find ${remaining} more to unlock the prize on Ali's PC.`;
 };
 
+// True when chunkText puts the CV progress message first.
+export const hasCvProgressChunk = (
+  cvProgress: CvSection[],
+  congratsMessageShown: boolean,
+  textBoxModal: ModalType | null,
+): boolean =>
+  textBoxModal !== null && cvProgress.length > 0 && !congratsMessageShown;
+
 export const chunkText = (
   header: string,
   text: string,
@@ -29,7 +37,7 @@ export const chunkText = (
   const chunks: string[] = [];
 
   if (textBoxModal !== null) {
-    if (cvProgress.length > 0 && !congratsMessageShown) {
+    if (hasCvProgressChunk(cvProgress, congratsMessageShown, textBoxModal)) {
       chunks.push(getCvProgressMessage(cvProgress.length));
     }
 

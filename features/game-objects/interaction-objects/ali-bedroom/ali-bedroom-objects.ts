@@ -13,9 +13,9 @@ const computer: CollisionObject = {
     playerDirectionToActivate: "up",
     modalType: "experience",
     cvSection: "experience",
+    contentId: "textbox.experience",
     textBoxHeader: "Professional Experience",
-    textBoxContent:
-      "React Developer - Serial Affinity (Jan 2023 - Sept 2025), Developing scalable, reusable web components for an entertainment client, supporting both an internal admin dashboard and a customer-facing payment platform. Collaborating with cross-functional teams and leveraging modern frameworks to create efficient and maintainable features.",
+    textBoxContent: null,
   },
 };
 
@@ -74,9 +74,9 @@ const bookShelf: CollisionObject = {
     playerDirectionToActivate: "up",
     modalType: "skills",
     cvSection: "skills",
+    contentId: "textbox.skills",
     textBoxHeader: "Technical Skills",
-    textBoxContent:
-      "Frontend: HTML, CSS, Sass, JavaScript (ES6+), TypeScript, React, Redux, Next.js, React Query, React Hook Form",
+    textBoxContent: null,
   },
 };
 

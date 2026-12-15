@@ -3,10 +3,11 @@ import { currentInteractionCooldownUntil } from "../state/gameState";
 import { Player } from "../state/types";
 import { wouldCollide } from "./would-collide";
 import { useDispatch } from "react-redux";
-import { openTextBox, setCvProgress } from "../../../store/appSlice";
+import { openInteraction } from "../../../store/appSlice";
+import { AppDispatch } from "@/store";
 
 export const useHandleInteraction = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const handleInteraction = (
     keys: Record<string, boolean>,
@@ -29,20 +30,10 @@ export const useHandleInteraction = () => {
       );
       if (
         isColliding &&
-        collidingObject &&
-        collidingObject.interaction?.playerDirectionToActivate ===
+        collidingObject?.interaction?.playerDirectionToActivate ===
           player.direction
       ) {
-        dispatch(
-          openTextBox({
-            header: collidingObject.interaction.textBoxHeader,
-            content: collidingObject.interaction.textBoxContent,
-            modalType: collidingObject.interaction.modalType,
-          }),
-        );
-        if (collidingObject.interaction.cvSection !== null) {
-          dispatch(setCvProgress(collidingObject.interaction.cvSection));
-        }
+        dispatch(openInteraction(collidingObject.interaction));
       }
     }
   };
