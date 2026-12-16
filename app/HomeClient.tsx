@@ -12,6 +12,7 @@ import { useDispatch } from "react-redux";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/features/header/Header";
+import { IntroSection } from "@/features/intro/IntroSection";
 
 type HomeClientProps = {
   content: ContentEntries;
@@ -29,10 +30,13 @@ export function HomeClient({ content }: HomeClientProps) {
     <>
       <Header />
       <main>
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+          <IntroSection bio={content["page.intro"]} />
+        </div>
         <div id="cv" className="mx-auto max-w-[1600px]">
           <div className="flex">
             <Card className="w-full">
-              <h1 className="text-xl font-semibold">CV</h1>
+              <h2 className="text-xl font-semibold">CV</h2>
               <p>
                 Explore my CV through an interactive game, collect all the CV
                 sections to unlock a prize.

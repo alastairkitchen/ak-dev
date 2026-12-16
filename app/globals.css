@@ -30,6 +30,11 @@
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
+  /* Player portrait glow (intro card) */
+  --color-portrait-glow: #3a2758;
+  --color-portrait-mid: #20172d;
+  --color-portrait-edge: #17131e;
+
   /* Game palette */
   --color-game-gold: #d0a207;
   --color-game-paper: #f1f3ec;
@@ -77,6 +82,15 @@
   --border: #362c42;
   --input: #362c42;
   --ring: #c9a6ff;
+}
+
+/* Faint 18px grid lines in the primary colour */
+@utility bg-pixel-grid {
+  --grid-line: color-mix(in oklab, var(--color-primary) 8%, transparent);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 @layer base {

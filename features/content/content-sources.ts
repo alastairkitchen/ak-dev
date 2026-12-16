@@ -4,6 +4,7 @@ import type { CvSection } from "@/store/appSlice";
 export type ContentFormat = "txt" | "md";
 
 export type ContentId =
+  | "page.intro"
   | "textbox.intro"
   | `textbox.${CvSection}`
   | `modal.${CvSection}`
@@ -19,6 +20,11 @@ export type ContentSource = {
 // Docs must be shared as "Anyone with the link: Viewer".
 // Partial: a section uses either `modal.<section>` or paged `modal.<section>.<n>`.
 export const CONTENT_SOURCES: Partial<Record<ContentId, ContentSource>> = {
+  // Intro section bio on the page (not the game's intro text box).
+  "page.intro": {
+    docId: "13KID-b2iI0vR5-X1L1PSPo3d7AzCb5nO9mW-JVTX_EY",
+    format: "md",
+  },
   "textbox.intro": {
     docId: "1GInY-2veyVS2hVscIcbB7UaSg8TJFJdVYV-is6xPmfw",
     format: "txt",

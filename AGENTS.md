@@ -181,9 +181,14 @@ code, so it can't go stale.
   `textBoxContentFailed`. Modals: `MarkdownContent` throws, the boundary
   sits in `SharedDialog`.
 - `features/content/parse-content.ts`: pure parsers (BOM, newlines). Tested.
-- `app/page.tsx` (server) fetches → `features/home/HomeClient.tsx` dispatches
+- `app/page.tsx` (server) fetches → `app/HomeClient.tsx` dispatches
   `setContent` into `store/contentSlice.ts`.
 - Text box: `openInteraction` reads `content.entries[contentId]`.
+- Page copy: `page.<section>` docs (markdown) for the page around the game,
+  e.g. `page.intro` = intro bio. `HomeClient` passes it from the server
+  `content` prop (so it is in the first HTML) into
+  `features/intro/IntroSection.tsx`, which renders it with
+  `features/content/Markdown.tsx` inside a `ContentErrorBoundary`.
 - Intro: `HomeClient` runs `openInteraction(INTRO_INTERACTION, true)` right
   after `setContent` (`textbox.intro`). `isIntro` sets `introIsOpen`; no doc
   → the game just starts.
