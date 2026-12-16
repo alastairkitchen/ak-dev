@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useSetupCanvas } from "./useSetupCanvas";
-import { player } from "./state/gameState";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./const";
 import { TextBox } from "@/features/text-box/TextBox";
 import { ProgressBanner } from "@/features/progress-banner/ProgressBanner";
@@ -23,7 +22,7 @@ export const GameCanvas: React.FC = () => {
 
   return (
     <>
-      <div inert>
+      {/* <div inert>
         <div>{player.x}</div>
         <div>{player.y}</div>
 
@@ -33,7 +32,7 @@ export const GameCanvas: React.FC = () => {
           {Math.round(rect.height)}
         </p>
         <button onClick={() => setUpdate(!update)}>update</button>
-      </div>
+      </div> */}
 
       <div
         tabIndex={0}

@@ -72,11 +72,11 @@ const bookShelf: CollisionObject = {
   colour: COLLISION_INTERACTION_COLOUR,
   interaction: {
     playerDirectionToActivate: "up",
-    modalType: "skills",
-    cvSection: "skills",
-    contentId: "textbox.skills",
-    textBoxHeader: "Technical Skills",
-    textBoxContent: null,
+    modalType: null,
+    cvSection: null,
+    textBoxHeader: null,
+    textBoxContent:
+      "The bookshelf is filled with manga, I can see Zelda, Death note and Akira.",
   },
 };
 
