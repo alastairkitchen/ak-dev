@@ -47,9 +47,10 @@
   --color-keycap-rim: #ab95c8;
 
   /* Game palette */
-  --color-game-gold: #d0a207;
+  --color-game-purple: #c9a6ff;
+  --color-game-purple-hover: #ddc6ff;
   --color-game-paper: #f1f3ec;
-  --color-game-banner: #9facaa;
+  --color-game-banner: #2a2134;
 }
 
 :root {

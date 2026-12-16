@@ -13,7 +13,7 @@ applyTo: "{app,components,features}/**/*.tsx"
   [components/ui/](../../components/ui/). Customise per use with `className`;
   only edit the component file when the change should apply everywhere.
 - Merge classes with `cn()` from [lib/utils.ts](../../lib/utils.ts).
-- Theme tokens and game colours (`bg-game-gold`, `bg-game-paper`,
+- Theme tokens and game colours (`bg-game-purple`, `bg-game-paper`,
   `bg-game-banner`) live in [app/globals.css](../../app/globals.css) under
   `@theme`. Add new colours there instead of repeating hex values.
 - Dark mode is the `dark` class on `<html>`, set by `next-themes`

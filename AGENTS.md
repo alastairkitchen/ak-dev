@@ -229,16 +229,16 @@ code, so it can't go stale.
     unless the change should apply everywhere.
   - Merge classes with `cn()` from `@/lib/utils`.
   - Theme tokens (`bg-background`, `text-primary`, ...) and game colours
-    (`bg-game-gold`, `bg-game-paper`, `bg-game-banner`) live in
+    (`bg-game-purple`, `bg-game-paper`, `bg-game-banner`) live in
     `app/globals.css` under `@theme`. Add new colours there, not as one-off hex.
   - The text box and banner sit on fixed light art, so they use fixed colours
-    (black / gold), not theme tokens that flip in dark mode.
+    (black / purple), not theme tokens that flip in dark mode.
   - Modals go through `SharedDialog`. It stops Radix restoring focus on close
     (`onCloseAutoFocus` preventDefault) so it does not fight game focus.
     Layout (`PagedDialogBody`): with a `title`, a header panel (title + close)
     sits above a content panel. Pass `pages` (one node per page) for paging:
     prev / next sit inside the content panel at the bottom left (page
-    scrolls above them), yellow chevron icons next to close in the header
+    scrolls above them), purple chevron icons next to close in the header
     (disabled at ends), dots below the panel; the content
     panel slides off screen and the next fades in (Motion), header stays.
     Arrow Left/Right page too. `children` = one page, no paging controls.

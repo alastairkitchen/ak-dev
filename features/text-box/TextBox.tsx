@@ -39,11 +39,11 @@ const TextBoxBody = ({ text, failed }: { text: string; failed: boolean }) => {
 
 const POPUP_BUTTON = "absolute right-0 top-[-10px] -translate-y-full";
 const DARK_BUTTON =
-  "bg-black text-white hover:bg-black/80 focus:bg-game-gold focus:text-black";
-const GOLD_BUTTON = "bg-game-gold text-black hover:bg-game-gold/90";
+  "bg-black text-white hover:bg-black/80 focus:bg-game-purple focus:text-black";
+const PURPLE_BUTTON = "bg-game-purple text-black hover:bg-game-purple-hover";
 const ARROW_BUTTON = cn(
   "absolute right-[5px] size-[30px] min-w-0 p-0 [&_svg:not([class*='size-'])]:size-5",
-  GOLD_BUTTON,
+  PURPLE_BUTTON,
 );
 
 export const TextBox = () => {
@@ -190,7 +190,7 @@ export const TextBox = () => {
 
       {step === "close" && (
         <Button
-          className={cn(POPUP_BUTTON, GOLD_BUTTON, "w-[60px] min-w-0 p-0")}
+          className={cn(POPUP_BUTTON, PURPLE_BUTTON, "w-[60px] min-w-0 p-0")}
           onClick={() => dispatch(dismissTextBox())}
         >
           Close

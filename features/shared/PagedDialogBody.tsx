@@ -39,10 +39,10 @@ const fadeVariants: Variants = {
 const panelClassName = "bg-background rounded-lg border shadow-lg";
 
 const controlClassName =
-  "rounded-full bg-game-gold text-black shadow-lg hover:bg-game-gold/90";
+  "rounded-full bg-game-purple text-black shadow-lg hover:bg-game-purple-hover";
 
 const headerIconClassName =
-  "text-yellow-500 transition-opacity hover:text-yellow-400 disabled:pointer-events-none disabled:opacity-30";
+  "text-game-purple transition-opacity hover:text-game-purple-hover disabled:pointer-events-none disabled:opacity-30";
 
 const CloseButton: React.FC = () => (
   <DialogClose aria-label="Close" className={headerIconClassName}>
@@ -86,7 +86,7 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
           "flex items-center justify-between gap-4 px-6 py-4",
         )}
       >
-        <DialogTitle className="text-lg leading-none font-semibold text-yellow-500">
+        <DialogTitle className="text-lg leading-none font-semibold text-game-purple">
           {title}
         </DialogTitle>
         <div className="flex items-center gap-3">
@@ -195,7 +195,7 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
                 className={cn(
                   "h-2.5 rounded-full transition-all duration-300 cursor-pointer",
                   i === index
-                    ? "bg-game-gold w-6"
+                    ? "bg-game-purple w-6"
                     : "w-2.5 bg-white/50 hover:bg-white/80",
                 )}
               />
