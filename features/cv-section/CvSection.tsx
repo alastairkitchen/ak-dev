@@ -36,7 +36,7 @@ function CvDownload({ className }: { className?: string }) {
             variant="outline"
             className="font-mono font-normal text-muted-foreground"
           >
-            DRAFT PDF
+            PDF
           </Badge>
         </a>
       </Button>
@@ -51,31 +51,31 @@ export function CvSection() {
     <section
       id="cv"
       aria-labelledby="cv-title"
-      className="grid scroll-mt-6 gap-9 border-t pt-10 pb-14 lg:grid-cols-[minmax(0,346px)_minmax(0,1fr)] lg:gap-14"
+      className="grid scroll-mt-6 gap-12 border-t pt-16 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-[minmax(0,346px)_minmax(0,1fr)] lg:gap-20 lg:pt-24 lg:pb-28"
     >
       <div>
         <SectionLabel>Interactive CV</SectionLabel>
         <h2
           id="cv-title"
-          className="mt-3 text-[clamp(2.1rem,4vw,3.15rem)] leading-[1.06] font-bold tracking-[-.055em]"
+          className="mt-4 text-[clamp(2.1rem,4vw,3.15rem)] leading-[1.06] font-bold tracking-[-.055em]"
         >
           Explore my CV<span className="text-primary">.</span>
         </h2>
-        <p className="mt-4 max-w-[33ch] leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-[33ch] leading-relaxed text-muted-foreground">
           Take a walk around town and find each section of my CV. Find them all
           to unlock a special prize.
         </p>
 
         <div className="hidden md:block">
-          <h3 className="mt-6 mb-2 font-mono text-sm font-medium tracking-[.14em] uppercase">
+          <h3 className="mt-10 mb-3 font-mono text-sm font-medium tracking-[.14em] uppercase">
             Controls
           </h3>
           <GameControls />
         </div>
 
         <div className="hidden md:block">
-          <Separator className="mt-5" />
-          <CvDownload className="pt-4" />
+          <Separator className="mt-8" />
+          <CvDownload className="pt-6" />
         </div>
       </div>
 

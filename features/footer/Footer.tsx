@@ -18,14 +18,14 @@ export function Footer() {
   return (
     <footer className="border-t">
       <div className="mx-auto max-w-[1200px] px-5 text-sm text-muted-foreground sm:px-8 lg:px-10">
-        <section aria-labelledby="credits-title" className="py-5">
+        <section aria-labelledby="credits-title" className="py-10">
           <h2
             id="credits-title"
             className="font-mono font-medium tracking-[.13em] text-foreground uppercase"
           >
             Credits
           </h2>
-          <ul className="mt-1 flex flex-wrap gap-x-7">
+          <ul className="mt-3 flex flex-wrap gap-x-7">
             {CREDITS.map(({ label, name, href }) => (
               <li key={label} className="flex items-center gap-2">
                 <span>{label}:</span>
@@ -43,7 +43,7 @@ export function Footer() {
           </ul>
         </section>
         <Separator />
-        <div className="flex flex-wrap items-center justify-between gap-x-4 py-3 font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 py-6 font-mono">
           <span>
             Alastair Kitson <span className="text-primary">/</span> Frontend
             developer

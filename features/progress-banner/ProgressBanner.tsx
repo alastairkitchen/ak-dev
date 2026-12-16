@@ -18,7 +18,7 @@ const ProgressItem: React.FC<
       className={cn(
         "flex size-[30px] items-center justify-center rounded-sm outline-2",
         active
-          ? "mb-1 cursor-pointer bg-game-purple text-black opacity-100 outline-black/80 shadow-[0px_4px_2px_black] hover:bg-game-purple-hover"
+          ? "mb-1 cursor-pointer bg-game-purple text-black opacity-100 outline-black/80 shadow-[0px_4px_0px_gray] hover:bg-game-purple-hover"
           : "mb-0 cursor-default bg-transparent text-white outline-white/60 opacity-50",
         className,
       )}
