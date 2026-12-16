@@ -11,6 +11,7 @@ import type { AppDispatch } from "@/store";
 import { useDispatch } from "react-redux";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Header } from "@/features/header/Header";
 
 type HomeClientProps = {
   content: ContentEntries;
@@ -26,8 +27,9 @@ export function HomeClient({ content }: HomeClientProps) {
 
   return (
     <>
+      <Header />
       <main>
-        <div className="mx-auto max-w-[1600px]">
+        <div id="cv" className="mx-auto max-w-[1600px]">
           <div className="flex">
             <Card className="w-full">
               <h1 className="text-xl font-semibold">CV</h1>

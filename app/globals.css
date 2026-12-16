@@ -27,6 +27,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --blur-sm: 3px;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
   /* Game palette */
   --color-game-gold: #d0a207;
@@ -57,24 +59,24 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #110e17;
+  --foreground: #f6f1fc;
+  --card: #1b1623;
+  --card-foreground: #f6f1fc;
+  --popover: #1b1623;
+  --popover-foreground: #f6f1fc;
+  --primary: #c9a6ff;
+  --primary-foreground: #221332;
+  --secondary: #1b1623;
+  --secondary-foreground: #f6f1fc;
+  --muted: #1b1623;
+  --muted-foreground: #c0b5cb;
+  --accent: #1b1623;
+  --accent-foreground: #c9a6ff;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: #362c42;
+  --input: #362c42;
+  --ring: #c9a6ff;
 }
 
 @layer base {
