@@ -1,6 +1,5 @@
 "use client";
 import { RefObject } from "react";
-import { Button } from "@/components/ui/button";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch } from "@/store";
 import {
@@ -11,17 +10,22 @@ import {
   textBoxIsOpenSelector,
   textBoxStepSelector,
 } from "@/store/appSlice";
+import { Keycap } from "@/features/shared";
 
 type MobileControlsProps = {
   keysRef: RefObject<Record<string, boolean>>;
 };
 
-const DIRECTION_KEYS = {
-  up: "ArrowUp",
-  down: "ArrowDown",
-  left: "ArrowLeft",
-  right: "ArrowRight",
-} as const;
+const LEGEND = [
+  { symbol: "↑", name: "Move up" },
+  { symbol: "↓", name: "Move down" },
+  { symbol: "←", name: "Move left" },
+  { symbol: "→", name: "Move right" },
+  { symbol: "Enter", name: "Interact" },
+];
+
+const KEY_BUTTON_CLASS =
+  "group flex touch-none items-start justify-center select-none";
 
 export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -35,13 +39,16 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
 
   const directionButton = (
     key: string,
-    label: string,
+    symbol: string,
+    name: string,
     gridColumn: number,
     gridRow: number,
     onTextBoxPress?: () => void,
   ) => (
-    <Button
-      aria-label={label}
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-label={name}
       onPointerDown={(e) => {
         e.preventDefault();
         if (textBoxIsOpen && onTextBoxPress) {
@@ -53,15 +60,14 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
       onPointerUp={release(key)}
       onPointerLeave={release(key)}
       onPointerCancel={release(key)}
-      style={{ touchAction: "none", gridColumn, gridRow }}
-      variant="outline"
-      className="size-12 bg-white text-black text-lg hover:bg-white/90 dark:bg-white dark:text-black"
+      style={{ gridColumn, gridRow }}
+      className={KEY_BUTTON_CLASS}
     >
-      {label}
-    </Button>
+      <Keycap label={symbol} />
+    </button>
   );
 
-  const pressInteraction = () => (e: React.PointerEvent) => {
+  const pressInteraction = (e: React.PointerEvent) => {
     e.preventDefault();
     if (textBoxIsOpen) {
       dispatch(activateTextBoxConfirmSelection());
@@ -70,36 +76,47 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
     keysRef.current["Enter"] = true;
   };
 
-  const releaseInteraction = () => (e: React.PointerEvent) => {
-    e.preventDefault();
-    keysRef.current["Enter"] = false;
-  };
-
   return (
-    <div className="flex items-center justify-between px-[15px] md:hidden">
-      <div className="z-10 grid grid-cols-[repeat(3,48px)] grid-rows-[repeat(3,48px)] gap-1">
-        {directionButton(DIRECTION_KEYS.up, "↑", 2, 1, () =>
+    <div className="flex items-center justify-between gap-3 px-[15px] py-3 md:hidden">
+      <div className="z-10 grid shrink-0 grid-cols-[repeat(3,46px)] grid-rows-[repeat(3,53px)]">
+        {directionButton("ArrowUp", "↑", "Move up", 2, 1, () =>
           textBoxStep === "confirm"
             ? dispatch(setTextBoxConfirmSelection("yes"))
             : dispatch(retreatTextBoxChunk()),
         )}
-        {directionButton(DIRECTION_KEYS.left, "←", 1, 2)}
-        {directionButton(DIRECTION_KEYS.right, "→", 3, 2)}
-        {directionButton(DIRECTION_KEYS.down, "↓", 2, 3, () =>
+        {directionButton("ArrowLeft", "←", "Move left", 1, 2)}
+        {directionButton("ArrowRight", "→", "Move right", 3, 2)}
+        {directionButton("ArrowDown", "↓", "Move down", 2, 3, () =>
           textBoxStep === "confirm"
             ? dispatch(setTextBoxConfirmSelection("no"))
             : dispatch(advanceTextBox()),
         )}
       </div>
 
-      <Button
-        onPointerDown={pressInteraction()}
-        onPointerUp={releaseInteraction()}
-        onPointerLeave={releaseInteraction()}
-        onPointerCancel={releaseInteraction()}
+      <ul
+        aria-hidden="true"
+        className="grid gap-1 font-mono text-xs text-muted-foreground"
       >
-        A
-      </Button>
+        {LEGEND.map(({ symbol, name }) => (
+          <li key={name} className="flex gap-2">
+            <span className="w-10 text-foreground">{symbol}</span>
+            {name}
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Interact"
+        onPointerDown={pressInteraction}
+        onPointerUp={release("Enter")}
+        onPointerLeave={release("Enter")}
+        onPointerCancel={release("Enter")}
+        className={KEY_BUTTON_CLASS}
+      >
+        <Keycap label="Enter" />
+      </button>
     </div>
   );
 };

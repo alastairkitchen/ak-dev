@@ -6,7 +6,7 @@ import {
   activateTextBoxConfirmSelection,
   textBoxIsOpenSelector,
 } from "@/store/appSlice";
-import { Keycap } from "./Keycap";
+import { Keycap } from "@/features/shared";
 
 type Control = {
   name: string;

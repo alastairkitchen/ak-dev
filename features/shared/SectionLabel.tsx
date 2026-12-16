@@ -2,13 +2,11 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type SectionLabelProps = {
-  number: string;
   children: ReactNode;
   className?: string;
 };
 
-// Small mono eyebrow above a section heading: "01 —— LABEL".
-export function SectionLabel({ number, children, className }: SectionLabelProps) {
+export function SectionLabel({ children, className }: SectionLabelProps) {
   return (
     <p
       className={cn(
@@ -16,8 +14,6 @@ export function SectionLabel({ number, children, className }: SectionLabelProps)
         className,
       )}
     >
-      <span className="text-muted-foreground">{number}</span>
-      <span aria-hidden="true" className="h-px w-6 bg-primary/60" />
       {children}
     </p>
   );

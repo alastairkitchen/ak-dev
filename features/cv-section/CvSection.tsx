@@ -42,10 +42,12 @@ export function CvSection() {
           to unlock a special prize.
         </p>
 
-        <h3 className="mt-6 mb-2 font-mono text-sm font-medium tracking-[.14em] uppercase">
-          Controls
-        </h3>
-        <GameControls />
+        <div className="hidden md:block">
+          <h3 className="mt-6 mb-2 font-mono text-sm font-medium tracking-[.14em] uppercase">
+            Controls
+          </h3>
+          <GameControls />
+        </div>
 
         <Separator className="mt-5" />
         <div className="pt-4">

@@ -21,7 +21,6 @@ function IntroBio({ bio }: { bio?: string }) {
 }
 
 type IntroSectionProps = {
-  // Markdown from the "page.intro" doc.
   bio?: string;
 };
 
@@ -38,7 +37,7 @@ export function IntroSection({ bio }: IntroSectionProps) {
           id="intro-title"
           className="mt-4 max-w-[800px] text-[clamp(2.8rem,5.2vw,4.75rem)] leading-[.99] font-bold tracking-[-.065em]"
         >
-          Hi, I’m <span className="text-primary">Alastair Kitson.</span>
+          Hi, I'm <span className="text-primary">Alastair Kitson.</span>
         </h1>
         <div className="mt-5 max-w-[62ch] space-y-3 text-base leading-[1.7] text-muted-foreground">
           <ContentErrorBoundary resetKey={bio}>
