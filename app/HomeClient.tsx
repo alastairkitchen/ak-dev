@@ -11,6 +11,7 @@ import { useDispatch } from "react-redux";
 import { Header } from "@/features/header/Header";
 import { IntroSection } from "@/features/intro/IntroSection";
 import { CvSection } from "@/features/cv-section/CvSection";
+import { Footer } from "@/features/footer/Footer";
 
 type HomeClientProps = {
   content: ContentEntries;
@@ -33,7 +34,7 @@ export function HomeClient({ content }: HomeClientProps) {
         <RevalidateContentButton />
       </main>
       <ReduxModalsContainer />
-      <footer>Add something here</footer>
+      <Footer />
     </>
   );
 }
