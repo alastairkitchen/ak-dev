@@ -35,6 +35,17 @@
   --color-portrait-mid: #20172d;
   --color-portrait-edge: #17131e;
 
+  --color-keycap-base: #09070e;
+  --color-keycap-body: #473857;
+  --color-keycap-edge: #0e0a15;
+  --color-keycap-side: #74608d;
+  --color-keycap-shade: #31263f;
+  --color-keycap-top: #c6b5e0;
+  --color-keycap-top-hover: #ddc6ff;
+  --color-keycap-ink: #21182c;
+  --color-keycap-shine: #f5ebff;
+  --color-keycap-rim: #ab95c8;
+
   /* Game palette */
   --color-game-gold: #d0a207;
   --color-game-paper: #f1f3ec;

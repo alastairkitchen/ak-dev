@@ -7,8 +7,11 @@ import { ProgressBanner } from "@/features/progress-banner/ProgressBanner";
 import { MobileControls } from "@/features/mobile-controls/MobileControls";
 import { useSelector } from "react-redux";
 import { gameModeSelector, introIsOpenSelector } from "@/store/appSlice";
+import { cn } from "@/lib/utils";
 
-export const GameCanvas: React.FC = () => {
+export const GameCanvas: React.FC<{ className?: string }> = ({
+  className,
+}) => {
   const { canvasRef, rect, keysRef } = useSetupCanvas();
   const [update, setUpdate] = useState(true);
   const gameMode = useSelector(gameModeSelector);
@@ -36,7 +39,7 @@ export const GameCanvas: React.FC = () => {
 
       <div
         tabIndex={0}
-        className="relative mb-10 w-full overflow-hidden rounded-md border border-white/40"
+        className={cn("relative w-full overflow-hidden", className)}
         style={{ maxWidth: CANVAS_WIDTH }}
       >
         <div className="relative">
