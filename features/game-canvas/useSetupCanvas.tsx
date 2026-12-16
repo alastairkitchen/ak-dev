@@ -32,10 +32,11 @@ import {
 
 export const useSetupCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const { drawPlayer } = useDrawerPlayer();
   const { updatePlayer } = useUpdatePlayer();
   const { handleInteraction } = useHandleInteraction();
-  const keysRef = useKeyboardInput();
+  const keysRef = useKeyboardInput(rootRef);
   const images = useImagePreloader();
 
   const {
@@ -114,5 +115,5 @@ export const useSetupCanvas = () => {
     };
   }, [debugInteraction, rect, images]);
 
-  return { canvasRef, rect, keysRef };
+  return { canvasRef, rootRef, rect, keysRef };
 };

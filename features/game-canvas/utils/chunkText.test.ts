@@ -65,7 +65,11 @@ describe("chunkText header", () => {
 
 describe("chunkWords firstLimit", () => {
   it("uses a smaller limit for the first chunk only", () => {
-    expect(chunkWords("aaa bbb ccc ddd", 7, 3)).toEqual(["aaa", "bbb ccc", "ddd"]);
+    expect(chunkWords("aaa bbb ccc ddd", 7, 3)).toEqual([
+      "aaa",
+      "bbb ccc",
+      "ddd",
+    ]);
   });
 });
 
@@ -90,6 +94,11 @@ describe("chunkWords", () => {
   });
 
   it("hard-splits a word longer than the limit", () => {
-    expect(chunkWords("abcdefghij xy", 4)).toEqual(["abcd", "efgh", "ij", "xy"]);
+    expect(chunkWords("abcdefghij xy", 4)).toEqual([
+      "abcd",
+      "efgh",
+      "ij",
+      "xy",
+    ]);
   });
 });

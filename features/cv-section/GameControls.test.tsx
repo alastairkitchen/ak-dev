@@ -4,6 +4,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import appReducer from "@/store/appSlice";
 import contentReducer from "@/store/contentSlice";
 import { GameControls } from "./GameControls";
+import { GAME_ROOT_ID } from "@/features/game-canvas/const";
 
 const renderControls = () => {
   const store = configureStore({
@@ -11,6 +12,7 @@ const renderControls = () => {
   });
   render(
     <Provider store={store}>
+      <div id={GAME_ROOT_ID} tabIndex={0} />
       <GameControls />
     </Provider>,
   );

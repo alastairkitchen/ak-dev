@@ -54,7 +54,7 @@ export function CvSection() {
       className="grid scroll-mt-6 gap-9 border-t pt-10 pb-14 lg:grid-cols-[minmax(0,346px)_minmax(0,1fr)] lg:gap-14"
     >
       <div>
-        <SectionLabel number="02">Interactive CV</SectionLabel>
+        <SectionLabel>Interactive CV</SectionLabel>
         <h2
           id="cv-title"
           className="mt-3 text-[clamp(2.1rem,4vw,3.15rem)] leading-[1.06] font-bold tracking-[-.055em]"

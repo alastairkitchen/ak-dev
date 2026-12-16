@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useSetupCanvas } from "./useSetupCanvas";
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./const";
+import { CANVAS_HEIGHT, CANVAS_WIDTH, GAME_ROOT_ID } from "./const";
 import { TextBox } from "@/features/text-box/TextBox";
 import { ProgressBanner } from "@/features/progress-banner/ProgressBanner";
 import { MobileControls } from "@/features/mobile-controls/MobileControls";
@@ -9,10 +9,8 @@ import { useSelector } from "react-redux";
 import { gameModeSelector, introIsOpenSelector } from "@/store/appSlice";
 import { cn } from "@/lib/utils";
 
-export const GameCanvas: React.FC<{ className?: string }> = ({
-  className,
-}) => {
-  const { canvasRef, rect, keysRef } = useSetupCanvas();
+export const GameCanvas: React.FC<{ className?: string }> = ({ className }) => {
+  const { canvasRef, rootRef, rect, keysRef } = useSetupCanvas();
   const [update, setUpdate] = useState(true);
   const gameMode = useSelector(gameModeSelector);
   const introIsOpen = useSelector(introIsOpenSelector);
@@ -38,8 +36,15 @@ export const GameCanvas: React.FC<{ className?: string }> = ({
       </div> */}
 
       <div
+        ref={rootRef}
+        id={GAME_ROOT_ID}
         tabIndex={0}
-        className={cn("relative w-full overflow-hidden", className)}
+        role="application"
+        aria-label="CV Quest game. Use arrow keys or WASD to move, Enter or Space to interact. Press Tab to leave."
+        className={cn(
+          "relative w-full overflow-hidden outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary",
+          className,
+        )}
         style={{ maxWidth: CANVAS_WIDTH }}
       >
         <div className="relative">

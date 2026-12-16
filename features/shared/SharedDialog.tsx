@@ -2,6 +2,7 @@
 import { ReactNode } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { PagedDialogBody } from "./PagedDialogBody";
+import { GAME_ROOT_ID } from "@/features/game-canvas/const";
 
 interface SharedDialogProps {
   open: boolean;
@@ -23,7 +24,10 @@ export const SharedDialog: React.FC<SharedDialogProps> = ({
       <DialogContent
         aria-describedby={undefined}
         // xAK do not restore focus: avoids conflicts with game focus management
-        onCloseAutoFocus={(e) => e.preventDefault()}
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+          document.getElementById(GAME_ROOT_ID)?.focus({ preventScroll: true });
+        }}
         overlayClassName="bg-black/70 backdrop-blur-sm"
         showCloseButton={false}
         className="top-[10vh] block translate-y-0 overflow-visible border-0 bg-transparent p-0 shadow-none sm:max-w-[800px]"

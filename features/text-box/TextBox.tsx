@@ -19,6 +19,7 @@ import {
 } from "@/store/appSlice";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { GAME_ROOT_ID, isInGameRoot } from "@/features/game-canvas/const";
 import { IoCaretDownSharp, IoCaretUpSharp } from "react-icons/io5";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef } from "react";
@@ -71,7 +72,12 @@ export const TextBox = () => {
   const stepRef = useRef<TextBoxStep>(step);
 
   useEffect(() => {
-    if (!textBoxIsOpen) return;
+    if (!textBoxIsOpen) {
+      if (document.activeElement === document.body) {
+        document.getElementById(GAME_ROOT_ID)?.focus({ preventScroll: true });
+      }
+      return;
+    }
 
     if (step === "confirm") {
       (confirmSelection === "no" ? noButtonRef : yesButtonRef).current?.focus();
@@ -93,6 +99,8 @@ export const TextBox = () => {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isInGameRoot(e.target)) return;
+
       if (stepRef.current === "advance") {
         if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") {
           dispatch(advanceTextBox());

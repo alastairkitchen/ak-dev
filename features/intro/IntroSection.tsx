@@ -32,7 +32,7 @@ export function IntroSection({ bio }: IntroSectionProps) {
       className="grid scroll-mt-6 items-center gap-9 py-12 sm:pt-15 lg:grid-cols-[minmax(0,1fr)_286px] lg:gap-18 lg:pb-13"
     >
       <div>
-        <SectionLabel number="01">Frontend software developer</SectionLabel>
+        <SectionLabel>Frontend software developer</SectionLabel>
         <h1
           id="intro-title"
           className="mt-4 max-w-[800px] text-[clamp(2.8rem,5.2vw,4.75rem)] leading-[.99] font-bold tracking-[-.065em]"

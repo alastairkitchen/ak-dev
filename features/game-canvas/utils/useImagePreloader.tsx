@@ -2,7 +2,10 @@
 import { useRef } from "react";
 import { Scene } from "../state/types";
 import { SCENE_IMAGE_SRC } from "../scenes/scene-images";
-import { OBJECT_IMAGE_SRC, ObjectSprite } from "@/features/game-objects/scene-objects";
+import {
+  OBJECT_IMAGE_SRC,
+  ObjectSprite,
+} from "@/features/game-objects/scene-objects";
 import { createBrowserImage } from "./createBrowserImage";
 
 export type SceneImages = Record<Scene, HTMLImageElement>;

@@ -7,6 +7,7 @@ import {
   textBoxIsOpenSelector,
 } from "@/store/appSlice";
 import { Keycap } from "@/features/shared";
+import { GAME_ROOT_ID } from "@/features/game-canvas/const";
 
 type Control = {
   name: string;
@@ -48,8 +49,12 @@ const CONTROLS: Control[] = [
   },
 ];
 
-const sendKey = (type: "keydown" | "keyup", key: string) =>
-  document.dispatchEvent(new KeyboardEvent(type, { key }));
+const sendKey = (type: "keydown" | "keyup", key: string) => {
+  const root = document.getElementById(GAME_ROOT_ID);
+  if (!root) return;
+  if (type === "keydown") root.focus({ preventScroll: true });
+  root.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true }));
+};
 
 export function GameControls() {
   const dispatch = useDispatch<AppDispatch>();
