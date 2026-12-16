@@ -20,6 +20,30 @@ function useGameStatus(): string {
   return gameMode === "game" ? "In play" : "Paused";
 }
 
+function CvDownload({ className }: { className?: string }) {
+  return (
+    <div className={className}>
+      <p className="text-sm text-muted-foreground">Prefer the classic?</p>
+      <Button
+        asChild
+        variant="link"
+        className="min-h-11 px-0 font-semibold hover:text-foreground hover:no-underline"
+      >
+        <a href={CV_PDF_HREF} download>
+          <LuDownload className="size-[17px]" />
+          Download my CV
+          <Badge
+            variant="outline"
+            className="font-mono font-normal text-muted-foreground"
+          >
+            DRAFT PDF
+          </Badge>
+        </a>
+      </Button>
+    </div>
+  );
+}
+
 export function CvSection() {
   const status = useGameStatus();
 
@@ -49,25 +73,9 @@ export function CvSection() {
           <GameControls />
         </div>
 
-        <Separator className="mt-5" />
-        <div className="pt-4">
-          <p className="text-sm text-muted-foreground">Prefer the classic?</p>
-          <Button
-            asChild
-            variant="link"
-            className="min-h-11 px-0 font-semibold hover:text-foreground hover:no-underline"
-          >
-            <a href={CV_PDF_HREF} download>
-              <LuDownload className="size-[17px]" />
-              Download my CV
-              <Badge
-                variant="outline"
-                className="font-mono font-normal text-muted-foreground"
-              >
-                DRAFT PDF
-              </Badge>
-            </a>
-          </Button>
+        <div className="hidden md:block">
+          <Separator className="mt-5" />
+          <CvDownload className="pt-4" />
         </div>
       </div>
 
@@ -93,6 +101,8 @@ export function CvSection() {
         </div>
         <GameCanvas />
       </Card>
+
+      <CvDownload className="md:hidden" />
     </section>
   );
 }
