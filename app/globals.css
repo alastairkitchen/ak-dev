@@ -112,32 +112,55 @@
   background-size: 18px 18px;
 }
 
+@keyframes doom-faces-drift {
+  to {
+    transform: translate(224px, 208px);
+  }
+}
+
 @utility bg-doom-faces {
+  overflow: hidden;
   background-color: var(--color-doom-backdrop);
-  background-image:
-    radial-gradient(
-      ellipse at center,
-      var(--color-doom-vignette) 8%,
-      transparent 78%
-    ),
-    linear-gradient(
-      color-mix(in oklab, var(--color-doom-backdrop) 45%, transparent),
-      color-mix(in oklab, var(--color-doom-backdrop) 45%, transparent)
-    ),
-    url("/doom/doom-face.png"),
-    radial-gradient(
-      ellipse at center,
-      var(--color-doom-backdrop-glow) 0%,
-      var(--color-doom-backdrop) 78%
-    );
-  background-size:
-    auto,
-    auto,
-    224px 208px,
-    auto;
-  background-position: center;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  image-rendering: pixelated;
+  background-image: radial-gradient(
+    ellipse at center,
+    var(--color-doom-backdrop-glow) 0%,
+    var(--color-doom-backdrop) 78%
+  );
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -208px 0 0 -224px;
+    background-image: url("/doom/doom-face.png");
+    background-size: 224px 208px;
+    background-repeat: repeat;
+    image-rendering: pixelated;
+    will-change: transform;
+    animation: doom-faces-drift 280s linear infinite;
+    opacity: 0.4;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(
+        ellipse at center,
+        var(--color-doom-vignette) 8%,
+        transparent 78%
+      ),
+      linear-gradient(
+        color-mix(in oklab, var(--color-doom-backdrop) 45%, transparent),
+        color-mix(in oklab, var(--color-doom-backdrop) 45%, transparent)
+      );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
 }
 
 @utility bg-doom-splash {
