@@ -93,7 +93,7 @@ const applyTextBoxStep = (state: AppState) => {
 
 const initialState: AppState = {
   currentOpenModal: null,
-  cvProgress: CV_SECTIONS,
+  cvProgress: [],
   textBoxIsOpen: true,
   textBoxHeader: null,
   textBoxContent: "",

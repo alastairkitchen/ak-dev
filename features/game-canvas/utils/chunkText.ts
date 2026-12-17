@@ -15,7 +15,7 @@ const REMAINING_MAP: Record<number, string> = {
 
 export const getCvProgressMessage = (foundCount: number): string => {
   if (foundCount <= 1) {
-    return "Congratulations you found your first section of the CV, find all sections then check Ali's computer to collect your prize!";
+    return "You found your first section of the CV! find all sections then check Ali's computer to collect your prize.";
   }
 
   const remaining = TOTAL_CV_SECTIONS - foundCount;

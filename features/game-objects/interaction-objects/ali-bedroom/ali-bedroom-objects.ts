@@ -21,7 +21,7 @@ const computer: CollisionObject = {
       cvSection: null,
       textBoxHeader: "Ali's PC",
       textBoxContent:
-        "You found every section of Ali's CV! A dusty floppy disk sits in the drive. It reads DOOM. Want to play?",
+        "A dusty floppy disk sits in the drive. It reads DOOM. Want to play?",
     },
   },
 };
