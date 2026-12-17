@@ -51,6 +51,13 @@
   --color-game-purple-hover: #ddc6ff;
   --color-game-paper: #f1f3ec;
   --color-game-banner: #2a2134;
+
+  --color-doom-backdrop: #09060e;
+  --color-doom-backdrop-glow: #170d22;
+  --color-doom-vignette: #0b0712;
+  --color-doom-screen: #08060c;
+  --color-doom-splash-glow: #342044;
+  --color-doom-splash-mid: #100a18;
 }
 
 :root {
@@ -103,6 +110,43 @@
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 18px 18px;
+}
+
+@utility bg-doom-faces {
+  background-color: var(--color-doom-backdrop);
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      var(--color-doom-vignette) 8%,
+      transparent 78%
+    ),
+    linear-gradient(
+      color-mix(in oklab, var(--color-doom-backdrop) 45%, transparent),
+      color-mix(in oklab, var(--color-doom-backdrop) 45%, transparent)
+    ),
+    url("/doom/doom-face.png"),
+    radial-gradient(
+      ellipse at center,
+      var(--color-doom-backdrop-glow) 0%,
+      var(--color-doom-backdrop) 78%
+    );
+  background-size:
+    auto,
+    auto,
+    224px 208px,
+    auto;
+  background-position: center;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  image-rendering: pixelated;
+}
+
+@utility bg-doom-splash {
+  background-image: radial-gradient(
+    ellipse at center,
+    var(--color-doom-splash-glow),
+    var(--color-doom-splash-mid) 63%,
+    var(--color-doom-screen)
+  );
 }
 
 @layer base {

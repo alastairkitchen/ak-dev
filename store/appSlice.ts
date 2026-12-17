@@ -8,7 +8,8 @@ export type ModalType =
   | "skills"
   | "experience"
   | "projects"
-  | "education";
+  | "education"
+  | "doom";
 
 export type CvSection =
   | "summary"
@@ -16,6 +17,14 @@ export type CvSection =
   | "experience"
   | "projects"
   | "education";
+
+export const CV_SECTIONS: CvSection[] = [
+  "summary",
+  "skills",
+  "experience",
+  "projects",
+  "education",
+];
 
 export type GameMode = "game" | "text-box";
 export type TextBoxStep = "advance" | "close" | "confirm" | "start";
@@ -197,6 +206,10 @@ export const currentOpenModalSelector: (
 export const cvProgressSelector: (state: RootState) => CvSection[] = (state) =>
   state.app.cvProgress;
 
+export const allCvSectionsFoundSelector: (state: RootState) => boolean = (
+  state,
+) => CV_SECTIONS.every((section) => state.app.cvProgress.includes(section));
+
 export const textBoxIsOpenSelector: (state: RootState) => boolean = (state) =>
   state.app.textBoxIsOpen;
 
@@ -262,8 +275,16 @@ export const dismissTextBox =
   };
 
 export const openInteraction =
-  (interaction: Interaction, isIntro = false) =>
+  (baseInteraction: Interaction, isIntro = false) =>
   (dispatch: AppDispatch, getState: () => RootState) => {
+    const interaction: Interaction =
+      baseInteraction.unlocked && allCvSectionsFoundSelector(getState())
+        ? {
+            ...baseInteraction.unlocked,
+            playerDirectionToActivate:
+              baseInteraction.playerDirectionToActivate,
+          }
+        : baseInteraction;
     const content = interaction.contentId
       ? getState().content.entries[interaction.contentId]
       : interaction.textBoxContent;

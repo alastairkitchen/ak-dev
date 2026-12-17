@@ -7,6 +7,7 @@ import { TechnicalSkillsModal } from "./TechnicalSkillsModal";
 import { ProfessionalExperienceModal } from "./ProfessionalExperienceModal";
 import { PersonalProjectsModal } from "./PersonalProjectsModal";
 import { EducationModal } from "./EducationModal";
+import { DoomModal } from "./DoomModal";
 
 export const ReduxModalsContainer: React.FC = () => {
   const currentOpenModal = useSelector(currentOpenModalSelector);
@@ -40,6 +41,9 @@ export const ReduxModalsContainer: React.FC = () => {
           open={currentOpenModal === "projects"}
           onClose={closeModal}
         />
+      )}
+      {currentOpenModal === "doom" && (
+        <DoomModal open={currentOpenModal === "doom"} onClose={closeModal} />
       )}
       {currentOpenModal === "education" && (
         <EducationModal

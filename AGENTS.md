@@ -200,15 +200,18 @@ code, so it can't go stale.
   `CONTENT_SOURCES`, set `contentId` on the interaction (or use
   `MarkdownContent` in the modal).
 
-### Doom easter egg (planned, not built)
+### Doom easter egg (modal built, game not embedded yet)
 
-- Unlock rule: `cvProgress.length === 5` (all `CvSection` values found).
-  Add a selector for this rather than repeating the check.
-- Entry point: Ali's computer in
-  `features/game-objects/interaction-objects/ali-bedroom/ali-bedroom-objects.ts`.
-- Keep the unlock generic: extend `Interaction` with something like an
-  optional locked/unlocked content variant, instead of hard-coding Doom on that
-  one object. Before unlock the PC should still show the experience section.
+- Unlock rule: `allCvSectionsFoundSelector` (every `CV_SECTIONS` value found).
+- `Interaction.unlocked` is an optional variant `openInteraction` uses
+  instead once unlocked. Ali's computer
+  (`interaction-objects/ali-bedroom/ali-bedroom-objects.ts`) shows the
+  experience section before unlock, then offers the `"doom"` modal.
+  Experience stays reachable from the progress banner.
+- `features/modals/DoomModal.tsx`: own layout (title panel, 4:3 game screen,
+  controls panel with `Keycap`s + full screen toggle). Overlay is the
+  `bg-doom-faces` utility in `globals.css` (tiles `public/doom/doom-face.png`).
+  Desktop only for now.
 - Doom should run in its own modal/overlay (e.g. a WASM / js-dos style embed)
   and must pause the game loop (`gameMode` not `"game"`) and stop game key
   handling while open. Only use the shareware/freely distributable Doom data.

@@ -13,6 +13,7 @@ export type Interaction = {
   textBoxContent: string | null;
   contentId?: ContentId;
   cvSection: CvSection | null;
+  unlocked?: Omit<Interaction, "playerDirectionToActivate" | "unlocked">;
 };
 
 export type CollisionObject = {

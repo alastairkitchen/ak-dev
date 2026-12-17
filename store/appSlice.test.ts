@@ -6,7 +6,13 @@ import appReducer, {
   clearInteractionCooldown,
   setCongratsMessageShown,
   setCvProgress,
+  allCvSectionsFoundSelector,
+  openInteraction,
+  CV_SECTIONS,
 } from "./appSlice";
+import { configureStore } from "@reduxjs/toolkit";
+import contentReducer from "./contentSlice";
+import type { Interaction } from "@/features/game-objects/collision-objects";
 
 const getInitialState = (): AppState =>
   appReducer(undefined, { type: "@@INIT" });
@@ -64,5 +70,56 @@ describe("appSlice", () => {
 
     const cleared = appReducer(cooledDown, clearInteractionCooldown());
     expect(cleared.interactionCooldownUntil).toBeNull();
+  });
+});
+
+describe("Doom unlock", () => {
+  const makeStore = () =>
+    configureStore({ reducer: { app: appReducer, content: contentReducer } });
+
+  const pc: Interaction = {
+    playerDirectionToActivate: "up",
+    modalType: "experience",
+    cvSection: "experience",
+    textBoxHeader: "Professional Experience",
+    textBoxContent: "Experience copy",
+    unlocked: {
+      modalType: "doom",
+      cvSection: null,
+      textBoxHeader: "Ali's PC",
+      textBoxContent: "Play Doom?",
+    },
+  };
+
+  const findAll = (store: ReturnType<typeof makeStore>) =>
+    CV_SECTIONS.forEach((section) => store.dispatch(setCvProgress(section)));
+
+  it("is locked until every CV section is found", () => {
+    const store = makeStore();
+    CV_SECTIONS.slice(0, 4).forEach((section) =>
+      store.dispatch(setCvProgress(section)),
+    );
+    expect(allCvSectionsFoundSelector(store.getState())).toBe(false);
+
+    store.dispatch(setCvProgress("education"));
+    expect(allCvSectionsFoundSelector(store.getState())).toBe(true);
+  });
+
+  it("shows the locked interaction before all sections are found", () => {
+    const store = makeStore();
+    store.dispatch(openInteraction(pc));
+
+    expect(store.getState().app.textBoxModal).toBe("experience");
+    expect(store.getState().app.textBoxHeader).toBe("Professional Experience");
+  });
+
+  it("swaps to the unlocked interaction once all sections are found", () => {
+    const store = makeStore();
+    findAll(store);
+    store.dispatch(openInteraction(pc));
+
+    expect(store.getState().app.textBoxModal).toBe("doom");
+    expect(store.getState().app.textBoxHeader).toBe("Ali's PC");
+    expect(store.getState().app.textBoxContent).toBe("Play Doom?");
   });
 });

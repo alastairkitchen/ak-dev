@@ -16,6 +16,13 @@ const computer: CollisionObject = {
     contentId: "textbox.experience",
     textBoxHeader: "Professional Experience",
     textBoxContent: null,
+    unlocked: {
+      modalType: "doom",
+      cvSection: null,
+      textBoxHeader: "Ali's PC",
+      textBoxContent:
+        "You found every section of Ali's CV! A dusty floppy disk sits in the drive. It reads DOOM. Want to play?",
+    },
   },
 };
 
