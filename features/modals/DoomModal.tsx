@@ -17,12 +17,11 @@ import { cn } from "@/lib/utils";
 export const DOOM_CONTROLS: [key: string, label: string][] = [
   ["↑", "Move up"],
   ["↓", "Move down"],
+  ["Space", "Use"],
+  ["Ctrl", "Fire"],
+  ["Alt", "Strafe on"],
   ["←", "Move left"],
   ["→", "Move right"],
-  ["W", "Use"],
-  ["S", "Fire"],
-  ["Space", "Speed on"],
-  ["Alt", "Strafe on"],
   ["A", "Strafe left"],
   ["D", "Strafe right"],
 ];
