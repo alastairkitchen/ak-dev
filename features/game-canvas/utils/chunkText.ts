@@ -5,6 +5,14 @@ export const HEADER_CHARACTER_LIMIT = 350;
 const HEADER_LINE_CHARS = 60;
 const TOTAL_CV_SECTIONS = 5;
 
+const REMAINING_MAP: Record<number, string> = {
+  1: "one",
+  2: "two",
+  3: "three",
+  4: "four",
+  5: "five",
+};
+
 export const getCvProgressMessage = (foundCount: number): string => {
   if (foundCount <= 1) {
     return "Congratulations you found your first section of the CV, find all sections then check Ali's computer to collect your prize!";
@@ -12,11 +20,13 @@ export const getCvProgressMessage = (foundCount: number): string => {
 
   const remaining = TOTAL_CV_SECTIONS - foundCount;
 
+  const remainingWord = REMAINING_MAP[remaining];
+
   if (remaining <= 0) {
     return `Congratulations, you found all ${TOTAL_CV_SECTIONS} sections of Ali's CV, now go collect your prize!`;
   }
 
-  return `You found another section! Find ${remaining} more to unlock the prize on Ali's PC.`;
+  return `You found another section! Find ${remainingWord} more to unlock the prize on Ali's PC.`;
 };
 
 // True when chunkText puts the CV progress message first.

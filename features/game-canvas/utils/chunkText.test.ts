@@ -13,9 +13,9 @@ describe("getCvProgressMessage", () => {
 
   it("counts down the remaining sections", () => {
     expect(getCvProgressMessage(2)).toBe(
-      "You found another section! Find 3 more to unlock the prize on Ali's PC.",
+      "You found another section! Find three more to unlock the prize on Ali's PC.",
     );
-    expect(getCvProgressMessage(4)).toMatch(/Find 1 more/);
+    expect(getCvProgressMessage(4)).toMatch(/Find one more/);
   });
 
   it("shows the final message when all 5 are found", () => {
