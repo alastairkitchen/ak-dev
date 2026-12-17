@@ -1,7 +1,4 @@
 "use client";
-import type { IconType } from "react-icons";
-import { FaCodepen, FaGithub, FaLinkedin } from "react-icons/fa";
-import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -9,6 +6,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
+import { SocialLinks } from "@/features/shared/SocialLinks";
 import { useLocationHash } from "./useLocationHash";
 import { Wordmark } from "./Wordmark";
 
@@ -17,24 +15,6 @@ type Section = "intro" | "cv";
 const NAV_LINKS: { id: Section; label: string }[] = [
   { id: "intro", label: "Intro" },
   { id: "cv", label: "CV" },
-];
-
-const SOCIAL_LINKS: { name: string; href: string; Icon: IconType }[] = [
-  {
-    name: "GitHub",
-    href: "https://github.com/alastairkitchen",
-    Icon: FaGithub,
-  },
-  {
-    name: "CodePen",
-    href: "https://codepen.io/alastair_kitchen",
-    Icon: FaCodepen,
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/alastair-kitson-276b81150",
-    Icon: FaLinkedin,
-  },
 ];
 
 export function Header() {
@@ -79,28 +59,7 @@ export function Header() {
             className="data-[orientation=vertical]:h-5 max-[380px]:hidden"
           />
 
-          <ul className="flex items-center" aria-label="Social profiles">
-            {SOCIAL_LINKS.map(({ name, href, Icon }) => (
-              <li key={name}>
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="icon"
-                  className="size-11 text-muted-foreground hover:text-primary"
-                >
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${name} (opens in a new tab)`}
-                    title={`Find me on ${name}`}
-                  >
-                    <Icon className="size-[18px]" />
-                  </a>
-                </Button>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks />
         </div>
       </div>
     </header>

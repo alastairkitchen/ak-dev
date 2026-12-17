@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { SocialLinks } from "@/features/shared/SocialLinks";
 
 const CREDITS = [
   {
@@ -48,13 +49,16 @@ export function Footer() {
             Alastair Kitson <span className="text-primary">/</span> Frontend
             developer
           </span>
-          <Button
-            asChild
-            variant="ghost"
-            className="min-h-11 px-2 font-normal text-muted-foreground hover:bg-transparent hover:text-primary"
-          >
-            <a href="#intro">Back to intro ↑</a>
-          </Button>
+          <div className="flex flex-wrap items-center gap-x-2">
+            <SocialLinks />
+            <Button
+              asChild
+              variant="ghost"
+              className="min-h-11 px-2 font-normal text-muted-foreground hover:bg-transparent hover:text-primary"
+            >
+              <a href="#intro">Back to intro ↑</a>
+            </Button>
+          </div>
         </div>
       </div>
     </footer>
