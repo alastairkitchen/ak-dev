@@ -63,7 +63,7 @@ features/
   game-canvas/
     GameCanvas.tsx             # canvas element, TextBox, ProgressBanner, MobileControls
     useSetupCanvas.tsx         # wires hooks together and runs the game loop
-    const.ts                   # CANVAS_WIDTH/HEIGHT, COLLISION_DEBUG flag
+    const.ts                   # CANVAS_WIDTH/HEIGHT, DEBUG_GAME flag
     state/
       gameState.ts             # module-level mutable game state + changeScene()
       types.ts                 # Player, Scene, PlayerDirection, ...
@@ -134,8 +134,8 @@ To add a scene:
    `features/game-objects/interaction-objects/<scene>/` files.
 4. Add door objects in both directions that call `changeScene`.
 
-Use `COLLISION_DEBUG = true` in `const.ts` to draw boxes and measure new
-objects with the mouse. Set it back to `false` before committing.
+Set `DEBUG_GAME=true` in `.env.local` (restart dev) to draw boxes, measure new
+objects with the mouse, and show the revalidate content button.
 
 ### Interactions and CV progression
 

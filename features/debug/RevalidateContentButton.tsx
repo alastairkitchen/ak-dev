@@ -3,13 +3,14 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { DEBUG_GAME } from "@/features/game-canvas/const";
 import { revalidateContentAction } from "./revalidate-content-action";
 
 export function RevalidateContentButton() {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  if (process.env.NODE_ENV !== "development") return null;
+  if (!DEBUG_GAME) return null;
 
   return (
     <Button

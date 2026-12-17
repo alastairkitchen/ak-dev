@@ -23,7 +23,7 @@ export function Footer() {
             id="credits-title"
             className="font-mono font-medium tracking-[.13em] text-foreground uppercase"
           >
-            Credits
+            Game Assets Credits
           </h2>
           <ul className="mt-3 flex flex-wrap gap-x-7">
             {CREDITS.map(({ label, name, href }) => (

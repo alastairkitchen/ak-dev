@@ -17,7 +17,7 @@ import {
   drawInteractionObjects,
 } from "./utils/drawScene";
 import { useCollisionDebug } from "./debug/useCollisionDebug";
-import { COLLISION_DEBUG } from "./const";
+import { DEBUG_GAME } from "./const";
 import { SCENE_OBJECTS } from "@/features/game-objects/scene-objects/scene-objects";
 import { malletTownCollisionObjects } from "@/features/game-objects/collision-objects/mallet-town/mallet-town-objects";
 import { malletTownInteractionObjects } from "@/features/game-objects/interaction-objects/mallet-town/mallet-town-objects";
@@ -82,7 +82,7 @@ export const useSetupCanvas = () => {
       }
     };
 
-    if (COLLISION_DEBUG) {
+    if (DEBUG_GAME) {
       canvas.addEventListener("mousedown", handleMouseDown);
       canvas.addEventListener("mousemove", debouncedMouseMove);
       canvas.addEventListener("mouseup", handleMouseUp);
@@ -99,14 +99,14 @@ export const useSetupCanvas = () => {
       drawPlayer(ctx, keysRef.current, player);
       drawCollisionObjects(ctx, collisionObjects);
       drawInteractionObjects(ctx, interactionObjects);
-      if (COLLISION_DEBUG) drawDebugOverlay(ctx);
+      if (DEBUG_GAME) drawDebugOverlay(ctx);
       requestAnimationFrame(gameLoop);
     }
 
     gameLoop();
 
     return () => {
-      if (COLLISION_DEBUG) {
+      if (DEBUG_GAME) {
         canvas.removeEventListener("mousedown", handleMouseDown);
         canvas.removeEventListener("mousemove", debouncedMouseMove);
         canvas.removeEventListener("mouseup", handleMouseUp);
