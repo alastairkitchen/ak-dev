@@ -80,16 +80,16 @@ export const TextBox = () => {
     }
 
     if (step === "confirm") {
-      (confirmSelection === "no" ? noButtonRef : yesButtonRef).current?.focus();
+      (confirmSelection === "no" ? noButtonRef : yesButtonRef).current?.focus({ preventScroll: true });
       return;
     }
 
     if (step === "advance" || step === "close") {
-      continueButtonRef.current?.focus();
+      continueButtonRef.current?.focus({ preventScroll: true });
     }
 
     if (step === "start") {
-      startGameButtonRef.current?.focus();
+      startGameButtonRef.current?.focus({ preventScroll: true });
     }
   }, [textBoxIsOpen, textBoxContent, step, confirmSelection]);
 
