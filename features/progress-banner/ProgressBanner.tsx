@@ -1,13 +1,18 @@
-import { cvProgressSelector } from "@/store/appSlice";
+import {
+  allCvSectionsFoundSelector,
+  cvProgressSelector,
+  setGameMode,
+} from "@/store/appSlice";
 import { cn } from "@/lib/utils";
-import { FaCode } from "react-icons/fa6";
+import { FaCode, FaQuestion } from "react-icons/fa6";
 import { HiOutlineDocumentText } from "react-icons/hi";
 import { HiMiniComputerDesktop } from "react-icons/hi2";
 import { LuGraduationCap } from "react-icons/lu";
 import { TbTie } from "react-icons/tb";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Image from "next/image";
 import { useOpenDirectModal } from "@/features/modals/useOpenModal";
+import { DoomHelmetIcon } from "./DoomHelmetIcon";
 
 const ProgressItem: React.FC<
   React.ComponentProps<"div"> & { active?: boolean }
@@ -33,7 +38,9 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
   className,
   ...props
 }) => {
+  const dispatch = useDispatch();
   const cvProgress = useSelector(cvProgressSelector);
+  const doomUnlocked = useSelector(allCvSectionsFoundSelector);
 
   const { openModal } = useOpenDirectModal();
   return (
@@ -54,7 +61,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
         />
       </div>
 
-      <p className="text-sm font-bold">
+      <p className="text-sm font-bold mr-2">
         CV:{" "}
         <span className="text-lg tracking-[-2px]">{cvProgress.length} / 5</span>
       </p>
@@ -102,6 +109,20 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
         onClick={() => openModal("education")}
       >
         <LuGraduationCap size={19} />
+      </ProgressItem>
+
+      <ProgressItem
+        title={doomUnlocked ? "Play Doom" : "locked"}
+        active={doomUnlocked}
+        onClick={() => {
+          dispatch(setGameMode("text-box"));
+          openModal("doom");
+        }}
+        className={cn(
+          doomUnlocked && "hover:bg-game-green-hover bg-game-green",
+        )}
+      >
+        {doomUnlocked ? <DoomHelmetIcon size={19} /> : <FaQuestion size={15} />}
       </ProgressItem>
     </div>
   );

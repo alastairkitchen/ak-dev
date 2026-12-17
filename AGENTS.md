@@ -208,6 +208,11 @@ code, so it can't go stale.
   (`interaction-objects/ali-bedroom/ali-bedroom-objects.ts`) shows the
   experience section before unlock, then offers the `"doom"` modal.
   Experience stays reachable from the progress banner.
+- Progress banner ends with a green (`bg-game-green`) Doom button: a
+  question mark while locked, the helmet icon (`DoomHelmetIcon`) once
+  unlocked. It sets `gameMode` to `"text-box"` before opening the modal.
+  Once unlocked the intro `PlayerCard` also draws
+  `public/doom/doom-helmet.png` over the sprite.
 - `features/modals/DoomModal.tsx`: own layout (title panel, 4:3 game screen,
   controls panel with `Keycap`s + full screen toggle). Overlay is the
   `bg-doom-faces` utility in `globals.css` (tiles `public/doom/doom-face.png`).

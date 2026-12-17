@@ -22,9 +22,10 @@ function IntroBio({ bio }: { bio?: string }) {
 
 type IntroSectionProps = {
   bio?: string;
+  helmet?: boolean;
 };
 
-export function IntroSection({ bio }: IntroSectionProps) {
+export function IntroSection({ bio, helmet = false }: IntroSectionProps) {
   return (
     <section
       id="intro"
@@ -45,7 +46,7 @@ export function IntroSection({ bio }: IntroSectionProps) {
           </ContentErrorBoundary>
         </div>
       </div>
-      <PlayerCard />
+      <PlayerCard helmet={helmet} />
     </section>
   );
 }

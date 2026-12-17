@@ -2,12 +2,12 @@
 import { useEffect } from "react";
 import { ReduxModalsContainer } from "@/features/modals/ReduxModalsContainer";
 import type { ContentEntries } from "@/features/content/content-sources";
-import { openInteraction } from "@/store/appSlice";
+import { allCvSectionsFoundSelector, openInteraction } from "@/store/appSlice";
 import { INTRO_INTERACTION } from "@/features/game-objects/interaction-objects/intro";
 import { setContent } from "@/store/contentSlice";
 import { RevalidateContentButton } from "@/features/debug/RevalidateContentButton";
 import type { AppDispatch } from "@/store";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Header } from "@/features/header/Header";
 import { IntroSection } from "@/features/intro/IntroSection";
 import { CvSection } from "@/features/cv-section/CvSection";
@@ -19,6 +19,7 @@ type HomeClientProps = {
 
 export function HomeClient({ content }: HomeClientProps) {
   const dispatch = useDispatch<AppDispatch>();
+  const doomUnlocked = useSelector(allCvSectionsFoundSelector);
 
   useEffect(() => {
     dispatch(setContent(content));
@@ -29,7 +30,7 @@ export function HomeClient({ content }: HomeClientProps) {
     <>
       <Header />
       <main className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
-        <IntroSection bio={content["page.intro"]} />
+        <IntroSection bio={content["page.intro"]} helmet={doomUnlocked} />
         <CvSection />
         <RevalidateContentButton />
       </main>
