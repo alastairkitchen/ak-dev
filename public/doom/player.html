@@ -27,6 +27,13 @@
           .then((res) => res.arrayBuffer())
           .then((buffer) => new Uint8Array(buffer)),
       ]);
+      let ci = null;
+      window.addEventListener("message", (event) => {
+        if (event.origin !== window.location.origin) return;
+        const { type, code, pressed } = event.data ?? {};
+        if (type !== "doom-key" || typeof code !== "number") return;
+        ci?.sendKeyEvent(code, pressed === true);
+      });
       Dos(document.getElementById("dos"), {
         url: `/doom/doom.jsdos?v=${version}`,
         initFs: [{ path: "ALI.CFG", contents: config }],
@@ -38,6 +45,9 @@
         renderAspect: "Fit",
         imageRendering: "pixelated",
         mouseCapture: false,
+        onEvent: (event, commandInterface) => {
+          if (event === "ci-ready") ci = commandInterface;
+        },
       });
     </script>
   </body>

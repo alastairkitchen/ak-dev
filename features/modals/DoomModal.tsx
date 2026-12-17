@@ -13,6 +13,7 @@ import { GAME_ROOT_ID } from "@/features/game-canvas/const";
 import { Keycap } from "@/features/shared";
 import { closeTextBox } from "@/store/appSlice";
 import { cn } from "@/lib/utils";
+import { DoomTouchControls } from "./DoomTouchControls";
 
 export const DOOM_CONTROLS: [key: string, label: string][] = [
   ["↑", "Move up"],
@@ -174,7 +175,7 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
 
           <section
             aria-labelledby="doom-controls"
-            className={cn(panelClassName, "px-6 pt-2 pb-4")}
+            className={cn(panelClassName, "px-4 pt-2 pb-4 sm:px-6")}
           >
             <div className="flex items-center justify-between gap-4">
               <h3
@@ -202,7 +203,8 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
                 modal.
               </p>
             )}
-            <ul className="grid grid-cols-5 gap-x-3 gap-y-2">
+            <DoomTouchControls gameRef={gameRef} playing={playing} />
+            <ul className="hidden grid-cols-5 gap-x-3 gap-y-2 md:grid">
               {DOOM_CONTROLS.map(([key, label]) => (
                 <li
                   key={key}
@@ -213,7 +215,7 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm text-muted-foreground">
+            <p className="mt-3 hidden text-sm text-muted-foreground md:block">
               Click the game screen to focus it. Click outside the screen to
               leave the game.
             </p>

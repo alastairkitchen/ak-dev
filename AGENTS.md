@@ -228,7 +228,10 @@ code, so it can't go stale.
 - `features/modals/DoomModal.tsx`: own layout (title panel, 4:3 game screen,
   controls panel with `Keycap`s + full screen toggle). Overlay is the
   `bg-doom-faces` utility in `globals.css` (tiles `public/doom/doom-face.png`).
-  Desktop only for now.
+  On mobile `DoomTouchControls` (D-pad left, action keys right, legend below)
+  posts `{ type: "doom-key", code, pressed }` to the iframe; `player.html`
+  calls js-dos `ci.sendKeyEvent`. One pointer per button, so keys can be held
+  together. Codes are js-dos `KBD_*` values.
 - Game: js-dos 8 runs in a same-origin iframe (`public/doom/player.html`),
   so js-dos's global CSS and key handling stay out of the site. The modal
   shows a splash with a Play button; Play mounts the iframe, close unmounts
