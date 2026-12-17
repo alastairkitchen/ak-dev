@@ -40,6 +40,8 @@ interface DoomModalProps {
 export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
   const dispatch = useDispatch();
   const screenRef = useRef<HTMLDivElement>(null);
+  const gameRef = useRef<HTMLIFrameElement>(null);
+  const [playing, setPlaying] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
 
@@ -62,6 +64,11 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
     } catch {
       setFullscreenError(true);
     }
+  };
+
+  const focusGame = () => {
+    gameRef.current?.focus();
+    gameRef.current?.contentWindow?.focus();
   };
 
   const handleClose = () => {
@@ -105,27 +112,45 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
           <div className={cn(panelClassName, "p-4")}>
             <div
               ref={screenRef}
-              className="relative mx-auto aspect-[4/3] max-h-[min(56vh,490px)] w-full overflow-hidden rounded-lg border bg-doom-screen [&:fullscreen]:max-h-none [&:fullscreen]:rounded-none [&:fullscreen]:border-0"
+              className="relative mx-auto aspect-[4/3] w-full max-w-[calc(min(56vh,490px)*4/3)] overflow-hidden rounded-lg border bg-doom-screen [&:fullscreen]:max-w-none [&:fullscreen]:rounded-none [&:fullscreen]:border-0"
             >
-              <div className="absolute inset-0 grid place-items-center bg-doom-splash p-4">
-                <div className="grid justify-items-center gap-3 text-center">
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-sm tracking-[.18em] text-game-purple uppercase"
-                  >
-                    Ali&apos;s PC
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-6xl leading-none font-bold tracking-[-.07em] text-white"
-                  >
-                    DOOM
-                  </span>
-                  <p className="text-sm text-muted-foreground">
-                    Original shareware episode · id Software
-                  </p>
+              {playing ? (
+                <iframe
+                  ref={gameRef}
+                  src="/doom/player.html"
+                  title="Doom game"
+                  allow="autoplay; fullscreen"
+                  onLoad={focusGame}
+                  className="absolute -top-1 -left-1 h-[calc(100%+0.5rem)] w-[calc(100%+0.5rem)] border-0"
+                />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center bg-doom-splash p-4">
+                  <div className="grid justify-items-center gap-3 text-center">
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-sm tracking-[.18em] text-game-purple uppercase"
+                    >
+                      Ali&apos;s PC
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="text-6xl leading-none font-bold tracking-[-.07em] text-white"
+                    >
+                      DOOM
+                    </span>
+                    <p className="text-sm text-muted-foreground">
+                      Original shareware episode · id Software
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setPlaying(true)}
+                      className="mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-md bg-game-purple px-6 font-semibold text-black transition-colors hover:bg-game-purple-hover"
+                    >
+                      Play
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
               {fullscreen && (
                 <button
                   type="button"
@@ -184,8 +209,8 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
               ))}
             </ul>
             <p className="mt-3 text-sm text-muted-foreground">
-              Click the game screen to focus it. Tab moves focus out of the
-              game.
+              Click the game screen to focus it. Click outside the screen to
+              leave the game.
             </p>
           </section>
         </div>

@@ -200,7 +200,7 @@ code, so it can't go stale.
   `CONTENT_SOURCES`, set `contentId` on the interaction (or use
   `MarkdownContent` in the modal).
 
-### Doom easter egg (modal built, game not embedded yet)
+### Doom easter egg
 
 - Unlock rule: `allCvSectionsFoundSelector` (every `CV_SECTIONS` value found).
 - `Interaction.unlocked` is an optional variant `openInteraction` uses
@@ -212,9 +212,20 @@ code, so it can't go stale.
   controls panel with `Keycap`s + full screen toggle). Overlay is the
   `bg-doom-faces` utility in `globals.css` (tiles `public/doom/doom-face.png`).
   Desktop only for now.
-- Doom should run in its own modal/overlay (e.g. a WASM / js-dos style embed)
-  and must pause the game loop (`gameMode` not `"game"`) and stop game key
-  handling while open. Only use the shareware/freely distributable Doom data.
+- Game: js-dos 8 runs in a same-origin iframe (`public/doom/player.html`),
+  so js-dos's global CSS and key handling stay out of the site. The modal
+  shows a splash with a Play button; Play mounts the iframe, close unmounts
+  it (emulator stops). The iframe is 4px larger than the rounded screen on
+  every side so the screen's border clips the game.
+- Runtime: `npm install` runs `scripts/copy-js-dos.mjs` (postinstall), which
+  copies the js-dos player and DOSBox wasm from `node_modules/js-dos/dist`
+  into `public/js-dos/` (gitignored).
+- Bundle: `public/doom/doom.jsdos` = the shareware zip files unchanged, plus
+  `ALI.CFG` (key bindings matching `DOOM_CONTROLS`) and
+  `.jsdos/dosbox.conf` (autoexec runs `DOOM.EXE -config ALI.CFG`). Change
+  controls in both places.
+- The game loop stays paused while the modal is open (`gameMode` is
+  `"text-box"`). Only use the shareware/freely distributable Doom data.
 
 ## Conventions
 

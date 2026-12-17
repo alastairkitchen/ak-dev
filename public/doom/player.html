@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Doom</title>
+    <link rel="stylesheet" href="/js-dos/js-dos.css" />
+    <script src="/js-dos/js-dos.js"></script>
+    <style>
+      html,
+      body,
+      #dos {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #08060c;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dos"></div>
+    <script>
+      Dos(document.getElementById("dos"), {
+        url: "/doom/doom.jsdos",
+        pathPrefix: "/js-dos/emulators/",
+        kiosk: true,
+        autoStart: true,
+        noCloud: true,
+        theme: "dark",
+        renderAspect: "Fit",
+        imageRendering: "pixelated",
+        mouseCapture: false,
+      });
+    </script>
+  </body>
+</html>
