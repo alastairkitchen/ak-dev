@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "postinstall": "node scripts/copy-js-dos.mjs",
-    "dev": "next dev",
-    "build": "next build",
+    "postinstall": "node scripts/copy-js-dos.mjs && node scripts/hash-doom-bundle.mjs",
+    "dev": "node scripts/copy-js-dos.mjs && node scripts/hash-doom-bundle.mjs && next dev",
+    "build": "node scripts/copy-js-dos.mjs && node scripts/hash-doom-bundle.mjs && next build",
     "start": "next start",
     "lint": "next lint",
     "test": "jest",

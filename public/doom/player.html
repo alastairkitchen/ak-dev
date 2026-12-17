@@ -19,9 +19,17 @@
   </head>
   <body>
     <div id="dos"></div>
-    <script>
+    <script type="module">
+      const fresh = (path) => fetch(path, { cache: "no-store" });
+      const [{ version }, config] = await Promise.all([
+        fresh("/doom/bundle-version.json").then((res) => res.json()),
+        fresh("/doom/ALI.CFG")
+          .then((res) => res.arrayBuffer())
+          .then((buffer) => new Uint8Array(buffer)),
+      ]);
       Dos(document.getElementById("dos"), {
-        url: "/doom/doom.jsdos",
+        url: `/doom/doom.jsdos?v=${version}`,
+        initFs: [{ path: "ALI.CFG", contents: config }],
         pathPrefix: "/js-dos/emulators/",
         kiosk: true,
         autoStart: true,

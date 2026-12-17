@@ -237,9 +237,17 @@ code, so it can't go stale.
   copies the js-dos player and DOSBox wasm from `node_modules/js-dos/dist`
   into `public/js-dos/` (gitignored).
 - Bundle: `public/doom/doom.jsdos` = the shareware zip files unchanged, plus
-  `ALI.CFG` (key bindings matching `DOOM_CONTROLS`) and
-  `.jsdos/dosbox.conf` (autoexec runs `DOOM.EXE -config ALI.CFG`). Change
+  `.jsdos/dosbox.conf` (autoexec runs `DOOM.EXE -config ALI.CFG`).
+- Key bindings: `public/doom/ALI.CFG` (plain text, DOS scan codes, matching
+  `DOOM_CONTROLS`). Not in the zip: `player.html` fetches it and passes it
+  to js-dos `initFs`, which writes it to `C:\ALI.CFG` at boot. Change
   controls in both places.
+- js-dos caches the bundle (and any saved changes) in the browser (OPFS),
+  keyed by URL, and unpacks it after `initFs` files, so a file in the bundle
+  wins. `scripts/hash-doom-bundle.mjs` (run by postinstall, `dev`, `build`)
+  hashes `doom.jsdos` + `ALI.CFG` into `public/doom/bundle-version.json`
+  (gitignored). `player.html` loads the bundle as `doom.jsdos?v=<hash>`,
+  so any change to either file gets a fresh cache.
 - The game loop stays paused while the modal is open (`gameMode` is
   `"text-box"`). Only use the shareware/freely distributable Doom data.
 

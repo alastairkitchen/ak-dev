@@ -20,6 +20,38 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Doom runtime files
+
+Doom runs in the browser with [js-dos](https://js-dos.com). `npm install`
+runs a `postinstall` script, `scripts/copy-js-dos.mjs`, that copies the js-dos
+player and the DOSBox emulator files (`.js` and `.wasm`) from
+`node_modules/js-dos/dist` into `public/js-dos/`.
+
+`npm run dev` and `npm run build` run the same copy first, so the folder is
+always there and matches the installed `js-dos`. `public/js-dos/` is
+gitignored.
+
+The game data itself (`public/doom/doom.jsdos`) is committed and is not part
+of this step.
+
+js-dos caches the bundle in the browser by URL. So `npm install`, `npm run dev`
+and `npm run build` also run `scripts/hash-doom-bundle.mjs`. It hashes
+`doom.jsdos` and `ALI.CFG` into `public/doom/bundle-version.json` (gitignored).
+`player.html` adds that hash to the bundle URL, so browsers drop the old copy
+whenever either file changes.
+
+## Updating Doom key mappings
+
+1. Edit `public/doom/ALI.CFG`. Each `key_*` line takes a PC scan code, for
+   example `key_fire		31` binds fire to S. Look up codes in
+   `public/doom/KEY-CODES.md`.
+2. Update `DOOM_CONTROLS` in `features/modals/DoomModal.tsx` so the keycaps
+   shown in the modal match.
+
+`public/doom/player.html` loads `ALI.CFG` into the game when it starts, so you
+don't need to rebuild `doom.jsdos`. Restart `npm run dev` (it refreshes the
+cache hash), reload the page and press Play to test.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
