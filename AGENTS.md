@@ -86,6 +86,7 @@ features/
       scene-objects.ts             # SCENE_OBJECTS: Scene -> SceneObject[]
       <scene>/<scene>-objects.ts   # sprites drawn over the background (drawObjects)
   text-box/TextBox.tsx         # dialogue box (advance / back / yes-no confirm)
+  scene-title/SceneTitle.tsx   # "Ali's House" / "Alex's House" card on entry from town (subscribeToSceneChange)
   progress-banner/ProgressBanner.tsx  # CV x/5 + icons that reopen found sections
   mobile-controls/MobileControls.tsx  # on-screen D-pad + A/B, writes into keysRef
   modals/

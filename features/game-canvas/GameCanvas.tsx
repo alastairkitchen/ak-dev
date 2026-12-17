@@ -5,6 +5,7 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH, GAME_ROOT_ID } from "./const";
 import { TextBox } from "@/features/text-box/TextBox";
 import { ProgressBanner } from "@/features/progress-banner/ProgressBanner";
 import { MobileControls } from "@/features/mobile-controls/MobileControls";
+import { SceneTitle } from "@/features/scene-title/SceneTitle";
 import { useSelector } from "react-redux";
 import { gameModeSelector, introIsOpenSelector } from "@/store/appSlice";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,7 @@ export const GameCanvas: React.FC<{ className?: string }> = ({ className }) => {
             }}
           ></canvas>
 
+          <SceneTitle />
           <TextBox />
           <ProgressBanner
             inert={gameMode === "text-box"}

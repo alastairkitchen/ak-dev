@@ -31,6 +31,20 @@ export const movementInputLock: MovementInputLock = {
   blockedKeys: new Set<string>(),
 };
 
+type SceneChangeListener = (
+  from: CurrentScene["scene"],
+  to: CurrentScene["scene"],
+) => void;
+
+const sceneChangeListeners = new Set<SceneChangeListener>();
+
+export const subscribeToSceneChange = (listener: SceneChangeListener) => {
+  sceneChangeListeners.add(listener);
+  return () => {
+    sceneChangeListeners.delete(listener);
+  };
+};
+
 export const changeScene = (
   intendedScene: CurrentScene["scene"],
   playerX: number,
@@ -39,6 +53,7 @@ export const changeScene = (
   intendedCollisionObjects: CollisionObject[],
   intendedInteractionObjects: CollisionObject[],
 ) => {
+  const previousScene = currentScene.scene;
   currentScene.scene = intendedScene;
   player.x = playerX;
   player.y = playerY;
@@ -47,4 +62,7 @@ export const changeScene = (
   movementInputLock.pending = true;
   collisionObjects = intendedCollisionObjects;
   interactionObjects = intendedInteractionObjects;
+  sceneChangeListeners.forEach((listener) =>
+    listener(previousScene, intendedScene),
+  );
 };
