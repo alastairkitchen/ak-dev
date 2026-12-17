@@ -1,6 +1,9 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AppDispatch, RootState } from ".";
-import { chunkText } from "@/features/game-canvas/utils/chunkText";
+import {
+  chunkText,
+  getCvProgressMessage,
+} from "@/features/game-canvas/utils/chunkText";
 import type { Interaction } from "@/features/game-objects/collision-objects";
 
 export type ModalType =
@@ -44,6 +47,8 @@ export interface AppState {
   textBoxConfirmSelection: TextBoxConfirmSelection;
   gameMode: GameMode;
   congratsMessageShown: boolean;
+  congratsDeferred: boolean;
+  doomDiskFound: boolean;
   interactionCooldownUntil: number | null;
   introIsOpen: boolean;
 }
@@ -88,7 +93,7 @@ const applyTextBoxStep = (state: AppState) => {
 
 const initialState: AppState = {
   currentOpenModal: null,
-  cvProgress: [],
+  cvProgress: CV_SECTIONS,
   textBoxIsOpen: true,
   textBoxHeader: null,
   textBoxContent: "",
@@ -96,6 +101,8 @@ const initialState: AppState = {
   textBoxModal: null,
   gameMode: "text-box",
   congratsMessageShown: false,
+  congratsDeferred: false,
+  doomDiskFound: false,
   textBoxCurrentChunkIndex: 0,
   textBoxStep: "start",
   textBoxConfirmSelection: "yes",
@@ -156,6 +163,17 @@ export const appSlice = createSlice({
       state.congratsMessageShown = true;
       applyTextBoxStep(state);
     },
+    deferCongratsMessage: (state) => {
+      state.congratsMessageShown = true;
+      state.congratsDeferred = true;
+      applyTextBoxStep(state);
+    },
+    clearDeferredCongrats: (state) => {
+      state.congratsDeferred = false;
+    },
+    findDoomDisk: (state) => {
+      state.doomDiskFound = true;
+    },
     setTextBoxCurrentChunkIndex: (state, action: PayloadAction<number>) => {
       state.textBoxCurrentChunkIndex = action.payload;
       applyTextBoxStep(state);
@@ -192,6 +210,9 @@ export const {
   closeTextBox,
   setGameMode,
   setCongratsMessageShown,
+  deferCongratsMessage,
+  clearDeferredCongrats,
+  findDoomDisk,
   setTextBoxCurrentChunkIndex,
   setTextBoxConfirmSelection,
   setInteractionCooldown,
@@ -209,6 +230,9 @@ export const cvProgressSelector: (state: RootState) => CvSection[] = (state) =>
 export const allCvSectionsFoundSelector: (state: RootState) => boolean = (
   state,
 ) => CV_SECTIONS.every((section) => state.app.cvProgress.includes(section));
+
+export const doomUnlockedSelector: (state: RootState) => boolean = (state) =>
+  state.app.doomDiskFound;
 
 export const textBoxIsOpenSelector: (state: RootState) => boolean = (state) =>
   state.app.textBoxIsOpen;
@@ -263,6 +287,21 @@ export const textBoxConfirmSelectionSelector: (
   state: RootState,
 ) => TextBoxConfirmSelection = (state) => state.app.textBoxConfirmSelection;
 
+export const showDeferredCongrats =
+  () => (dispatch: AppDispatch, getState: () => RootState) => {
+    const { congratsDeferred, cvProgress } = getState().app;
+
+    if (!congratsDeferred) return;
+    dispatch(clearDeferredCongrats());
+    dispatch(
+      openTextBox({
+        header: null,
+        content: getCvProgressMessage(cvProgress.length),
+        modalType: null,
+      }),
+    );
+  };
+
 export const dismissTextBox =
   () => (dispatch: AppDispatch, getState: () => RootState) => {
     const { congratsMessageShown, textBoxModal } = getState().app;
@@ -272,13 +311,24 @@ export const dismissTextBox =
     if (!congratsMessageShown && textBoxModal !== null) {
       dispatch(setCongratsMessageShown());
     }
+
+    dispatch(showDeferredCongrats());
   };
+
+export const dismissAppModal = () => (dispatch: AppDispatch) => {
+  dispatch(closeAppModal());
+  dispatch(showDeferredCongrats());
+};
 
 export const openInteraction =
   (baseInteraction: Interaction, isIntro = false) =>
   (dispatch: AppDispatch, getState: () => RootState) => {
+    if (!isIntro && getState().app.gameMode !== "game") return;
+
+    const allFoundBefore = allCvSectionsFoundSelector(getState());
+    const isPrize = baseInteraction.unlocked !== undefined;
     const interaction: Interaction =
-      baseInteraction.unlocked && allCvSectionsFoundSelector(getState())
+      baseInteraction.unlocked && allFoundBefore
         ? {
             ...baseInteraction.unlocked,
             playerDirectionToActivate:
@@ -307,8 +357,18 @@ export const openInteraction =
       }),
     );
 
+    if (isPrize && allFoundBefore) {
+      dispatch(findDoomDisk());
+    }
+
     if (interaction.cvSection !== null) {
       dispatch(setCvProgress(interaction.cvSection));
+
+      const completesCv =
+        !allFoundBefore && allCvSectionsFoundSelector(getState());
+      if (isPrize && completesCv) {
+        dispatch(deferCongratsMessage());
+      }
     }
   };
 

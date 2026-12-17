@@ -1,5 +1,5 @@
 import {
-  allCvSectionsFoundSelector,
+  doomUnlockedSelector,
   cvProgressSelector,
   setGameMode,
 } from "@/store/appSlice";
@@ -40,7 +40,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
 }) => {
   const dispatch = useDispatch();
   const cvProgress = useSelector(cvProgressSelector);
-  const doomUnlocked = useSelector(allCvSectionsFoundSelector);
+  const doomUnlocked = useSelector(doomUnlockedSelector);
 
   const { openModal } = useOpenDirectModal();
   return (

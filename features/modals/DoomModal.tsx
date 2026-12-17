@@ -41,6 +41,7 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
   const dispatch = useDispatch();
   const screenRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<HTMLIFrameElement>(null);
+  const playButtonRef = useRef<HTMLButtonElement>(null);
   const [playing, setPlaying] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
@@ -83,6 +84,10 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent
         aria-describedby={undefined}
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          playButtonRef.current?.focus();
+        }}
         onCloseAutoFocus={(e) => {
           e.preventDefault();
           document.getElementById(GAME_ROOT_ID)?.focus({ preventScroll: true });
@@ -142,6 +147,7 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
                       Original shareware episode · id Software
                     </p>
                     <button
+                      ref={playButtonRef}
                       type="button"
                       onClick={() => setPlaying(true)}
                       className="mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-md bg-game-purple px-6 font-semibold text-black transition-colors hover:bg-game-purple-hover"

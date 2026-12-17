@@ -202,12 +202,23 @@ code, so it can't go stale.
 
 ### Doom easter egg
 
-- Unlock rule: `allCvSectionsFoundSelector` (every `CV_SECTIONS` value found).
+- Unlock rule: two steps. `allCvSectionsFoundSelector` (every `CV_SECTIONS`
+  value found) swaps the PC to its `unlocked` variant. Using the PC after
+  that finds the floppy disk (`findDoomDisk`, `doomDiskFound`), and only
+  then does `doomUnlockedSelector` go true (banner button, helmet).
 - `Interaction.unlocked` is an optional variant `openInteraction` uses
-  instead once unlocked. Ali's computer
+  instead once all sections are found. Ali's computer
   (`interaction-objects/ali-bedroom/ali-bedroom-objects.ts`) shows the
   experience section before unlock, then offers the `"doom"` modal.
   Experience stays reachable from the progress banner.
+- If the PC (an interaction with `unlocked`) finds the last section, the
+  congrats chunk is skipped (`deferCongratsMessage`) so the experience text
+  shows first. `showDeferredCongrats` opens it after "no" (`dismissTextBox`)
+  or after the modal closes (`dismissAppModal`, used by `useOpenModal`).
+  Any other last section shows the congrats chunk first, as before.
+- `handleInteraction` runs every frame, so a held Enter calls
+  `openInteraction` again. It does nothing unless `gameMode` is `"game"`
+  (the intro bypasses this), so the PC can't reopen as its Doom variant.
 - Progress banner ends with a green (`bg-game-green`) Doom button: a
   question mark while locked, the helmet icon (`DoomHelmetIcon`) once
   unlocked. It sets `gameMode` to `"text-box"` before opening the modal.

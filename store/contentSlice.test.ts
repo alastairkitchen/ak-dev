@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import appReducer, { openInteraction } from "./appSlice";
+import appReducer, { openInteraction, setGameMode } from "./appSlice";
 import contentReducer, {
   contentByIdSelector,
   setContent,
@@ -7,8 +7,13 @@ import contentReducer, {
 import type { Interaction } from "@/features/game-objects/collision-objects";
 import { INTRO_INTERACTION } from "@/features/game-objects/interaction-objects/intro";
 
-const makeStore = () =>
-  configureStore({ reducer: { app: appReducer, content: contentReducer } });
+const makeStore = () => {
+  const store = configureStore({
+    reducer: { app: appReducer, content: contentReducer },
+  });
+  store.dispatch(setGameMode("game"));
+  return store;
+};
 
 const summaryInteraction: Interaction = {
   playerDirectionToActivate: "up",

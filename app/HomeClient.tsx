@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { ReduxModalsContainer } from "@/features/modals/ReduxModalsContainer";
 import type { ContentEntries } from "@/features/content/content-sources";
-import { allCvSectionsFoundSelector, openInteraction } from "@/store/appSlice";
+import { doomUnlockedSelector, openInteraction } from "@/store/appSlice";
 import { INTRO_INTERACTION } from "@/features/game-objects/interaction-objects/intro";
 import { setContent } from "@/store/contentSlice";
 import { RevalidateContentButton } from "@/features/debug/RevalidateContentButton";
@@ -19,7 +19,7 @@ type HomeClientProps = {
 
 export function HomeClient({ content }: HomeClientProps) {
   const dispatch = useDispatch<AppDispatch>();
-  const doomUnlocked = useSelector(allCvSectionsFoundSelector);
+  const doomUnlocked = useSelector(doomUnlockedSelector);
 
   useEffect(() => {
     dispatch(setContent(content));

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
-import appReducer, { openInteraction } from "@/store/appSlice";
+import appReducer, { openInteraction, setGameMode } from "@/store/appSlice";
 import contentReducer, { setContent } from "@/store/contentSlice";
 import {
   CONTENT_ERROR_MESSAGE,
@@ -19,8 +19,13 @@ jest.mock("react-markdown", () => ({
 }));
 jest.mock("remark-gfm", () => ({ __esModule: true, default: () => {} }));
 
-const makeStore = () =>
-  configureStore({ reducer: { app: appReducer, content: contentReducer } });
+const makeStore = () => {
+  const store = configureStore({
+    reducer: { app: appReducer, content: contentReducer },
+  });
+  store.dispatch(setGameMode("game"));
+  return store;
+};
 
 const Thrower = ({ fail }: { fail: boolean }) => {
   if (fail) throw new ContentLoadError("modal.skills");
@@ -116,9 +121,7 @@ describe("ContentErrorBoundary", () => {
 
   it("shows the fallback on the doc chunk of a failed text box", () => {
     const store = makeStore();
-    store.dispatch(
-      openInteraction({ ...summaryInteraction, modalType: null }),
-    );
+    store.dispatch(openInteraction({ ...summaryInteraction, modalType: null }));
 
     render(
       <Provider store={store}>

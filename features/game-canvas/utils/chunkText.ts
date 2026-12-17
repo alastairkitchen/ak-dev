@@ -23,7 +23,7 @@ export const getCvProgressMessage = (foundCount: number): string => {
   const remainingWord = REMAINING_MAP[remaining];
 
   if (remaining <= 0) {
-    return `Congratulations, you found all ${TOTAL_CV_SECTIONS} sections of Ali's CV, now go collect your prize!`;
+    return `Congratulations, you found all ${TOTAL_CV_SECTIONS} sections of Ali's CV, now go collect your prize from Ali's PC.`;
   }
 
   return `You found another section! Find ${remainingWord} more to unlock the prize on Ali's PC.`;

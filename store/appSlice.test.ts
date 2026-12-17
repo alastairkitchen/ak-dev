@@ -9,6 +9,14 @@ import appReducer, {
   allCvSectionsFoundSelector,
   openInteraction,
   CV_SECTIONS,
+  CvSection,
+  doomUnlockedSelector,
+  textBoxChunksSelector,
+  setTextBoxConfirmSelection,
+  activateTextBoxConfirmSelection,
+  dismissTextBox,
+  dismissAppModal,
+  setGameMode,
 } from "./appSlice";
 import { configureStore } from "@reduxjs/toolkit";
 import contentReducer from "./contentSlice";
@@ -73,24 +81,37 @@ describe("appSlice", () => {
   });
 });
 
+const pc: Interaction = {
+  playerDirectionToActivate: "up",
+  modalType: "experience",
+  cvSection: "experience",
+  textBoxHeader: "Professional Experience",
+  textBoxContent: "Experience copy",
+  unlocked: {
+    modalType: "doom",
+    cvSection: null,
+    textBoxHeader: "Ali's PC",
+    textBoxContent: "Play Doom?",
+  },
+};
+
+const findAllBut = (
+  store: { dispatch: (action: ReturnType<typeof setCvProgress>) => unknown },
+  missing: CvSection,
+) =>
+  CV_SECTIONS.filter((section) => section !== missing).forEach((section) =>
+    store.dispatch(setCvProgress(section)),
+  );
+
+const makeStore = () => {
+  const store = configureStore({
+    reducer: { app: appReducer, content: contentReducer },
+  });
+  store.dispatch(setGameMode("game"));
+  return store;
+};
+
 describe("Doom unlock", () => {
-  const makeStore = () =>
-    configureStore({ reducer: { app: appReducer, content: contentReducer } });
-
-  const pc: Interaction = {
-    playerDirectionToActivate: "up",
-    modalType: "experience",
-    cvSection: "experience",
-    textBoxHeader: "Professional Experience",
-    textBoxContent: "Experience copy",
-    unlocked: {
-      modalType: "doom",
-      cvSection: null,
-      textBoxHeader: "Ali's PC",
-      textBoxContent: "Play Doom?",
-    },
-  };
-
   const findAll = (store: ReturnType<typeof makeStore>) =>
     CV_SECTIONS.forEach((section) => store.dispatch(setCvProgress(section)));
 
@@ -121,5 +142,96 @@ describe("Doom unlock", () => {
     expect(store.getState().app.textBoxModal).toBe("doom");
     expect(store.getState().app.textBoxHeader).toBe("Ali's PC");
     expect(store.getState().app.textBoxContent).toBe("Play Doom?");
+  });
+
+  it("keeps Doom hidden until the PC is used after every section is found", () => {
+    const store = makeStore();
+    findAll(store);
+    expect(doomUnlockedSelector(store.getState())).toBe(false);
+
+    store.dispatch(openInteraction(pc));
+    expect(doomUnlockedSelector(store.getState())).toBe(true);
+  });
+
+  it("does not unlock Doom when the PC finds the last section", () => {
+    const store = makeStore();
+    findAllBut(store, "experience");
+    store.dispatch(openInteraction(pc));
+
+    expect(doomUnlockedSelector(store.getState())).toBe(false);
+  });
+});
+
+describe("Last section found on the PC", () => {
+  const bookshelf: Interaction = {
+    playerDirectionToActivate: "up",
+    modalType: "skills",
+    cvSection: "skills",
+    textBoxHeader: "Technical Skills",
+    textBoxContent: "Skills copy",
+  };
+
+  const lastOnPc = () => {
+    const store = makeStore();
+    findAllBut(store, "experience");
+    store.dispatch(setCongratsMessageShown());
+    store.dispatch(openInteraction(pc));
+    return store;
+  };
+
+  it("shows the experience text before the congrats message", () => {
+    const store = lastOnPc();
+
+    expect(textBoxChunksSelector(store.getState())).toEqual([
+      "Professional Experience\nExperience copy",
+    ]);
+    expect(store.getState().app.textBoxStep).toBe("confirm");
+  });
+
+  it("ignores the PC again while its text box is open", () => {
+    const store = lastOnPc();
+    store.dispatch(openInteraction(pc));
+
+    expect(store.getState().app.textBoxHeader).toBe("Professional Experience");
+    expect(store.getState().app.textBoxModal).toBe("experience");
+    expect(doomUnlockedSelector(store.getState())).toBe(false);
+  });
+
+  it("shows the congrats message after clicking no", () => {
+    const store = lastOnPc();
+    store.dispatch(setTextBoxConfirmSelection("no"));
+    store.dispatch(activateTextBoxConfirmSelection());
+
+    expect(store.getState().app.textBoxIsOpen).toBe(true);
+    expect(store.getState().app.textBoxContent).toMatch(/found all 5 sections/);
+    expect(store.getState().app.textBoxModal).toBeNull();
+
+    store.dispatch(dismissTextBox());
+    expect(store.getState().app.textBoxIsOpen).toBe(false);
+  });
+
+  it("shows the congrats message after the modal closes", () => {
+    const store = lastOnPc();
+    store.dispatch(activateTextBoxConfirmSelection());
+    expect(store.getState().app.currentOpenModal).toBe("experience");
+
+    store.dispatch(closeTextBox());
+    store.dispatch(dismissAppModal());
+
+    expect(store.getState().app.currentOpenModal).toBeNull();
+    expect(store.getState().app.textBoxIsOpen).toBe(true);
+    expect(store.getState().app.textBoxContent).toMatch(/found all 5 sections/);
+  });
+
+  it("shows the congrats message first when the last section is elsewhere", () => {
+    const store = makeStore();
+    findAllBut(store, "skills");
+    store.dispatch(setCongratsMessageShown());
+    store.dispatch(openInteraction(bookshelf));
+
+    expect(textBoxChunksSelector(store.getState())[0]).toMatch(
+      /found all 5 sections/,
+    );
+    expect(store.getState().app.congratsDeferred).toBe(false);
   });
 });
