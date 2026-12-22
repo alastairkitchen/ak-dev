@@ -73,7 +73,8 @@ const grassSign: CollisionObject = {
     playerDirectionToActivate: "up",
     modalType: null,
     cvSection: null,
-    textBoxContent: "The community garden.",
+    textBoxContent:
+      "The community garden, the flowers are dancing in the wind.",
     textBoxHeader: null,
   },
 };

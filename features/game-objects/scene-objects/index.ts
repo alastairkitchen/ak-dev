@@ -28,14 +28,25 @@ export type SceneObject = {
   width: number;
   height: number;
   frames?: ObjectSprite[];
-  frameMs?: number;
+  frameMs?: number | number[];
 };
 
 const DEFAULT_FRAME_MS = 160;
 
 export function getObjectSprite(item: SceneObject, now: number): ObjectSprite {
-  if (!item.frames || item.frames.length === 0) return item.sprite;
-  const frameMs = item.frameMs ?? DEFAULT_FRAME_MS;
-  const index = Math.floor(now / frameMs) % item.frames.length;
-  return item.frames[index];
+  const { frames, frameMs = DEFAULT_FRAME_MS } = item;
+  if (!frames || frames.length === 0) return item.sprite;
+
+  if (typeof frameMs === "number") {
+    return frames[Math.floor(now / frameMs) % frames.length];
+  }
+
+  const durations = frames.map((_, i) => frameMs[i] ?? DEFAULT_FRAME_MS);
+  const total = durations.reduce((sum, ms) => sum + ms, 0);
+  let t = now % total;
+  for (let i = 0; i < frames.length; i++) {
+    if (t < durations[i]) return frames[i];
+    t -= durations[i];
+  }
+  return frames[frames.length - 1];
 }
