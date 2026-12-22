@@ -1,8 +1,8 @@
-import { DM_Mono, Space_Grotesk } from "next/font/google";
+import { DM_Mono, Montserrat } from "next/font/google";
 
-export const fontSans = Space_Grotesk({
+export const fontSans = Montserrat({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-montserrat",
 });
 
 export const fontMono = DM_Mono({

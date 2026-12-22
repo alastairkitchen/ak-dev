@@ -27,7 +27,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --blur-sm: 3px;
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
   /* Player portrait glow (intro card) */

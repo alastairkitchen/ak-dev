@@ -1,13 +1,5 @@
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-
-const CORNERS = [
-  "top-4 left-4 border-t border-l",
-  "top-4 right-4 border-t border-r",
-  "bottom-4 left-4 border-b border-l",
-  "right-4 bottom-4 border-r border-b",
-];
 
 type PlayerCardProps = {
   helmet?: boolean;
@@ -22,13 +14,6 @@ export function PlayerCard({ helmet = false }: PlayerCardProps) {
             aria-hidden="true"
             className="absolute inset-0 bg-pixel-grid mask-radial-from-0% mask-radial-to-85%"
           />
-          {CORNERS.map((position) => (
-            <span
-              key={position}
-              aria-hidden="true"
-              className={cn("absolute size-3 border-primary/65", position)}
-            />
-          ))}
           <span
             aria-hidden="true"
             className="absolute bottom-[19%] h-3 w-24 rounded-[50%] bg-background blur-[3px]"

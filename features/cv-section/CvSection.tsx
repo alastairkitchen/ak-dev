@@ -1,6 +1,5 @@
 "use client";
 import { useSelector } from "react-redux";
-import { IoGameControllerOutline } from "react-icons/io5";
 import { LuDownload } from "react-icons/lu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,7 +56,7 @@ export function CvSection() {
         <SectionLabel>Interactive CV</SectionLabel>
         <h2
           id="cv-title"
-          className="mt-4 text-[clamp(2.1rem,4vw,3.15rem)] leading-[1.06] font-bold tracking-[-.055em]"
+          className="mt-4 text-[clamp(2.1rem,4vw,3.15rem)] leading-[1.06] font-bold md:tracking-[0.001em]"
         >
           Explore my CV<span className="text-primary">.</span>
         </h2>
@@ -81,13 +80,7 @@ export function CvSection() {
 
       <Card className="w-full max-w-[706px] min-w-0 gap-0 self-start overflow-hidden py-0 shadow-[0_18px_60px] shadow-background/50">
         <div className="flex min-h-12 items-center justify-between gap-3 border-b px-4 font-mono text-sm tracking-[.08em] uppercase">
-          <span className="flex items-center gap-2.5">
-            <IoGameControllerOutline
-              aria-hidden="true"
-              className="size-5 text-primary"
-            />
-            CV Quest
-          </span>
+          <span className="flex items-center gap-2.5">CV Quest</span>
           <span
             role="status"
             className="flex items-center gap-2 text-muted-foreground"

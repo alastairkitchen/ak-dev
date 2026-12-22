@@ -35,7 +35,7 @@ export function IntroSection({ bio, helmet = false }: IntroSectionProps) {
         <SectionLabel>Frontend software developer</SectionLabel>
         <h1
           id="intro-title"
-          className="mt-5 max-w-[800px] text-[clamp(2.8rem,5.2vw,4.75rem)] leading-[.99] font-bold tracking-[-.065em]"
+          className="mt-5 max-w-[800px] text-[clamp(2.8rem,5.2vw,4.75rem)] leading-[.99] font-bold md:tracking-[0.001em]"
         >
           Hi, I'm <span className="text-primary">Alastair Kitson.</span>
         </h1>
