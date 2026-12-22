@@ -35,7 +35,7 @@ import {
 
 const TextBoxBody = ({ text, failed }: { text: string; failed: boolean }) => {
   if (failed) throw new ContentLoadError();
-  return <p>{text}</p>;
+  return <p className="text-sm md:text-base">{text}</p>;
 };
 
 const POPUP_BUTTON = "absolute right-0 top-[-10px] -translate-y-full";
@@ -80,7 +80,9 @@ export const TextBox = () => {
     }
 
     if (step === "confirm") {
-      (confirmSelection === "no" ? noButtonRef : yesButtonRef).current?.focus({ preventScroll: true });
+      (confirmSelection === "no" ? noButtonRef : yesButtonRef).current?.focus({
+        preventScroll: true,
+      });
       return;
     }
 

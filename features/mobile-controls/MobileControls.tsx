@@ -77,8 +77,8 @@ export const MobileControls: React.FC<MobileControlsProps> = ({ keysRef }) => {
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 px-[15px] py-3 md:hidden">
-      <div className="z-10 grid shrink-0 grid-cols-[repeat(3,46px)] grid-rows-[repeat(3,53px)]">
+    <div className="flex items-center justify-between gap-3 px-[15px] py-3 select-none [-webkit-touch-callout:none] md:hidden">
+      <div className="z-10 grid shrink-0 grid-cols-[repeat(3,40px)] grid-rows-[repeat(3,50px)] md:grid-cols-[repeat(3,46px)] md:grid-rows-[repeat(3,53px)]">
         {directionButton("ArrowUp", "↑", "Move up", 2, 1, () =>
           textBoxStep === "confirm"
             ? dispatch(setTextBoxConfirmSelection("yes"))

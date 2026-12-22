@@ -29,7 +29,7 @@ function CvDownload({ className }: { className?: string }) {
         variant="link"
         className="min-h-11 px-0 font-semibold hover:text-foreground hover:no-underline"
       >
-        <a href={CV_PDF_HREF} download>
+        <a href={CV_PDF_HREF} download className="pl-0!">
           <LuDownload className="size-[17px]" />
           Download my CV
           <Badge
