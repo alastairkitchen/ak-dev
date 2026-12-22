@@ -17,6 +17,18 @@ export const OBJECT_IMAGE_SRC = {
   "flowerbed-4": "/objects/flowerbed/flowerbed-4.png",
   "flowerbed-5": "/objects/flowerbed/flowerbed-5.png",
   "flowerbed-6": "/objects/flowerbed/flowerbed-6.png",
+  "fire-1": "/objects/fireplace/fire-1.png",
+  "fire-2": "/objects/fireplace/fire-2.png",
+  "fire-3": "/objects/fireplace/fire-3.png",
+  "fire-4": "/objects/fireplace/fire-4.png",
+  "fire-5": "/objects/fireplace/fire-5.png",
+  "fire-6": "/objects/fireplace/fire-6.png",
+  "alex-fire-1": "/objects/fireplace/alex-fire-1.png",
+  "alex-fire-2": "/objects/fireplace/alex-fire-2.png",
+  "alex-fire-3": "/objects/fireplace/alex-fire-3.png",
+  "alex-fire-4": "/objects/fireplace/alex-fire-4.png",
+  "alex-fire-5": "/objects/fireplace/alex-fire-5.png",
+  "alex-fire-6": "/objects/fireplace/alex-fire-6.png",
 } as const;
 
 export type ObjectSprite = keyof typeof OBJECT_IMAGE_SRC;
