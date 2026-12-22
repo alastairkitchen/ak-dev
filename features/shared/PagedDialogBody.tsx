@@ -1,5 +1,12 @@
 "use client";
-import { KeyboardEvent, ReactNode, useState } from "react";
+import {
+  KeyboardEvent,
+  ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   AnimatePresence,
   motion,
@@ -65,11 +72,28 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
   const hasPrev = index > 0;
   const hasNext = index < total - 1;
   const isLastPage = index + 1 === total;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const hasNavigated = useRef(false);
 
-  console.dir(isLastPage);
+  const focusClose = useCallback(() => {
+    if (!hasNavigated.current || !isLastPage) return;
+    closeRef.current?.focus({ preventScroll: true });
+  }, [isLastPage]);
+
+  useEffect(focusClose, [index, focusClose]);
+
+  const refocusCloseIfLost = () => {
+    const active = document.activeElement;
+    const focusLost =
+      !active ||
+      active === document.body ||
+      active.getAttribute("role") === "dialog";
+    if (focusLost) focusClose();
+  };
 
   const goTo = (next: number) => {
     if (next === index || next < 0 || next >= total) return;
+    hasNavigated.current = true;
     setPage([next, next > index ? 1 : -1]);
   };
 
@@ -125,6 +149,9 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
             initial="enter"
             animate="center"
             exit="exit"
+            onAnimationComplete={(definition) => {
+              if (definition === "center") refocusCloseIfLost();
+            }}
             aria-live="polite"
             className={cn(
               panelClassName,
@@ -163,15 +190,13 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
                   </Button>
                 )}
                 {isLastPage && (
-                  <DialogClose
-                    aria-label="Close"
-                    className={headerIconClassName}
-                  >
+                  <DialogClose asChild>
                     <Button
-                      aria-label="Next page"
+                      ref={closeRef}
+                      aria-label="Close dialog"
                       className={cn(
                         controlClassName,
-                        "rounded-sm cursor-pointer",
+                        "rounded-sm cursor-pointer focus-visible:ring-white",
                       )}
                     >
                       Close

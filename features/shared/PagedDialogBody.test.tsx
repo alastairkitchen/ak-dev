@@ -61,6 +61,18 @@ describe("SharedDialog paged mode", () => {
     ).toHaveAttribute("aria-current", "page");
   });
 
+  it("focuses close button on reaching last page", async () => {
+    renderPaged();
+
+    fireEvent.keyDown(screen.getByText("Page one"), { key: "ArrowRight" });
+    fireEvent.keyDown(await screen.findByText("Page two"), {
+      key: "ArrowRight",
+    });
+
+    const close = await screen.findByRole("button", { name: "Close dialog" });
+    await waitFor(() => expect(close).toHaveFocus());
+  });
+
   it("header prev / next icons change page, disabled at ends", async () => {
     renderPaged();
 
