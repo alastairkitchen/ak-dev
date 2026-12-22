@@ -40,6 +40,7 @@ export const useUpdatePlayer = () => {
     keys: Record<string, boolean>,
     player: Player,
     collisionObjects: CollisionObject[],
+    deltaSeconds: number,
   ) => {
     if (!canvas || currentGameMode.mode !== "game") return;
 
@@ -47,21 +48,22 @@ export const useUpdatePlayer = () => {
     player.dy = 0;
 
     const isHeld = getHeldKeyCheck(keys);
+    const step = player.speed * deltaSeconds;
 
     if (isHeld("ArrowUp") || isHeld("w")) {
-      player.dy = -player.speed;
+      player.dy = -step;
       player.direction = "up";
     }
     if (isHeld("ArrowDown") || isHeld("s")) {
-      player.dy = player.speed;
+      player.dy = step;
       player.direction = "down";
     }
     if (isHeld("ArrowLeft") || isHeld("a")) {
-      player.dx = -player.speed;
+      player.dx = -step;
       player.direction = "left";
     }
     if (isHeld("ArrowRight") || isHeld("d")) {
-      player.dx = player.speed;
+      player.dx = step;
       player.direction = "right";
     }
 

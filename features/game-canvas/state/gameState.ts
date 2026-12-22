@@ -12,7 +12,7 @@ export let player: Player = {
   y: 300,
   size: 30,
   color: "blue",
-  speed: 1.2,
+  speed: 144,
   dx: 0,
   dy: 0,
   direction: "down",

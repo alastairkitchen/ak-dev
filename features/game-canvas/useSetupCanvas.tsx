@@ -30,6 +30,8 @@ import {
   currentInteractionCooldownUntil,
 } from "./state/gameState";
 
+const MAX_FRAME_SECONDS = 0.05;
+
 export const useSetupCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,8 +70,15 @@ export const useSetupCanvas = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    collisionObjects.push(...malletTownCollisionObjects);
-    interactionObjects.push(...malletTownInteractionObjects);
+    if (collisionObjects.length === 0) {
+      collisionObjects.push(...malletTownCollisionObjects);
+    }
+    if (interactionObjects.length === 0) {
+      interactionObjects.push(...malletTownInteractionObjects);
+    }
+
+    let frameId = 0;
+    let lastTime: number | null = null;
 
     let mouseMoveTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
@@ -89,23 +98,35 @@ export const useSetupCanvas = () => {
       canvas.addEventListener("mouseleave", handleMouseUp);
     }
 
-    function gameLoop() {
+    function gameLoop(time: number) {
       if (!ctx || !canvas) return;
+      const deltaSeconds =
+        lastTime === null
+          ? 0
+          : Math.min((time - lastTime) / 1000, MAX_FRAME_SECONDS);
+      lastTime = time;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       drawBackground(ctx, canvas, images.scenes, currentScene);
       drawObjects(ctx, images.objects, SCENE_OBJECTS[currentScene.scene]);
-      updatePlayer(canvas, keysRef.current, player, collisionObjects);
+      updatePlayer(
+        canvas,
+        keysRef.current,
+        player,
+        collisionObjects,
+        deltaSeconds,
+      );
       handleInteraction(keysRef.current, player, interactionObjects);
       drawPlayer(ctx, keysRef.current, player);
       drawCollisionObjects(ctx, collisionObjects);
       drawInteractionObjects(ctx, interactionObjects);
       if (DEBUG_GAME) drawDebugOverlay(ctx);
-      requestAnimationFrame(gameLoop);
+      frameId = requestAnimationFrame(gameLoop);
     }
 
-    gameLoop();
+    frameId = requestAnimationFrame(gameLoop);
 
     return () => {
+      cancelAnimationFrame(frameId);
       if (DEBUG_GAME) {
         canvas.removeEventListener("mousedown", handleMouseDown);
         canvas.removeEventListener("mousemove", debouncedMouseMove);
