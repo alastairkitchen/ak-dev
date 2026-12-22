@@ -147,7 +147,11 @@ export const TextBox = () => {
       {step === "start" && (
         <Button
           ref={startGameButtonRef}
-          className={cn(POPUP_BUTTON, DARK_BUTTON, "h-[30px] px-3")}
+          className={cn(
+            POPUP_BUTTON,
+            DARK_BUTTON,
+            "cursor-pointer h-[30px] px-3",
+          )}
           onClick={() => dispatch(startGame())}
         >
           Start Game
@@ -157,7 +161,7 @@ export const TextBox = () => {
       <Button
         ref={continueButtonRef}
         aria-label="Next message"
-        className={cn(ARROW_BUTTON, "bottom-[5px]")}
+        className={cn(ARROW_BUTTON, "cursor-pointer bottom-[5px]")}
         style={{ opacity: isLastChunk ? 0.3 : 1 }}
         onClick={() => dispatch(advanceTextBox())}
       >
@@ -167,7 +171,7 @@ export const TextBox = () => {
       <Button
         ref={previousButtonRef}
         aria-label="Previous message"
-        className={cn(ARROW_BUTTON, "bottom-[40px]")}
+        className={cn(ARROW_BUTTON, "cursor-pointer bottom-[40px]")}
         style={{ opacity: currentChunkIndex > 0 ? 1 : 0.3 }}
         onClick={() => dispatch(retreatTextBoxChunk())}
       >
@@ -200,7 +204,11 @@ export const TextBox = () => {
 
       {step === "close" && (
         <Button
-          className={cn(POPUP_BUTTON, PURPLE_BUTTON, "w-[60px] min-w-0 p-0")}
+          className={cn(
+            POPUP_BUTTON,
+            PURPLE_BUTTON,
+            "cursor-pointer w-[60px] min-w-0 p-0",
+          )}
           onClick={() => dispatch(dismissTextBox())}
         >
           Close
@@ -210,7 +218,7 @@ export const TextBox = () => {
       {step === "confirm" && (
         <a
           href="#"
-          className="block mt-2"
+          className="cursor-pointer block mt-2"
           onClick={() => dispatch(advanceTextBox())}
         >
           Read more?
@@ -227,7 +235,7 @@ export const TextBox = () => {
           <Button
             ref={yesButtonRef}
             data-focus-element-id="yes-button"
-            className={cn(DARK_BUTTON, "w-full min-w-0 p-0")}
+            className={cn(DARK_BUTTON, "cursor-pointer w-full min-w-0 p-0")}
             onClick={() => dispatch(advanceTextBox())}
           >
             Yes
@@ -236,7 +244,7 @@ export const TextBox = () => {
           <Button
             ref={noButtonRef}
             data-focus-element-id="no-button"
-            className={cn(DARK_BUTTON, "w-full min-w-0 p-0")}
+            className={cn(DARK_BUTTON, "cursor-pointer w-full min-w-0 p-0")}
             onClick={() => dispatch(dismissTextBox())}
           >
             No

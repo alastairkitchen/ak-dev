@@ -1,5 +1,5 @@
 "use client";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { LuDownload } from "react-icons/lu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,12 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { GameCanvas } from "@/features/game-canvas/GameCanvas";
 import { SectionLabel } from "@/features/shared/SectionLabel";
-import { gameModeSelector, introIsOpenSelector } from "@/store/appSlice";
+import {
+  gameModeSelector,
+  introIsOpenSelector,
+  startGame,
+} from "@/store/appSlice";
+import type { AppDispatch } from "@/store";
 import { GameControls } from "./GameControls";
 
 const CV_PDF_HREF = "/alastair-kitson-cv.pdf";
@@ -44,6 +49,8 @@ function CvDownload({ className }: { className?: string }) {
 }
 
 export function CvSection() {
+  const dispatch = useDispatch<AppDispatch>();
+  const introIsOpen = useSelector(introIsOpenSelector);
   const status = useGameStatus();
 
   return (
@@ -85,11 +92,27 @@ export function CvSection() {
             role="status"
             className="flex items-center gap-2 text-muted-foreground"
           >
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-primary"
-            />
-            {status}
+            {introIsOpen ? (
+              <button
+                type="button"
+                onClick={() => dispatch(startGame())}
+                className="flex min-h-11 cursor-pointer items-center gap-2 uppercase transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 animate-pulse rounded-full bg-primary"
+                />
+                {status}
+              </button>
+            ) : (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-primary"
+                />
+                {status}
+              </>
+            )}
           </span>
         </div>
         <GameCanvas />
