@@ -7,7 +7,6 @@ import { Markdown } from "@/features/content/Markdown";
 import { SectionLabel } from "@/features/shared/SectionLabel";
 import { PlayerCard } from "./PlayerCard";
 
-// Bold in the doc = highlighted tech name.
 const bioComponents: Components = {
   p: ({ children }) => <p>{children}</p>,
   strong: ({ children }) => (

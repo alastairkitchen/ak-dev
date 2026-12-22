@@ -53,8 +53,9 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
     >
       <div>
         <Image
-          src="/character-sprites/down-1.png"
+          src="/character-sprites/down-1-blink.gif"
           alt="avatar"
+          unoptimized
           width={32}
           height={32}
           className="size-7 md:size-8"

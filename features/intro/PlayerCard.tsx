@@ -43,7 +43,7 @@ export function PlayerCard({ helmet = false }: PlayerCardProps) {
             className="relative drop-shadow-[0_0_15px_color-mix(in_oklab,var(--color-primary)_35%,transparent)]"
           >
             <Image
-              src="/character-sprites/down-1.png"
+              src="/character-sprites/down-1-blink.gif"
               alt=""
               width={31}
               height={33}
