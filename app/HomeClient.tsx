@@ -6,6 +6,7 @@ import { doomUnlockedSelector, openInteraction } from "@/store/appSlice";
 import { INTRO_INTERACTION } from "@/features/game-objects/interaction-objects/intro";
 import { setContent } from "@/store/contentSlice";
 import { RevalidateContentButton } from "@/features/debug/RevalidateContentButton";
+import { SkipToDoomButton } from "@/features/debug/SkipToDoomButton";
 import type { AppDispatch } from "@/store";
 import { useDispatch, useSelector } from "react-redux";
 import { Header } from "@/features/header/Header";
@@ -33,6 +34,7 @@ export function HomeClient({ content }: HomeClientProps) {
         <IntroSection bio={content["page.intro"]} helmet={doomUnlocked} />
         <CvSection />
         <RevalidateContentButton />
+        <SkipToDoomButton />
       </main>
       <ReduxModalsContainer />
       <Footer />

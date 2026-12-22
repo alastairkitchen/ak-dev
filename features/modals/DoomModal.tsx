@@ -187,7 +187,7 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
               <button
                 type="button"
                 onClick={toggleFullscreen}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md text-sm font-semibold text-game-purple underline underline-offset-4 hover:text-foreground"
+                className="min-h-11 cursor-pointer items-center gap-2 rounded-md text-sm font-semibold text-game-purple underline underline-offset-4 hover:text-foreground hidden lg:inline-flex"
               >
                 {fullscreen ? (
                   <MdFullscreenExit className="size-[17px]" />

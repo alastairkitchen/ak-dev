@@ -17,13 +17,22 @@ const ARROW_KEYS: DoomKey[] = [
   { label: "↓", name: "Move down", code: 264, gridColumn: 2, gridRow: 3 },
 ];
 
+const MENU_KEYS: DoomKey[] = [
+  { label: "Enter", name: "Select", code: 257, gridColumn: 1, gridRow: 1 },
+  { label: "Esc", name: "Menu", code: 256, gridColumn: 2, gridRow: 1 },
+];
+
 const ACTION_KEYS: DoomKey[] = [
-  { label: "Esc", name: "Menu", code: 256, gridColumn: 1, gridRow: 1 },
-  { label: "Enter", name: "Select", code: 257, gridColumn: 2, gridRow: 1 },
-  { label: "Fire", name: "Fire", code: 341, gridColumn: 1, gridRow: 2 },
-  { label: "Use", name: "Use", code: 32, gridColumn: 2, gridRow: 2 },
-  { label: "A", name: "Strafe left", code: 65, gridColumn: 1, gridRow: 3 },
-  { label: "D", name: "Strafe right", code: 68, gridColumn: 2, gridRow: 3 },
+  { label: "Fire", name: "Fire", code: 341, gridColumn: 1, gridRow: 1 },
+  {
+    label: "Use",
+    name: "Use (doors)",
+    code: 32,
+    gridColumn: 2,
+    gridRow: 1,
+  },
+  { label: "A", name: "Strafe left", code: 65, gridColumn: 1, gridRow: 2 },
+  { label: "D", name: "Strafe right", code: 68, gridColumn: 2, gridRow: 2 },
 ];
 
 const KEY_BUTTON_CLASS =
@@ -97,20 +106,26 @@ export const DoomTouchControls: React.FC<DoomTouchControlsProps> = ({
   return (
     <div className="select-none [-webkit-touch-callout:none] md:hidden">
       {playing && (
-        <div className="flex items-center justify-between gap-3 py-2">
+        <div className="flex items-end justify-between gap-3 py-2">
           <div className="grid shrink-0 grid-cols-[repeat(3,46px)] grid-rows-[repeat(3,53px)]">
             {ARROW_KEYS.map(keyButton)}
           </div>
-          <div className="grid shrink-0 grid-cols-[repeat(2,66px)] grid-rows-[repeat(3,53px)] gap-x-2">
-            {ACTION_KEYS.map(keyButton)}
+          <div>
+            <div className="grid shrink-0 grid-cols-[repeat(2,66px)] grid-rows-[repeat(1,53px)] gap-x-2 mb-5">
+              {MENU_KEYS.map(keyButton)}
+            </div>
+            <div className="grid shrink-0 grid-cols-[repeat(2,66px)] grid-rows-[repeat(2,53px)] gap-x-2">
+              {ACTION_KEYS.map(keyButton)}
+            </div>
           </div>
         </div>
       )}
+
       <ul
         aria-hidden="true"
         className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground"
       >
-        {[...ARROW_KEYS, ...ACTION_KEYS].map(({ label, name }) => (
+        {[...ACTION_KEYS].map(({ label, name }) => (
           <li key={label} className="flex gap-2">
             <span className="w-10 text-foreground">{label}</span>
             {name}

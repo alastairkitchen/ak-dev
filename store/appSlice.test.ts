@@ -17,6 +17,7 @@ import appReducer, {
   dismissTextBox,
   dismissAppModal,
   setGameMode,
+  skipToDoom,
 } from "./appSlice";
 import { configureStore } from "@reduxjs/toolkit";
 import contentReducer from "./contentSlice";
@@ -233,5 +234,20 @@ describe("Last section found on the PC", () => {
       /found all 5 sections/,
     );
     expect(store.getState().app.congratsDeferred).toBe(false);
+  });
+
+  it("skipToDoom unlocks everything and opens the doom modal", () => {
+    const store = configureStore({
+      reducer: { app: appReducer, content: contentReducer },
+    });
+    store.dispatch(skipToDoom());
+    const state = store.getState();
+
+    expect(allCvSectionsFoundSelector(state)).toBe(true);
+    expect(doomUnlockedSelector(state)).toBe(true);
+    expect(state.app.introIsOpen).toBe(false);
+    expect(state.app.textBoxIsOpen).toBe(false);
+    expect(state.app.gameMode).toBe("text-box");
+    expect(state.app.currentOpenModal).toBe("doom");
   });
 });

@@ -190,6 +190,12 @@ export const appSlice = createSlice({
     clearInteractionCooldown: (state) => {
       state.interactionCooldownUntil = null;
     },
+    unlockDoom: (state) => {
+      state.cvProgress = [...CV_SECTIONS];
+      state.congratsMessageShown = true;
+      state.congratsDeferred = false;
+      state.doomDiskFound = true;
+    },
     startGame: (state) => {
       state.introIsOpen = false;
       state.textBoxIsOpen = false;
@@ -218,6 +224,7 @@ export const {
   setInteractionCooldown,
   clearInteractionCooldown,
   startGame,
+  unlockDoom,
 } = appSlice.actions;
 
 export const currentOpenModalSelector: (
@@ -314,6 +321,13 @@ export const dismissTextBox =
 
     dispatch(showDeferredCongrats());
   };
+
+export const skipToDoom = () => (dispatch: AppDispatch) => {
+  dispatch(unlockDoom());
+  dispatch(startGame());
+  dispatch(setGameMode("text-box"));
+  dispatch(openAppModal("doom"));
+};
 
 export const dismissAppModal = () => (dispatch: AppDispatch) => {
   dispatch(closeAppModal());
