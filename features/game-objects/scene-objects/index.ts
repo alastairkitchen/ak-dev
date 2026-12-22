@@ -11,6 +11,12 @@ export const OBJECT_IMAGE_SRC = {
   pizza: "/objects/pizza.png",
   "plant-pot": "/objects/plant-pot.png",
   "plant-tall": "/objects/plant-tall.png",
+  "flowerbed-1": "/objects/flowerbed/flowerbed-1.png",
+  "flowerbed-2": "/objects/flowerbed/flowerbed-2.png",
+  "flowerbed-3": "/objects/flowerbed/flowerbed-3.png",
+  "flowerbed-4": "/objects/flowerbed/flowerbed-4.png",
+  "flowerbed-5": "/objects/flowerbed/flowerbed-5.png",
+  "flowerbed-6": "/objects/flowerbed/flowerbed-6.png",
 } as const;
 
 export type ObjectSprite = keyof typeof OBJECT_IMAGE_SRC;
@@ -21,4 +27,15 @@ export type SceneObject = {
   y: number;
   width: number;
   height: number;
+  frames?: ObjectSprite[];
+  frameMs?: number;
 };
+
+const DEFAULT_FRAME_MS = 160;
+
+export function getObjectSprite(item: SceneObject, now: number): ObjectSprite {
+  if (!item.frames || item.frames.length === 0) return item.sprite;
+  const frameMs = item.frameMs ?? DEFAULT_FRAME_MS;
+  const index = Math.floor(now / frameMs) % item.frames.length;
+  return item.frames[index];
+}

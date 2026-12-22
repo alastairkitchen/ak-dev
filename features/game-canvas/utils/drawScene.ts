@@ -1,5 +1,8 @@
 import { CollisionObject } from "@/features/game-objects/collision-objects";
-import { SceneObject } from "@/features/game-objects/scene-objects";
+import {
+  getObjectSprite,
+  SceneObject,
+} from "@/features/game-objects/scene-objects";
 import { CurrentScene } from "../state/types";
 import { ObjectImages, SceneImages } from "./useImagePreloader";
 
@@ -16,9 +19,10 @@ export function drawObjects(
   ctx: CanvasRenderingContext2D,
   images: ObjectImages,
   sceneObjects: SceneObject[],
+  now: number = performance.now(),
 ) {
   sceneObjects.forEach((item) => {
-    const image = images[item.sprite];
+    const image = images[getObjectSprite(item, now)];
     if (!image.complete || image.naturalWidth === 0) return;
     ctx.drawImage(image, item.x, item.y, item.width, item.height);
   });
