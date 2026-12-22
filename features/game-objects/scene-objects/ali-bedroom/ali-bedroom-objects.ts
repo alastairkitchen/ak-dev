@@ -34,4 +34,20 @@ const pizza: SceneObject = {
   height: 32,
 };
 
-export const aliBedroomSceneObjects = [deskComputer, coffeeCup, plant, pizza];
+const fan: SceneObject = {
+  sprite: "fan-1",
+  frames: ["fan-1", "fan-2", "fan-3", "fan-4"],
+  frameMs: 160,
+  x: 523,
+  y: 78,
+  width: 14,
+  height: 12,
+};
+
+export const aliBedroomSceneObjects = [
+  deskComputer,
+  coffeeCup,
+  plant,
+  pizza,
+  fan,
+];

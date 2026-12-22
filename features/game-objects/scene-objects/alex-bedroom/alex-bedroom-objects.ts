@@ -32,4 +32,20 @@ const plantPot: SceneObject = {
   height: 32,
 };
 
-export const alexBedroomSceneObjects = [deskComputer, pizza, coffee, plantPot];
+const fan: SceneObject = {
+  sprite: "fan-1",
+  frames: ["fan-1", "fan-2", "fan-3", "fan-4"],
+  frameMs: 160,
+  x: 107,
+  y: 78,
+  width: 14,
+  height: 12,
+};
+
+export const alexBedroomSceneObjects = [
+  deskComputer,
+  pizza,
+  coffee,
+  plantPot,
+  fan,
+];
