@@ -95,7 +95,7 @@ export const DoomTouchControls: React.FC<DoomTouchControlsProps> = ({
   );
 
   return (
-    <div className="md:hidden">
+    <div className="select-none [-webkit-touch-callout:none] md:hidden">
       {playing && (
         <div className="flex items-center justify-between gap-3 py-2">
           <div className="grid shrink-0 grid-cols-[repeat(3,46px)] grid-rows-[repeat(3,53px)]">

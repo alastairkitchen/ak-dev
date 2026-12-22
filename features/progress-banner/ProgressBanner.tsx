@@ -21,7 +21,7 @@ const ProgressItem: React.FC<
     <div
       onClick={active ? onClick : undefined}
       className={cn(
-        "flex size-[30px] items-center justify-center rounded-sm outline-2",
+        "flex size-[25px] md:size-[30px] items-center justify-center rounded-sm outline-2",
         active
           ? "mb-1 cursor-pointer bg-game-purple text-black opacity-100 outline-black/80 shadow-[0px_4px_0px_gray] hover:bg-game-purple-hover"
           : "mb-0 cursor-default bg-transparent text-white outline-white/60 opacity-50",
@@ -46,7 +46,7 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
   return (
     <div
       className={cn(
-        "flex h-[50px] items-center gap-2 bg-game-banner px-4 text-white",
+        "flex h-[50px] items-center gap-2 bg-game-banner px-2 md:px-4 text-white",
         className,
       )}
       {...props}
@@ -57,13 +57,15 @@ export const ProgressBanner: React.FC<React.ComponentProps<"div">> = ({
           alt="avatar"
           width={32}
           height={32}
-          style={{ width: 32, height: 32 }}
+          className="size-7 md:size-8"
         />
       </div>
 
       <p className="text-sm font-bold mr-2">
         CV:{" "}
-        <span className="text-lg tracking-[-2px]">{cvProgress.length} / 5</span>
+        <span className="md:text-lg tracking-[-2px]">
+          {cvProgress.length} / 5
+        </span>
       </p>
 
       {/* summary */}
