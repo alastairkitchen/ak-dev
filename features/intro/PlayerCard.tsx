@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { HiSparkles } from "react-icons/hi2";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -30,14 +29,6 @@ export function PlayerCard({ helmet = false }: PlayerCardProps) {
               className={cn("absolute size-3 border-primary/65", position)}
             />
           ))}
-          <HiSparkles
-            aria-hidden="true"
-            className="absolute top-[31%] left-[23%] size-3.5 text-primary"
-          />
-          <HiSparkles
-            aria-hidden="true"
-            className="absolute right-[22%] bottom-[32%] size-4 text-primary"
-          />
           <span
             aria-hidden="true"
             className="absolute bottom-[19%] h-3 w-24 rounded-[50%] bg-background blur-[3px]"
@@ -73,16 +64,6 @@ export function PlayerCard({ helmet = false }: PlayerCardProps) {
             )}
           </span>
         </div>
-        <figcaption className="flex items-center justify-between border-t px-4 py-3 font-mono text-sm tracking-wide">
-          <span>PLAYER_01</span>
-          <span className="flex items-center gap-2 text-muted-foreground">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-primary"
-            />
-            IDLE
-          </span>
-        </figcaption>
       </figure>
     </Card>
   );
