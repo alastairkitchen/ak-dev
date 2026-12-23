@@ -2,6 +2,7 @@
 import {
   KeyboardEvent,
   ReactNode,
+  TouchEvent,
   useCallback,
   useEffect,
   useRef,
@@ -21,6 +22,8 @@ import { ContentErrorBoundary } from "@/features/content/ContentErrorBoundary";
 import { cn } from "@/lib/utils";
 
 type Direction = 1 | -1;
+
+const SWIPE_MIN_DISTANCE = 50;
 
 const slideVariants: Variants = {
   enter: { x: 0, opacity: 0, scale: 0.97 },
@@ -74,6 +77,7 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
   const isLastPage = index + 1 === total;
   const closeRef = useRef<HTMLButtonElement>(null);
   const hasNavigated = useRef(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const focusClose = useCallback(() => {
     if (!hasNavigated.current || !isLastPage) return;
@@ -100,6 +104,24 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowLeft") goTo(index - 1);
     if (e.key === "ArrowRight") goTo(index + 1);
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    touchStart.current =
+      e.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const touch = e.changedTouches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_MIN_DISTANCE || Math.abs(dx) <= Math.abs(dy))
+      return;
+    goTo(dx < 0 ? index + 1 : index - 1);
   };
 
   return (
@@ -140,7 +162,14 @@ export const PagedDialogBody: React.FC<PagedDialogBodyProps> = ({
         </div>
       </div>
 
-      <div className="relative">
+      <div
+        className="relative"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => {
+          touchStart.current = null;
+        }}
+      >
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={index}

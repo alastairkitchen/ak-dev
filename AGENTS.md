@@ -286,7 +286,8 @@ code, so it can't go stale.
     scrolls above them), purple chevron icons next to close in the header
     (disabled at ends), dots below the panel; the content
     panel slides off screen and the next fades in (Motion), header stays.
-    Arrow Left/Right page too. `children` = one page, no paging controls.
+    Arrow Left/Right page too, and so does a horizontal swipe of 50px or more
+    on the content panel (left = next, right = prev, no visual cue). `children` = one page, no paging controls.
 - Movement keys: arrows or WASD. Interact: Enter or Space. Mobile controls write
   into the same `keysRef`, so new input should go through it too.
 

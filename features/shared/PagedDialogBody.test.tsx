@@ -23,6 +23,21 @@ const renderPaged = (onClose = jest.fn()) => {
   return { onClose };
 };
 
+const swipe = (
+  el: HTMLElement,
+  fromX: number,
+  toX: number,
+  fromY = 0,
+  toY = 0,
+) => {
+  const start = [{ clientX: fromX, clientY: fromY }];
+  fireEvent.touchStart(el, { touches: start, changedTouches: start });
+  fireEvent.touchEnd(el, {
+    touches: [],
+    changedTouches: [{ clientX: toX, clientY: toY }],
+  });
+};
+
 describe("SharedDialog paged mode", () => {
   it("shows first page, no prev button, one dot per page", () => {
     renderPaged();
@@ -89,6 +104,35 @@ describe("SharedDialog paged mode", () => {
 
     fireEvent.keyDown(screen.getByText("Page one"), { key: "ArrowRight" });
     expect(await screen.findByText("Page two")).toBeInTheDocument();
+  });
+
+  it("swipe left goes to next page, swipe right to previous", async () => {
+    renderPaged();
+
+    swipe(screen.getByText("Page one"), 200, 100);
+    expect(await screen.findByText("Page two")).toBeInTheDocument();
+
+    swipe(screen.getByText("Page two"), 100, 200);
+    expect(await screen.findByText("Page one")).toBeInTheDocument();
+  });
+
+  it("swipe right on first page stays put", () => {
+    renderPaged();
+
+    swipe(screen.getByText("Page one"), 100, 200);
+    expect(
+      screen.getByRole("button", { name: "Go to page 1" }),
+    ).toHaveAttribute("aria-current", "page");
+  });
+
+  it("short or vertical swipe does not change page", () => {
+    renderPaged();
+
+    swipe(screen.getByText("Page one"), 200, 180);
+    swipe(screen.getByText("Page one"), 200, 100, 0, 300);
+    expect(
+      screen.getByRole("button", { name: "Go to page 1" }),
+    ).toHaveAttribute("aria-current", "page");
   });
 
   it("close button calls onClose", () => {
