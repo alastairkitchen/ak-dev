@@ -5,7 +5,7 @@ export const HEADER_CHARACTER_LIMIT = 350;
 const HEADER_LINE_CHARS = 60;
 const TOTAL_CV_SECTIONS = 5;
 
-const REMAINING_MAP: Record<number, string> = {
+export const REMAINING_NUMBER_WORD_MAP: Record<number, string> = {
   1: "one",
   2: "two",
   3: "three",
@@ -20,7 +20,7 @@ export const getCvProgressMessage = (foundCount: number): string => {
 
   const remaining = TOTAL_CV_SECTIONS - foundCount;
 
-  const remainingWord = REMAINING_MAP[remaining];
+  const remainingWord = REMAINING_NUMBER_WORD_MAP[remaining];
 
   if (remaining <= 0) {
     return `Congratulations, you found all ${TOTAL_CV_SECTIONS} sections of Ali's CV, now go collect your prize from Ali's PC.`;
