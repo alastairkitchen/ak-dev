@@ -334,6 +334,34 @@ export const dismissAppModal = () => (dispatch: AppDispatch) => {
   dispatch(showDeferredCongrats());
 };
 
+export const getTallGrassMessage = (remaining: number): string => {
+  if (remaining <= 0) {
+    return "Ali is cooking up more places to explore, there will be more to explore soon.";
+  }
+
+  const sections = remaining === 1 ? "CV section" : "CV sections";
+  const verb = remaining === 1 ? "is" : "are";
+  return `There ${verb} still ${remaining} ${sections} to find, explore Ali's house and Alex's house to find them.`;
+};
+
+export const openTallGrassMessage =
+  () => (dispatch: AppDispatch, getState: () => RootState) => {
+    const { gameMode, cvProgress } = getState().app;
+    if (gameMode !== "game") return;
+
+    const remaining = CV_SECTIONS.filter(
+      (section) => !cvProgress.includes(section),
+    ).length;
+
+    dispatch(
+      openTextBox({
+        header: null,
+        content: getTallGrassMessage(remaining),
+        modalType: null,
+      }),
+    );
+  };
+
 export const openInteraction =
   (baseInteraction: Interaction, isIntro = false) =>
   (dispatch: AppDispatch, getState: () => RootState) => {

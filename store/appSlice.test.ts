@@ -18,6 +18,8 @@ import appReducer, {
   dismissAppModal,
   setGameMode,
   skipToDoom,
+  openTallGrassMessage,
+  getTallGrassMessage,
 } from "./appSlice";
 import { configureStore } from "@reduxjs/toolkit";
 import contentReducer from "./contentSlice";
@@ -249,5 +251,43 @@ describe("Last section found on the PC", () => {
     expect(state.app.textBoxIsOpen).toBe(false);
     expect(state.app.gameMode).toBe("text-box");
     expect(state.app.currentOpenModal).toBe("doom");
+  });
+});
+
+describe("Tall grass message", () => {
+  it("counts the CV sections still to find", () => {
+    const store = makeStore();
+    store.dispatch(setCvProgress("skills"));
+    store.dispatch(openTallGrassMessage());
+
+    expect(store.getState().app.textBoxIsOpen).toBe(true);
+    expect(store.getState().app.textBoxContent).toBe(
+      "There are still 4 CV sections to find, explore Ali's house and Alex's house to find them.",
+    );
+  });
+
+  it("uses singular for one section left", () => {
+    expect(getTallGrassMessage(1)).toBe(
+      "There is still 1 CV section to find, explore Ali's house and Alex's house to find them.",
+    );
+  });
+
+  it("teases more places once every section is found", () => {
+    const store = makeStore();
+    CV_SECTIONS.forEach((section) => store.dispatch(setCvProgress(section)));
+    store.dispatch(openTallGrassMessage());
+
+    expect(store.getState().app.textBoxContent).toBe(
+      "Ali is cooking up more places to explore, there will be more to explore soon.",
+    );
+  });
+
+  it("does nothing outside game mode", () => {
+    const store = makeStore();
+    store.dispatch(setGameMode("text-box"));
+    const before = store.getState().app;
+    store.dispatch(openTallGrassMessage());
+
+    expect(store.getState().app).toBe(before);
   });
 });

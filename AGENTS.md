@@ -125,6 +125,10 @@ collision/interaction objects (transparent unless debugging) → debug overlay.
 Doors are `CollisionObject`s with an `action` that calls
 `changeScene(scene, x, y, currentScene, collisionObjs, interactionObjs)`.
 `wouldCollide` runs the `action` when the player touches the object.
+`onBump(dispatch)` runs from `updatePlayer` when the player walks into an
+object, for Redux events: the tall grass gap at the top of Mallet Town calls
+`openTallGrassMessage` (CV sections left, or "more soon" once all found) and
+sets `movementInputLock.pending` so a held key doesn't reopen it.
 
 To add a scene:
 

@@ -1,6 +1,7 @@
 import type { CvSection, ModalType } from "@/store/appSlice";
 import type { PlayerDirection } from "@/features/game-canvas/state/types";
 import type { ContentId } from "@/features/content/content-sources";
+import type { AppDispatch } from "@/store";
 
 export const COLLISION_ACTION_COLOUR = "transparent";
 export const COLLISION_COLOUR = "transparent";
@@ -23,5 +24,6 @@ export type CollisionObject = {
   height: number;
   colour: string;
   action?: () => void;
+  onBump?: (dispatch: AppDispatch) => void;
   interaction?: Interaction;
 };

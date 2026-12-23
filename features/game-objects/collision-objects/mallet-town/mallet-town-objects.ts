@@ -1,4 +1,9 @@
-import { changeScene, currentScene } from "@/features/game-canvas/state/gameState";
+import {
+  changeScene,
+  currentScene,
+  movementInputLock,
+} from "@/features/game-canvas/state/gameState";
+import { openTallGrassMessage } from "@/store/appSlice";
 import { alexHouseCollisionObjects } from "../alex-house/alex-house-objects";
 import { COLLISION_ACTION_COLOUR, COLLISION_COLOUR, CollisionObject } from "..";
 import { aliHouseCollisionObjects } from "../ali-house/ali-house-objects";
@@ -7,10 +12,30 @@ import { alexHouseInteractionObjects } from "../../interaction-objects/alex-hous
 
 // Bounds -----------------------------------------------
 
-const topBounds: CollisionObject = {
+const topBoundsLeft: CollisionObject = {
   x: 0,
   y: 30,
-  width: 703,
+  width: 288,
+  height: 30,
+  colour: COLLISION_COLOUR,
+};
+
+const tallGrass: CollisionObject = {
+  x: 288,
+  y: 30,
+  width: 96,
+  height: 30,
+  colour: COLLISION_ACTION_COLOUR,
+  onBump: (dispatch) => {
+    movementInputLock.pending = true;
+    dispatch(openTallGrassMessage());
+  },
+};
+
+const topBoundsRight: CollisionObject = {
+  x: 384,
+  y: 30,
+  width: 319,
   height: 30,
   colour: COLLISION_COLOUR,
 };
@@ -162,7 +187,9 @@ const water: CollisionObject = {
 };
 
 export const malletTownCollisionObjects = [
-  topBounds,
+  topBoundsLeft,
+  tallGrass,
+  topBoundsRight,
   rightBounds,
   bottomBounds,
   leftBounds,

@@ -2,6 +2,8 @@ import { CollisionObject } from "@/features/game-objects/collision-objects";
 import { currentGameMode, movementInputLock } from "../state/gameState";
 import { Player } from "../state/types";
 import { wouldCollide } from "./would-collide";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/store";
 
 const MOVEMENT_KEYS = [
   "ArrowUp",
@@ -35,6 +37,8 @@ export const getHeldKeyCheck = (keys: Record<string, boolean>) => {
 };
 
 export const useUpdatePlayer = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
   const updatePlayer = (
     canvas: HTMLCanvasElement | null,
     keys: Record<string, boolean>,
@@ -83,12 +87,14 @@ export const useUpdatePlayer = () => {
     //   finalY = player.y; // Don't move vertically if it would cause collision
     // }
 
-    const { isColliding } = wouldCollide(
+    const { isColliding, collidingObject } = wouldCollide(
       finalX,
       finalY,
       collisionObjects,
       player,
     );
+
+    collidingObject?.onBump?.(dispatch);
 
     // Check diagonal movement (both x and y changed)
     if (isColliding) {
