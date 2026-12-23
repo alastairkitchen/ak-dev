@@ -197,6 +197,9 @@ code, so it can't go stale.
   no raw HTML) renders `modal.<section>`. Long sections are split into
   pages: `modal.<section>.<n>` docs, ordered by a `<SECTION>_MODAL_PAGES`
   list in `content-sources.ts` (e.g. `SKILLS_MODAL_PAGES`).
+- Live refresh: `GET /api/revalidate-content?secret=<REVALIDATE_SECRET>`
+  (`app/api/revalidate-content/route.ts`) expires `CONTENT_CACHE_TAG`, so
+  the next visit fetches fresh docs. 401 if the env var is unset or wrong.
 - New doc: share as "Anyone with the link: Viewer", add its ID to
   `CONTENT_SOURCES`, set `contentId` on the interaction (or use
   `MarkdownContent` in the modal).
