@@ -23,14 +23,14 @@ const MENU_KEYS: DoomKey[] = [
 ];
 
 const ACTION_KEYS: DoomKey[] = [
-  { label: "Fire", name: "Fire", code: 341, gridColumn: 1, gridRow: 1 },
   {
     label: "Use",
     name: "Use (doors)",
     code: 32,
-    gridColumn: 2,
+    gridColumn: 1,
     gridRow: 1,
   },
+  { label: "Fire", name: "Fire", code: 341, gridColumn: 2, gridRow: 1 },
   { label: "A", name: "Strafe left", code: 65, gridColumn: 1, gridRow: 2 },
   { label: "D", name: "Strafe right", code: 68, gridColumn: 2, gridRow: 2 },
 ];
@@ -107,11 +107,11 @@ export const DoomTouchControls: React.FC<DoomTouchControlsProps> = ({
     <div className="select-none [-webkit-touch-callout:none] md:hidden">
       {playing && (
         <div className="flex items-end justify-between gap-3 py-2">
-          <div className="grid shrink-0 grid-cols-[repeat(3,46px)] grid-rows-[repeat(3,53px)]">
+          <div className="grid shrink-0 grid-cols-[repeat(3,50px)] grid-rows-[repeat(3,56px)]">
             {ARROW_KEYS.map(keyButton)}
           </div>
           <div>
-            <div className="grid shrink-0 grid-cols-[repeat(2,66px)] grid-rows-[repeat(1,53px)] gap-x-2 mb-5">
+            <div className="grid shrink-0 grid-cols-[repeat(2,66px)] grid-rows-[repeat(1,53px)] gap-x-2 mb-7">
               {MENU_KEYS.map(keyButton)}
             </div>
             <div className="grid shrink-0 grid-cols-[repeat(2,66px)] grid-rows-[repeat(2,53px)] gap-x-2">
@@ -133,7 +133,7 @@ export const DoomTouchControls: React.FC<DoomTouchControlsProps> = ({
         ))}
       </ul>
       <p className="mt-3 text-sm text-muted-foreground">
-        Press Play, then use the keys above. Hold more than one at a time.
+        Press Play, then use the keys.
       </p>
     </div>
   );

@@ -216,8 +216,7 @@ export const DoomModal: React.FC<DoomModalProps> = ({ open, onClose }) => {
               ))}
             </ul>
             <p className="mt-3 hidden text-sm text-muted-foreground md:block">
-              Click the game screen to focus it. Click outside the screen to
-              leave the game.
+              Click the game screen to focus it.
             </p>
           </section>
         </div>

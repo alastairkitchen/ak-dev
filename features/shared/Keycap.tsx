@@ -1,5 +1,5 @@
 export function Keycap({ label }: { label: string }) {
-  const width = label.length > 1 ? 66 : 46;
+  const width = label.length > 1 ? 66 : 56;
   const top = `M7 3H${width - 13}L${width - 8} 8V26L${width - 12} 30H7L3 26V8Z`;
 
   return (
@@ -7,7 +7,7 @@ export function Keycap({ label }: { label: string }) {
       <svg
         aria-hidden="true"
         width={width}
-        height="53"
+        height="60"
         viewBox={`0 0 ${width} 53`}
         fill="none"
       >
@@ -46,7 +46,7 @@ export function Keycap({ label }: { label: string }) {
           className="stroke-keycap-rim"
         />
       </svg>
-      <span className="absolute top-[3px] right-[5px] left-0 grid h-[27px] place-items-center font-mono text-sm leading-none font-medium text-keycap-ink">
+      <span className="absolute top-[7px] right-[5px] left-0 grid h-[27px] place-items-center font-mono text-sm leading-none font-medium text-keycap-ink">
         {label}
       </span>
     </kbd>
