@@ -16,13 +16,7 @@ type MobileControlsProps = {
   keysRef: RefObject<Record<string, boolean>>;
 };
 
-const LEGEND = [
-  { symbol: "↑", name: "Move up" },
-  { symbol: "↓", name: "Move down" },
-  { symbol: "←", name: "Move left" },
-  { symbol: "→", name: "Move right" },
-  { symbol: "Enter", name: "Interact" },
-];
+const LEGEND = [{ symbol: "Enter", name: "Interact" }];
 
 const KEY_BUTTON_CLASS =
   "group flex touch-none items-start justify-center select-none";
